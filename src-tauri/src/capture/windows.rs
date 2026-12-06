@@ -59,7 +59,7 @@ fn restore(snapshot: ClipboardSnapshot, expected_sequence: u32) {
     }
 }
 
-pub fn selection(source: HWND) -> Result<String, String> {
+pub fn selection(source: HWND) -> Result<super::Selection, String> {
     let deadline = Instant::now() + Duration::from_secs(2);
     // Never synthesize Ctrl+C while physical shortcut modifiers are held.
     while [VK_CONTROL, VK_SHIFT, VK_MENU, VK_LWIN, VK_RWIN]
@@ -115,7 +115,11 @@ pub fn selection(source: HWND) -> Result<String, String> {
                     return Err("选区没有文字".into());
                 }
                 restore(previous, after);
-                return Ok(text);
+                return Ok(super::Selection {
+                    text,
+                    source_app: None,
+                    source_title: None,
+                });
             }
         }
         if Instant::now() >= deadline {

@@ -6,6 +6,7 @@ src-tauri/target/
 *.sqlite3-wal
 .env
 .playwright-cli/
+.playwright-mcp/
 output/playwright/
 src-tauri/icons/android/
 src-tauri/icons/ios/

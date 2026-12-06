@@ -3,9 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15191b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/brand-mark.png" />
     <title>PaperVocab</title>
+    <script>
+      // Apply the saved theme before first paint so dark mode does not flash white.
+      try {
+        var theme = localStorage.getItem("papervocab.theme");
+        if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

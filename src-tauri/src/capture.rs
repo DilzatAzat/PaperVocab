@@ -1,3 +1,9 @@
+pub struct Selection {
+    pub text: String,
+    pub source_app: Option<String>,
+    pub source_title: Option<String>,
+}
+
 #[cfg(target_os = "windows")]
 mod windows;
 #[cfg(target_os = "windows")]

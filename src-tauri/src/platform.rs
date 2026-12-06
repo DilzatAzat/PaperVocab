@@ -1,8 +1,5 @@
 use serde::Serialize;
 
-#[cfg(target_os = "macos")]
-pub const DEFAULT_SHORTCUT: &str = "SUPER+SHIFT+L";
-#[cfg(target_os = "windows")]
 pub const DEFAULT_SHORTCUT: &str = "CTRL+SHIFT+L";
 
 #[derive(Serialize)]
@@ -20,7 +17,7 @@ impl PlatformInfo {
         if os == "macos" {
             Self {
                 os: "macos",
-                default_shortcut: "SUPER+SHIFT+L",
+                default_shortcut: DEFAULT_SHORTCUT,
                 copy_shortcut: "⌘C",
                 credential_store: "macOS 钥匙串（Keychain）",
                 accessibility_required: true,
@@ -29,7 +26,7 @@ impl PlatformInfo {
         } else {
             Self {
                 os: "windows",
-                default_shortcut: "CTRL+SHIFT+L",
+                default_shortcut: DEFAULT_SHORTCUT,
                 copy_shortcut: "Ctrl+C",
                 credential_store: "Windows 凭据管理器",
                 accessibility_required: false,
@@ -54,7 +51,7 @@ mod tests {
     #[test]
     fn permission_state_is_reported_without_changing_platform_defaults() {
         let denied = PlatformInfo::for_os("macos", false);
-        assert_eq!(denied.default_shortcut, "SUPER+SHIFT+L");
+        assert_eq!(denied.default_shortcut, "CTRL+SHIFT+L");
         assert!(denied.accessibility_required);
         assert!(!denied.accessibility_granted);
         assert!(PlatformInfo::for_os("macos", true).accessibility_granted);

@@ -1,5 +1,5 @@
 use super::{is_new_text, should_restore};
-use arboard::{Clipboard, ImageData};
+
 use core_foundation::{
     base::{CFType, CFTypeRef, TCFType},
     boolean::CFBoolean,
@@ -7,11 +7,15 @@ use core_foundation::{
     string::{CFString, CFStringRef},
 };
 use core_graphics::{
-    event::{CGEvent, CGEventFlags, CGEventTapLocation},
+    event::{CGEvent, CGEventFlags},
     event_source::{CGEventSource, CGEventSourceStateID},
 };
-use objc2::rc::autoreleasepool;
-use objc2_app_kit::NSPasteboard;
+use objc2::{
+    rc::{autoreleasepool, Retained},
+    runtime::ProtocolObject,
+};
+use objc2_app_kit::{NSPasteboard, NSPasteboardItem, NSPasteboardTypeString, NSPasteboardWriting};
+use objc2_foundation::NSArray;
 use std::{
     ffi::c_void,
     ptr, thread,
@@ -52,7 +56,9 @@ pub fn request_accessibility() -> bool {
 
 pub struct Source {
     pid: i32,
-    window: CFType,
+    system: CFType,
+    application: CFType,
+    window: Option<CFType>,
 }
 
 fn owned_ax(value: CFTypeRef) -> Result<CFType, String> {
@@ -67,20 +73,38 @@ fn owned_ax(value: CFTypeRef) -> Result<CFType, String> {
     Ok(value)
 }
 
-fn focused_attribute(element: &CFType, name: &str) -> Result<CFType, String> {
-    let attribute = CFString::new(name);
+fn attribute(element: &CFType, name: &str) -> Option<CFType> {
+    let name = CFString::new(name);
     let mut value = ptr::null();
     let error = unsafe {
         AXUIElementCopyAttributeValue(
             element.as_CFTypeRef(),
-            attribute.as_concrete_TypeRef(),
+            name.as_concrete_TypeRef(),
             &mut value,
         )
     };
-    if error != 0 {
-        return Err("无法读取阅读器焦点；请确认辅助功能授权，或使用手动收词".into());
+    if error != 0 || value.is_null() {
+        return None;
     }
-    owned_ax(value)
+    // AX Copy returns a retained CF object, whose concrete type varies by attribute.
+    Some(unsafe { CFType::wrap_under_create_rule(value) })
+}
+
+fn ax_element(element: &CFType, name: &str) -> Option<CFType> {
+    attribute(element, name).filter(|v| v.type_of() == unsafe { AXUIElementGetTypeID() })
+}
+
+fn ax_string(element: &CFType, name: &str) -> Option<String> {
+    attribute(element, name)?
+        .downcast::<CFString>()
+        .map(|s| s.to_string())
+        .filter(|s| !s.trim().is_empty())
+}
+
+fn pid(application: &CFType) -> Option<i32> {
+    let mut pid = 0;
+    (unsafe { AXUIElementGetPid(application.as_CFTypeRef(), &mut pid) } == 0 && pid > 0)
+        .then_some(pid)
 }
 
 pub fn foreground() -> Result<Source, String> {
@@ -88,56 +112,79 @@ pub fn foreground() -> Result<Source, String> {
         return Err("取词需要辅助功能权限；请在 PaperVocab 设置中授权后重试".into());
     }
     let system = owned_ax(unsafe { AXUIElementCreateSystemWide() })?;
-    let application = focused_attribute(&system, "AXFocusedApplication")?;
-    let mut pid = 0;
-    if unsafe { AXUIElementGetPid(application.as_CFTypeRef(), &mut pid) } != 0 || pid <= 0 {
-        return Err("无法识别阅读器，请重新选择后取词".into());
-    }
-    let window = focused_attribute(&application, "AXFocusedWindow")?;
-    Ok(Source { pid, window })
+    let application = ax_element(&system, "AXFocusedApplication").ok_or("无法读取前台阅读器")?;
+    let pid = pid(&application).ok_or("无法识别阅读器，请重新选择后取词")?;
+    let window = ax_element(&application, "AXFocusedWindow");
+    Ok(Source {
+        pid,
+        system,
+        application,
+        window,
+    })
 }
 
 fn same_source(source: &Source) -> bool {
-    foreground().is_ok_and(|current| current.pid == source.pid && current.window == source.window)
+    let Some(app) = ax_element(&source.system, "AXFocusedApplication") else {
+        return false;
+    };
+    if pid(&app) != Some(source.pid) {
+        return false;
+    }
+    match (&source.window, ax_element(&app, "AXFocusedWindow")) {
+        (Some(old), Some(current)) => old == &current,
+        _ => true,
+    }
 }
 
 fn sequence() -> isize {
     NSPasteboard::generalPasteboard().changeCount()
 }
 
-struct ClipboardSnapshot {
-    text: Option<String>,
-    image: Option<ImageData<'static>>,
-}
+type ClipboardSnapshot = Retained<NSArray<ProtocolObject<dyn NSPasteboardWriting>>>;
 
 fn snapshot() -> Result<ClipboardSnapshot, String> {
-    let mut clipboard = Clipboard::new().map_err(|_| "无法访问剪贴板，请稍后重试")?;
-    Ok(ClipboardSnapshot {
-        text: clipboard.get_text().ok(),
-        image: clipboard.get_image().ok(),
-    })
+    let board = NSPasteboard::generalPasteboard();
+    let mut copies = Vec::new();
+    let mut bytes = 0usize;
+    if let Some(items) = board.pasteboardItems() {
+        for item in items.iter() {
+            let copy = NSPasteboardItem::new();
+            for kind in item.types().iter() {
+                let data = item
+                    .dataForType(&kind)
+                    .ok_or("当前剪贴板内容无法备份，请使用手动收词")?;
+                bytes = bytes.saturating_add(data.length());
+                if bytes > 16 * 1024 * 1024 {
+                    return Err("剪贴板超过 16 MiB，请使用手动收词".into());
+                }
+                if !copy.setData_forType(&data, &kind) {
+                    return Err("无法保留原剪贴板格式，请使用手动收词".into());
+                }
+            }
+            copies.push(ProtocolObject::from_retained(copy));
+        }
+    } else if board.types().is_some_and(|types| types.count() > 0) {
+        return Err("无法读取原剪贴板项目，请使用手动收词".into());
+    }
+    Ok(NSArray::from_retained_slice(&copies))
 }
 
-fn restore(previous: ClipboardSnapshot, expected: isize) {
-    if !should_restore(expected, sequence()) {
-        return;
+fn restore(previous: ClipboardSnapshot, expected: isize) -> Result<(), String> {
+    let board = NSPasteboard::generalPasteboard();
+    if !should_restore(expected, board.changeCount()) {
+        return Ok(());
     }
-    let Ok(mut clipboard) = Clipboard::new() else {
-        return;
-    };
-    // A user's newer copy always takes priority. As on Windows, arbitrary clipboard
-    // formats are left alone; only the saved text/image can be restored.
-    if !should_restore(expected, sequence()) {
-        return;
+    let cleared = board.clearContents();
+    if previous.count() > 0
+        && should_restore(cleared, board.changeCount())
+        && !board.writeObjects(&previous)
+    {
+        return Err("无法恢复原剪贴板，请重新取词".into());
     }
-    if let Some(image) = previous.image {
-        let _ = clipboard.set_image(image);
-    } else if let Some(text) = previous.text {
-        let _ = clipboard.set_text(text);
-    }
+    Ok(())
 }
 
-fn command_copy() -> Result<(), String> {
+fn command_copy(pid: i32) -> Result<(), String> {
     let source = CGEventSource::new(CGEventSourceStateID::Private)
         .map_err(|_| "系统无法创建复制事件，请稍后重试")?;
     // Create every event before posting any, so allocation failure cannot leave a
@@ -155,17 +202,34 @@ fn command_copy() -> Result<(), String> {
         } else {
             CGEventFlags::empty()
         });
-        event.post(CGEventTapLocation::HID);
+        event.post_to_pid(pid);
+        if index + 1 < events.len() {
+            thread::sleep(Duration::from_millis(10));
+        }
     }
     Ok(())
 }
 
-pub fn selection(source: Source) -> Result<String, String> {
-    // NSPasteboard and arboard run on this worker; drain Cocoa autoreleased objects.
-    autoreleasepool(|_| selection_inner(source))
+pub fn selection(source: Source) -> Result<super::Selection, String> {
+    // NSPasteboard runs on this worker; drain Cocoa autoreleased objects.
+    autoreleasepool(|_| {
+        let selected = ax_element(&source.system, "AXFocusedUIElement")
+            .filter(|element| pid(element) == Some(source.pid))
+            .and_then(|element| ax_string(&element, "AXSelectedText"));
+        let text = match selected {
+            Some(text) if same_source(&source) => text,
+            Some(_) => return Err("取词期间阅读器焦点已改变".into()),
+            None => selection_inner(&source)?,
+        };
+        Ok(super::Selection {
+            text,
+            source_app: ax_string(&source.application, "AXTitle"),
+            source_title: source.window.as_ref().and_then(|w| ax_string(w, "AXTitle")),
+        })
+    })
 }
 
-fn selection_inner(source: Source) -> Result<String, String> {
+fn selection_inner(source: &Source) -> Result<String, String> {
     let deadline = Instant::now() + Duration::from_secs(2);
     // Read the physical HID state, including both sides of every modifier.
     while [54, 55, 56, 60, 58, 61, 59, 62]
@@ -177,7 +241,7 @@ fn selection_inner(source: Source) -> Result<String, String> {
         }
         thread::sleep(Duration::from_millis(15));
     }
-    if !same_source(&source) {
+    if !same_source(source) {
         return Err("阅读器焦点已改变，请重新选择后取词".into());
     }
     let before = sequence();
@@ -185,31 +249,43 @@ fn selection_inner(source: Source) -> Result<String, String> {
     if sequence() != before {
         return Err("剪贴板已变化，请重新取词".into());
     }
-    if !same_source(&source) {
+    if !same_source(source) {
         return Err("阅读器焦点已改变，请重新选择后取词".into());
     }
-    command_copy()?;
+    command_copy(source.pid)?;
+    let mut copied_sequence = None;
     let deadline = Instant::now() + Duration::from_millis(900);
     loop {
-        if !same_source(&source) {
+        if !same_source(source) {
             return Err("取词期间阅读器焦点已改变".into());
         }
         let current = sequence();
         if current != before {
-            if let Ok(text) = Clipboard::new().and_then(|mut clipboard| clipboard.get_text()) {
+            if copied_sequence.is_some_and(|observed| observed != current) {
+                return Err("剪贴板再次变化，请重新取词".into());
+            }
+            copied_sequence = Some(current);
+            if let Some(text) =
+                NSPasteboard::generalPasteboard().stringForType(unsafe { NSPasteboardTypeString })
+            {
+                let text = text.to_string();
                 let after = sequence();
                 if after != current {
                     return Err("剪贴板再次变化，请重新取词".into());
                 }
                 if !is_new_text(before, after, &text) {
-                    restore(previous, after);
+                    restore(previous, after)?;
                     return Err("选区没有文字".into());
                 }
-                restore(previous, after);
+                restore(previous, after)?;
                 return Ok(text);
             }
         }
         if Instant::now() >= deadline {
+            if let Some(copied) = copied_sequence {
+                restore(previous, copied)?;
+                return Err("选区未提供可复制的文字".into());
+            }
             return Err(
                 "没有新的可复制文本；请确认辅助功能授权和选区，扫描 PDF 暂不支持取词".into(),
             );

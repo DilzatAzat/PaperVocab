@@ -2,7 +2,7 @@ name: macOS checks and installers
 
 on:
   push:
-    branches: [codex/macos]
+    branches: [master, phase1-cross-platform]
     tags: ['macos-v*-beta.*']
   pull_request:
   workflow_dispatch:

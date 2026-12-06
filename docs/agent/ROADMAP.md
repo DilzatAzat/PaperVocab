@@ -1,5 +1,16 @@
 # PaperVocab 路线
 
+## Phase 1：跨平台单主干与桌面体验升级（`phase1-cross-platform`）
+
+- [x] 单主干整合 macOS/Windows 平台基础与双平台 CI 工作流（基线提交 `0abcd73`）
+- [x] macOS 原生非激活 `NSPanel` 浮窗、光标旁定位夹边、`AXSelectedText` 优先取词、原生 `Overlay` 标题栏与 `CTRL+SHIFT+L` 默认快捷键
+- [x] 后端可靠性升级：强健 LLM JSON 解析、异步 `retry_translation`、启动回收 `pending` 词条、修复 `list_due_reviews` 漏卡查询、`test_api_connection` 与 Keychain 缓存
+- [x] 前端模块化重构：Mac 标题栏与自适应深色模式、中英文 UI、服务商预设/测试连接、快捷键录制器、浮窗快捷操作、撤销删除 Toast、复习快捷键与 JSON 导入导出 UI
+- [x] 前后端 3 处联调对齐（原生面板拖动、窗口级事件 `target`、失败态 `translation_message`）、45 项前端单测、24 项 Rust 单测、Clippy 及本机 macOS `arm64` `.app` 构建与签名校验
+- [ ] macOS 本机交互式桌面实测（`docs/MACOS_TEST.md`：真实 PDF 取词、焦点与拖动、真实 API、安装/重启恢复）与 Windows CI/真机回归验收
+- [ ] Phase 2：内置轻量离线词典兜底、语境化原句/来源 Prompt 增强、更多原生 API 协议适配器
+- [ ] Phase 3：FSRS 间隔重复算法、Anki/Obsidian 导出、演示 GIF / Homebrew Cask / winget 与阅读器扩展
+
 ## README 与宣传主页更新
 
 - [x] 双语 README、首次使用指南、产品示意与公开首次体验反馈表单

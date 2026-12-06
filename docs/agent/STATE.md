@@ -1,8 +1,25 @@
 # 当前状态
 
-更新时间：2026-10-01
+更新时间：2026-12-06
 
-## 最新检查点：README 与宣传主页更新
+## 最新检查点：Phase 1 跨平台单主干与 macOS/UI 升级改造收尾
+
+- 工作分支：`phase1-cross-platform`（基于 `master` `a1afff2` 切出；基线提交 `0abcd73` 已将 `origin/codex/macos` 的双平台基础与 `master` 主页/文档统一到单主干）。工作目录已迁移至 `/Users/dilzay/projects/PaperVocab`，`.playwright-mcp/` 已加入 `.gitignore`。
+- 后端与 macOS 底层改造（`src-tauri/` & `.github/workflows/`）：
+  - 新增 `src-tauri/src/popup.rs`：macOS 原生非激活 `NSPanel` 浮窗、光标旁定位 + 显示器可见区夹边（支持负坐标外接屏）、后端托管 `PopupState` 防止关闭浮窗后被迟到译文重新弹开，新增 `start_capture_drag`、`dismiss_capture_popup`、`get_latest_capture`、`open_main_window`。
+  - 新增 `src-tauri/src/translation.rs` 与 `src-tauri/src/lib.rs` 改造：强健 LLM JSON 提取（剥离 `<think>` 与代码围栏）、异步 `retry_translation`、启动回收异常遗留 `pending` 词条并写入 `translation_message`、修复 `list_due_reviews` 按最近一次复习判断到期、`upsert_word` 单事务 + 4096 字节校验、Keychain 内存缓存、新增 `get_library_stats` 与 `test_api_connection`。
+  - `src-tauri/src/capture/macos.rs` 优先 `AXSelectedText` 无痕取词并保留受控 `⌘C` 剪贴板快照恢复，同时采集来源应用/窗口标题；默认快捷键统一为 `CTRL+SHIFT+L`；macOS 主窗启用原生 `Overlay` 标题栏；`.github/workflows/macos.yml` 与 `windows.yml` 已接入 `master` 与 `phase1-cross-platform`。
+- 前端模块化与体验改造（`src/`、`index.html`、`tests/frontend.test.mjs`）：
+  - 拆分 `src/components/`、`src/pages/`、`src/i18n.ts`、`src/messages.ts`、`src/preferences.ts`、`src/presets.ts`、`src/shortcut.ts`、`src/speech.ts`、`src/hooks.ts` 等模块；新增 Mac 原生标题栏适配、自适应深浅色主题、中英文 UI 切换、首次上手引导、AI 服务商预设与测试连接、快捷键录制器、浮窗就地操作（朗读/复制/忽略/跳词本/重试）、5 秒撤销删除 Toast、复习快捷键与 JSON 导入导出 UI。
+  - 已完成 3 处前后端联调对齐：`CapturePopup` 拖动调用 `start_capture_drag`（并保留 webview 回退）、`useTauriEvent` 按当前窗口 label 过滤事件（防止 `emit_to("main", ...)` 串入浮窗）、`Word.translation_message` 在词本与浮窗失败态优先展示。
+- 本轮实际本地验证（macOS Apple Silicon `arm64`）：
+  - `node --test tests/*.test.mjs` 45/45 通过；`./node_modules/.bin/tsc --noEmit` 通过；`./node_modules/.bin/vite build` 通过；`git diff --check` 通过。
+  - `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check` 通过；`cargo test --locked --manifest-path src-tauri/Cargo.toml` 24/24 通过；`cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings` 通过。
+  - Tauri v2 capability/ACL 与密钥边界复核通过：两扇窗口通过 `core:default` 具备事件监听/定向发送权限，浮窗新增命令已全部注册，前端 `localStorage` 仅保存主题/语言偏好，不含 API 密钥。
+  - `pnpm exec tauri build --bundles app` 成功产出 `src-tauri/target/release/bundle/macos/PaperVocab.app`（16.91 MiB），`lipo -archs` 确认 `arm64`，`codesign --verify --deep --strict` 通过（ad-hoc 签名）；本机 5 秒启动烟测通过（PID 35184 存活 5.005s，stdout/stderr 为 0 字节，无崩溃或 panic，SIGTERM 正常回收）。
+- 仍待实测：macOS 交互式桌面验收（按 `docs/MACOS_TEST.md` 实测原生红绿灯/拖动/真实 PDF `⌃⇧L` 无痕取词/浮窗不抢焦点与拖动/真实 API/导入导出）、Windows 平台编译 CI 与真机完整验收（按 `docs/WINDOWS_TEST.md`）、代码签名与公证均保持待实测，不提前宣称通过。
+
+## 历史检查点（2026-10-01）：README 与宣传主页更新
 
 - 本轮在 `C:/Users/ROG/.codex/worktrees/download-trust/paperVocab`、`codex/launch-refresh` 工作，起点 `0dbcd64` 与 origin/master 一致。Desktop 项目的 Mac 分支和已有未提交修改保留。
 - 双语 README 改为用途、平台下载、第一个词、实用功能、FAQ 和反馈优先；新增双语首次使用指南、公开反馈表单、1200×630 分享图及可编辑 SVG。图示明确标为示意，不是真实软件录屏或 API 验收证据。

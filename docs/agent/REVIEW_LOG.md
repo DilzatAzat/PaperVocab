@@ -1,5 +1,12 @@
 # 审查记录
 
+## 2026-12-06：Phase 1 跨平台单主干与前后端联调复核
+
+- 联调收尾（Claude Code）：补齐 `startCaptureDrag` 原生面板拖动（带 webview 回退）、`useTauriEvent` 按当前窗口 label 过滤事件（确认 Tauri 2.12 广播 `app.emit` 不受影响且 `emit_to("main", ...)` 不再串入浮窗）、`Word.translation_message` 类型与词本/浮窗失败态优先展示，并新增 4 项单测（总计 45/45 通过）。
+- 后端与权限核查（Codex）：确认 `capture.json` / `default.json` 通过 `core:default` 具备事件监听/定向发送权限，浮窗 6 个命令注册完整；静态核查 Windows 条件编译无 macOS-only 导入泄漏；清理旧目录残留缓存后 `cargo fmt --check`、`cargo test --locked`（24/24）、`cargo clippy --locked --all-targets -- -D warnings` 在 `aarch64-apple-darwin` 全部通过。
+- 独立复核与构建验收（Antigravity + Codex）：复验 `node --test tests/*.test.mjs` 45/45、`tsc --noEmit`、`vite build`、`git diff --check` 通过；审计 `localStorage` 与 `api_key` 引用确认前端不持久化密钥；将杂项 `.playwright-mcp/` 加入 `.gitignore`；确认本机 `pnpm exec tauri build --bundles app` 产出的 `PaperVocab.app`（16.91 MiB）为 `arm64`、`codesign --verify --deep --strict` 通过，且 5 秒本机启动烟测存活无报错（日志 0 字节，SIGTERM 正常退出）。
+- 边界声明：macOS 真实 PDF/API/浮窗拖动与焦点交互验收、Windows 编译与真机验收均未宣称通过，继续标为待实测。
+
 ## 2026-10-01：下载信誉与免费签名准备
 
 - 新鲜只读 Reviewer 检查全部本轮 diff 和新增文档/脚本，未发现新增阻断问题。独立 Node 24/24、差异检查、真实公开包 checksum MATCH/NotSigned 和缺应用的签名门禁拒绝通过。

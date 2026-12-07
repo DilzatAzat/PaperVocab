@@ -1,31 +1,35 @@
-// Updated only after a public installer asset has been downloaded and verified.
+// Updated only after public installer assets have been downloaded and verified against SHA256SUMS.txt.
 window.PAPERVOCAB_RELEASE = {
-  tag_name: "v0.1.0",
+  tag_name: "v0.2.0",
   verification: {
-    sha256: "97556ea2fcba7f92618017ac8795beeaec43a2e72bd495de6c28a1ae163c4efe",
-    size: 3976305,
+    sha256: "9c3bdeae20438a2fd38f41d13193bfcd7e9e7cbb8a3184136c88acd04d88c0f8",
+    size: 4214443,
     signatureStatus: "unsigned"
   },
   assets: [{
-    name: "PaperVocab_0.1.0_x64-setup.exe",
-    browser_download_url: "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe"
+    name: "PaperVocab_0.2.0_x64-setup.exe",
+    browser_download_url: "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe"
   }, {
     name: "SHA256SUMS.txt",
-    browser_download_url: "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/SHA256SUMS.txt"
+    browser_download_url: "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/SHA256SUMS.txt"
   }]
 };
 
 // Set only after both public DMGs have been downloaded and their SHA-256 verified.
 window.PAPERVOCAB_MAC_RELEASE = {
-  "tag_name": "macos-v0.1.0-beta.1",
+  "tag_name": "v0.2.0",
   "assets": [
     {
-      "name": "PaperVocab_0.1.0_aarch64.dmg",
-      "browser_download_url": "https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg"
+      "name": "PaperVocab_0.2.0_aarch64.dmg",
+      "browser_download_url": "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg"
     },
     {
-      "name": "PaperVocab_0.1.0_x64.dmg",
-      "browser_download_url": "https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg"
+      "name": "PaperVocab_0.2.0_x64.dmg",
+      "browser_download_url": "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/SHA256SUMS.txt"
     }
   ]
 };

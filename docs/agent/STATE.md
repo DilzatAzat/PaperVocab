@@ -2,7 +2,18 @@
 
 更新时间：2026-12-07
 
-## 最新检查点：v0.2.0 统一三平台发布准备与全量门禁通过
+## 最新检查点：v0.2.0 统一双平台正式发布、公开包 SHA-256 核验与官网/README 同步
+
+- 公开 Release 发布：`master` 已快进合并至 `f3dc519` 并打标签 `v0.2.0`，GitHub Actions 统一发布工作流 [`Release Windows and macOS installers #47794643359`](https://github.com/DilzatAzat/PaperVocab/actions/runs/47794643359) 全部通过（`windows` 3m54s、`macOS aarch64` 9m19s、`macOS x64` 13m1s、`publish` 14s），公开页面为 `https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0`。
+- 公开资产真实下载与 SHA-256 复核（下载至 `/tmp/papervocab-v020-verify/`，`shasum -a 256 -c SHA256SUMS.txt` 3/3 `OK`）：
+  - `PaperVocab_0.2.0_x64-setup.exe`：4,214,443 字节，SHA-256 `9c3bdeae20438a2fd38f41d13193bfcd7e9e7cbb8a3184136c88acd04d88c0f8`（未签名）
+  - `PaperVocab_0.2.0_aarch64.dmg`：6,415,478 字节，SHA-256 `3d2af52cd5e86f12a850c130b46cd541b4701a0fb67b25f3c175c4c5b55387c1`（ad-hoc 签名，未公证）
+  - `PaperVocab_0.2.0_x64.dmg`：6,745,469 字节，SHA-256 `bbedcbc8cebac33d7be490bda5734a6e8f4141cb29cf8342bd901a0250bf43be`（ad-hoc 签名，未公证）
+- GitHub 仓库元数据（About 简介、Homepage `https://dilzat.com/PaperVocab/`、12 个 Topics）已更新；`site/release.js`、`site/index.html`、`site/app.js`、`README.md`、`README.zh.md` 与 `tests/site-release.test.mjs` 已同步钉牢真实核验的 `v0.2.0` 下载链接、校验值与三协议/双语/离线词典说明，同时保持未签名说明、示意非录屏标注与待补齐真机验收边界。
+- 本机 `v0.2.0` `PaperVocab.app`（17.41 MiB，`arm64`，`codesign --verify --deep --strict` 通过）已重编安装至 `/Applications/PaperVocab.app` 并执行 `tccutil reset Accessibility com.papervocab.app`。
+- 仍待完成：15 秒真实 PDF 连续取词实拍 GIF 替换 README 示意横幅、完整 Windows/macOS 真实阅读器/API/安装卸载验收、SignPath 免费代码签名申请（及后续 Apple Developer ID 公证）。
+
+## 历史检查点：v0.2.0 统一三平台发布准备与全量门禁通过
 
 - 词库与前端细节增强：
   - 原创 MIT 许可离线学术词典 `src-tauri/data/academic_lexicon.tsv` 从 878 条扩充至 **2,817** 条学术高频词头与短语（保留大小写缩写区分），同步更新 `tests/lexicon.test.mjs` 与 `src-tauri/src/lib.rs` 恢复测试用例。

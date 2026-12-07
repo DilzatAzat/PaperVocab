@@ -12,7 +12,8 @@
 - [x] Phase 2 门面与互动体验：英文优先 `README.md` + `README.zh.md` + `README.en.md` 兼容跳转，官网 `site/` 可交互「遇见史 + 双层释义」预览（Playwright 1280/390/320px 双语全态无溢出）
 - [x] Phase 2 多原生协议与主流预设：接入 OpenAI 兼容 + Anthropic Messages (Claude) + Google Gemini 原生协议（Header 传 Key、跨 origin 隔离与防重定向泄漏），设置页升级为 DeepSeek / OpenAI / Claude / Gemini / 通义千问 / Kimi / 智谱 GLM / 自定义（81 前端 + 41 Rust 全绿）
 - [x] `v0.2.0` 统一双平台发布准备：原创 MIT 离线学术词典扩充至 2,817 词，统一 `.github/workflows/release.yml` 三平台构建与共享 `SHA256SUMS.txt`，升级 `site/app.js` 稳定版解析与双语上手/推广指南（89 前端/站点 + 41 Rust 全绿）
-- [ ] Phase 2 实机验收与发布：合并 `master` 并发布 `v0.2.0` 统一双平台 Release、真实下载核对三安装包 SHA-256 并钉牢官网/README 链接、录制 15 秒实拍 GIF 并推进 SignPath / Developer ID 签名
+- [x] `v0.2.0` 统一双平台发布与官网同步：合并 `master`、更新 GitHub 仓库 About/Website/Topics、发布统一 `v0.2.0` Release（Windows x64 + macOS Apple Silicon/Intel + 共享 `SHA256SUMS.txt`）、真实下载核对三安装包 SHA-256 并钉牢官网/README 链接
+- [ ] Phase 2 收口与传播：在真实 PDF 阅读器录制 15 秒实拍 GIF 替换 README 示意横幅、补齐双平台真实 PDF/API/卸载验收、提交 SignPath 免费签名申请并按 `docs/LAUNCH.md` 启动社区推广
 - [ ] Phase 3：Windows UIA 原句捕获、离线词库继续扩充至 5,000 词、FSRS 间隔重复算法、Homebrew Cask / winget 与 Zotero / 浏览器扩展
 
 ## README 与宣传主页更新

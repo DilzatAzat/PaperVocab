@@ -6,97 +6,93 @@
 
 <p align="center"><strong>Not another popup translator.<br>PaperVocab remembers which paper you met every word in.</strong></p>
 
-<p align="center"><a href="https://dilzat.com/PaperVocab/">Product site</a> · <a href="#download">Download</a> · <a href="docs/GETTING_STARTED.en.md">Getting started</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">Share your experience</a></p>
+<p align="center"><a href="https://dilzat.com/PaperVocab/">Product site</a> · <a href="#download">Download v0.2.0</a> · <a href="docs/GETTING_STARTED.en.md">Getting started</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">Share your experience</a></p>
 
-Every other lookup tool forgets the word the moment you close the popup. PaperVocab keeps the encounter: the sentence you met it in, the paper it came from, and how many times you have looked it up before.
+Every other lookup tool forgets the word the moment you close the popup. PaperVocab keeps the encounter: the sentence you met it in (where the reader exposes it), the paper it came from, and how many times you have looked it up before.
 
 ### Three things it does that a translator does not
 
-- **Encounter history with the original sentence.** The fourth time you look up `robust`, the popup tells you it is the fourth time, across three papers, and shows you the sentences.
-- **An offline academic lexicon, then a paper-context sense on top.** A bundled, curated lexicon answers instantly with no API key and no network. Add your own API key and the same word gets the sense it carries *in your paper* — `significant` as "statistically significant", not "important".
-- **One-click export to Obsidian and Anki.** Markdown entries for your vault, or an `.apkg` deck with the paper sentence on the front. PaperVocab feeds the tools you already use instead of replacing them.
+- **Encounter history with the original sentence.** The fourth time you look up `robust`, the popup tells you it is the fourth time, across three papers, and shows you the captured sentences and source titles. Group your library by paper or expand any word's full timeline.
+- **A 2,800+ term offline academic lexicon, then a paper-context sense on top.** A bundled MIT-licensed academic lexicon answers instantly with no API key and no network. Add your own key (OpenAI-compatible, Anthropic Claude, or Google Gemini) and the same word gets the sense it carries *in your paper* — `significant` as "statistically significant", not "important".
+- **One-click export to Obsidian and Anki.** Idempotent paper-grouped Markdown for your Obsidian vault, or a standard `.apkg` deck with definitions and available sentences. PaperVocab feeds the tools you already use instead of replacing them.
 
-> **Version status, read this before downloading.** The three features above are implemented on the `phase2-encounter-moat` branch and pass the automated gates, but they are **not in the installers below**. The downloadable `v0.1.0` (Windows) and `macos-v0.1.0-beta.1` (Mac) builds are the earlier release: global capture, local library, and review, with translation requiring your own API key. Desktop acceptance on real PDFs is still outstanding for both.
-
-The banner above is a **flow illustration, not a screen recording**, and its example explanation is not an API acceptance record. A 15-second real-capture GIF will replace it once desktop acceptance is complete.
+The banner above is a **flow illustration, not a screen recording**, and its example explanation is not an API acceptance record. A 15-second real-capture GIF will replace it once full desktop acceptance is complete.
 
 ## Download
 
-Use a packaged installer. You do not need Node.js, Rust or a development terminal.
+Use a packaged `v0.2.0` installer. You do not need Node.js, Rust, or a development terminal.
 
 | Platform | Installer | Requirements and version |
 | --- | --- | --- |
-| Windows | [Download Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe) | Windows 10/11 · v0.1.0 |
-| Mac · M series | [Download Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg) | macOS 11+ · Preview |
-| Mac · Intel | [Download Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg) | macOS 11+ · Preview |
+| Windows | [Download Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe) | Windows 10/11 · v0.2.0 |
+| Mac · M series | [Download Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg) | macOS 11+ · v0.2.0 |
+| Mac · Intel | [Download Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg) | macOS 11+ · v0.2.0 |
 
-Windows: run the installer and launch from the desktop or Start menu. If WebView2 is missing, installation needs internet access to download it. Mac: choose the DMG for your chip, move the app into Applications, and follow Settings to grant Accessibility access before capturing words.
+Windows: run the installer and launch from the desktop or Start menu. If WebView2 is missing, installation needs internet access to download it. Mac: choose the DMG for your chip, move the app into Applications, and grant Accessibility access under Settings before capturing words.
 
-**This is an early release.** The Windows package is unsigned and may trigger Edge's uncommon-download warning, an unknown publisher message or SmartScreen. The Mac preview has no Developer ID signing or notarization. See the [Windows release and checksums](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.1.0), [Mac release and checksums](https://github.com/DilzatAzat/PaperVocab/releases/tag/macos-v0.1.0-beta.1), and [download notes](docs/DOWNLOAD_TRUST.md). Verify the SHA-256 of what you downloaded against the `SHA256SUMS.txt` published in the same release. Full real PDF, real API and install/uninstall acceptance is still being completed; compatibility with every reader is not claimed.
+**Verification and signing.** One `SHA256SUMS.txt` in the [v0.2.0 release](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0) covers all three installers. Compare the SHA-256 of your download against the line for its exact filename. The Windows installer is **unsigned** and may trigger Edge's uncommon-download warning, an unknown publisher message, or SmartScreen. The macOS apps are **ad-hoc signed** without Apple Developer ID signing or notarization. See [download notes](docs/DOWNLOAD_TRUST.md) and the [Code signing policy](CODE_SIGNING_POLICY.md). Full real PDF, real API, and install/uninstall desktop acceptance across readers is ongoing; compatibility with every PDF reader is not claimed.
 
 ## Start with one word
 
-In `v0.1.0` an API key is required for any explanation. Offline lookup arrives with the next release.
+No API key or account is required to get started.
 
-1. **Configure translation.** Open Settings and enter your provider's API Base URL, model ID and API key. Choose a target language and save.
-2. **Capture a selection.** Select a word in a copyable English PDF or browser. The default shortcut is `Ctrl+Shift+L` on Windows or `⌘+Shift+L` on Mac. Release the keys and wait for the explanation; use the shortcut actually registered in Settings.
-3. **Revisit and review.** Open the word library (收词汇总), search or filter by first collection date. In due reviews (到期复习), reveal the meaning and choose Unknown / Somewhat familiar / Known.
+1. **Look up your first word offline.** Select `robust` in a copyable English PDF or browser and press `Ctrl+Shift+L` (`⌃⇧L` on Mac, customizable in Settings). Release the keys — the popup shows the offline academic definition immediately and saves the encounter locally.
+2. **Optional: add your own API for paper-context senses.** Open Settings → Translation service and pick a preset (**DeepSeek, OpenAI, Claude, Gemini, Qwen, Kimi, Zhipu GLM**) or **Custom** across three native protocols (**OpenAI-compatible, Anthropic Messages, Google Gemini**). Paste your key and click **Test connection**.
+3. **Revisit, review, and export.** Group your word library by paper, expand any word's encounter timeline, review due words with `Space`/`Enter` + `1`/`2`/`3`, or export to Obsidian Markdown and Anki `.apkg`.
 
-If capture fails, the main window offers manual input as a fallback. Closing the main window keeps the app in the tray/menu bar; choose Quit from its menu to exit completely.
+If capture fails, the main window offers manual input (with an optional sentence field) as a fallback. Closing the main window keeps the app in the tray/menu bar; choose Quit from its menu to exit completely.
 
-Unsure what to enter? The [getting started guide](docs/GETTING_STARTED.en.md) explains the fields and common failures. **Saving settings does not verify the API.** Start with a public test word such as `robust` and complete one translation.
+Need details on endpoints, protocols, or macOS Accessibility reset (`tccutil reset Accessibility com.papervocab.app`)? Read the [getting started guide](docs/GETTING_STARTED.en.md). **Saving settings does not verify the API** — always click **Test connection** first.
 
 ## Useful while reading
 
-| What you need | What PaperVocab does |
+| What you need | What PaperVocab v0.2.0 does |
 | --- | --- |
-| Understand a word and keep reading | A global shortcut and compact popup with part of speech, meaning and a brief explanation |
-| Keep the word when a request fails | Saves to local SQLite before translating; the original remains available for retry |
-| Notice the same word again | Reuses successful cached explanations and adds an encounter |
-| Find yesterday's words | One library, total word count, search and first collection date filter |
-| Remember what you read | Due reviews, reveal on request, and three ratings; an encounter is separate from a review |
-| Choose your own translation service | Configure a service compatible with the OpenAI Chat Completions protocol |
+| Instant meaning without setup | Bundled 2,800+ term MIT academic dictionary handles words, phrases, and inflections offline with zero network calls |
+| Context-aware meaning for your paper | Optional two-layer lookup: offline sense appears immediately, then your chosen AI adds a sense grounded in the captured sentence |
+| Remember which papers used a word | Encounter history shows repeat counts, source titles, and captured sentences (via macOS Accessibility; Windows records source title and supports manual sentences) |
+| Choose any mainstream model | Native OpenAI-compatible, Anthropic Messages (Claude), and Google Gemini protocols with 7 mainstream presets and cross-provider key isolation |
+| Keep reading without losing focus | Non-activating rounded macOS `NSPanel` (native top-left close dot) and Windows floating HUD; paper-toned light/dark theme |
+| Review or export to your own tools | Built-in due reviews (`1`/`2`/`3`), idempotent Obsidian Markdown export, pure-Rust Anki `.apkg` deck export, and JSON backup/merge |
 
-Explanation languages: **Chinese, English, German, French and Japanese**, with Chinese as the default. The source is English paper text. This setting changes the explanation language, not the app interface. Each word currently keeps its latest explanation in one target language and can be translated again after switching.
-
-The desktop interface currently uses Chinese. This README being in English does not mean the app ships an English UI.
+The desktop interface supports **English and Chinese** (Settings → Appearance → Interface language). Explanation target languages include **Chinese, English, German, French, and Japanese**. Each word currently keeps its latest explanation in one target language and can be retranslated after switching.
 
 ## Questions
 
-**Does it require OpenAI?** It implements the **OpenAI Chat Completions compatible protocol**, rather than requiring OpenAI as the provider. Other services can be configured if their request and response formats are compatible. Native Anthropic Messages, native Gemini APIs and other protocols are not supported directly. Protocol support does not mean every provider or model has been tested.
+**Does it only work with OpenAI?** No. `v0.2.0` natively speaks **OpenAI-compatible Chat Completions**, **Anthropic Messages (Claude)**, and **Google Gemini** (sending the key via `x-goog-api-key` header, never in the URL), with presets for DeepSeek, OpenAI, Claude, Gemini, Qwen, Kimi, Zhipu GLM, and custom endpoints. Protocol support is implemented and verified against local mock HTTP servers; not every provider or model has been tested with a live paid account.
 
-**Can I use it offline?** Saved vocabulary and explanations can be viewed and reviewed offline. In `v0.1.0`, every new explanation needs your configured API and a network connection; no offline dictionary is bundled. The next release adds a bundled academic lexicon that answers without a key or a network, while contextual senses still require the API.
+**Can I use it offline?** Yes. The bundled 2,800+ term academic dictionary answers offline with zero API key and zero outbound requests, and your saved library, encounter history, review schedule, and Obsidian/Anki exports all work locally. Unlisted words are saved locally and can be translated once you configure an API.
 
-**Where do my words and keys go?** The library stays on your device. Keys use Windows Credential Manager or macOS Keychain. Translation sends the collected text to your chosen provider, whose privacy and billing policies apply. The app does not continuously upload clipboard history. Read the [Privacy policy](PRIVACY.md).
+**Where do my words and keys go?** The library stays in local SQLite on your device. Keys are stored in Windows Credential Manager or macOS Keychain (and cold startup does not prompt for Keychain access). Offline lookup sends zero network requests. When AI translation is enabled, the selected text and available source sentence are sent to your chosen provider, whose privacy and billing policies apply. PaperVocab does not continuously upload clipboard history. Read the [Privacy policy](PRIVACY.md).
 
-**Does it work with scanned PDFs?** There is no OCR. Capture requires selectable, copyable text. Scanned images and PDFs that prohibit copying may fail; manual input does not validate global capture.
+**Does it work with scanned PDFs?** There is no OCR. Capture requires selectable, copyable text. Scanned images and copy-restricted PDFs may fail; manual input does not validate global capture.
 
-**Is there a mobile app or sync?** There are no mobile apps, accounts or cloud sync, and PaperVocab does not include a PDF reader. JSON backup commands exist in `v0.1.0`; Markdown and Anki export arrive with the next release.
+**Is there a mobile app or cloud sync?** There are no mobile apps, accounts, or cloud sync, and PaperVocab is not a PDF reader. Use Obsidian Markdown export, Anki `.apkg` export, or JSON backup/merge to move your vocabulary between tools or machines.
 
 ## Help it grow
 
-If PaperVocab helps your reading, share the [product site](https://dilzat.com/PaperVocab/) with someone who reads papers, or Star the repository to follow future versions.
+If PaperVocab helps your reading, share the [product site](https://dilzat.com/PaperVocab/) with someone who reads papers, or Star the repository to follow future releases.
 
-One real experience is especially useful: your OS and reader, whether your first translation worked, and where you got stuck. [Share your experience](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml) · [Report a bug](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml). Keep API keys, private libraries and full paper text out of public reports.
+Real-world feedback is especially valuable: your OS and PDF reader, whether your first offline and API lookups worked, and where you got stuck. [Share your experience](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml) · [Report a bug](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml). Keep API keys, private libraries, and full paper text out of public reports.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing code and use [SECURITY.md](SECURITY.md) for private security reports. Reader testing, a clearer setup flow and additional API protocols are welcome contributions.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing code and use [SECURITY.md](SECURITY.md) for private security reports. Reader compatibility testing, Windows UIA sentence capture, and lexicon additions are welcome contributions.
 
 <details>
 <summary>Development, builds and verification</summary>
 
-Tauri 2 + React / TypeScript + Rust + SQLite. `master` mainly maintains the public site. Choose the platform branch for desktop work: [Windows](https://github.com/DilzatAzat/PaperVocab/tree/codex/windows) / [macOS](https://github.com/DilzatAzat/PaperVocab/tree/codex/macos), and run desktop builds on that platform.
+Tauri 2 + React / TypeScript + Rust + SQLite. `master` is the unified cross-platform branch for Windows, macOS, and the public site.
 
 ```bash
 git clone https://github.com/DilzatAzat/PaperVocab.git
 cd PaperVocab
-git switch codex/windows  # Use codex/macos for Mac
 pnpm install --frozen-lockfile
 pnpm test
 pnpm exec tsc --noEmit
+cargo test --locked --manifest-path src-tauri/Cargo.toml
 pnpm tauri dev
 ```
 
-Build with `pnpm tauri build`: NSIS on Windows, app/DMG on Mac. See [AGENTS.md](AGENTS.md) for real commands and the recovery entry point, and the [Windows](docs/WINDOWS_TEST.md) / [Mac](docs/MACOS_TEST.md) acceptance checklists. A build is not a substitute for desktop acceptance. Signing status is documented in the [Code signing policy](CODE_SIGNING_POLICY.md).
+Build with `pnpm tauri build`: NSIS on Windows, `.app`/`.dmg` on macOS. See [AGENTS.md](AGENTS.md) for real commands and the recovery entry point, and the [Windows](docs/WINDOWS_TEST.md) / [Mac](docs/MACOS_TEST.md) acceptance checklists. A build is not a substitute for desktop acceptance. Signing status is documented in the [Code signing policy](CODE_SIGNING_POLICY.md).
 
 </details>
 

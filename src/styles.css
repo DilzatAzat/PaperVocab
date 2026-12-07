@@ -289,10 +289,13 @@ h1 { margin: 0; color: var(--text); font-family: var(--font-display); font-size:
 .settings-intro h2 { margin: 0 0 6px; font-size: 17px; }
 .settings-intro p { margin: 0 0 18px; color: var(--text-3); font-size: 12.5px; line-height: 1.7; }
 .field { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 18px; margin: 12px 0; color: var(--text-2); font-size: 13px; }
-.field > input, .field > select { width: 100%; }
+.field > input, .field > select, .field > div > input { width: 100%; }
 .field-label { align-self: center; }
 .field-hint { display: block; margin-top: 6px; color: var(--text-4); font-size: 11.5px; }
 .field-hint.is-error { color: var(--danger); }
+.field-hint.is-warn { color: #9a6a1c; }
+:root[data-theme="dark"] .field-hint.is-warn { color: #e2b66a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .field-hint.is-warn { color: #e2b66a; } }
 .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .preset-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; color: var(--text-2); background: var(--surface-strong); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12.5px; }
 .preset-chip small { color: var(--text-4); font-size: 10.5px; }

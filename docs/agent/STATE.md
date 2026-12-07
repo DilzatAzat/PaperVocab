@@ -16,6 +16,10 @@
 - 前端学术纸感统一与交互升级（`src/`、`index.html`、`tests/frontend.test.mjs`）：
   - 统一为暖纸色 + 深森林绿 + 英文衬线词头视觉系统，移除玻璃模糊割裂感。
   - 新增 `src/components/EncounterHistory.tsx` 与 `src/encounters.ts`：浮窗展示双层来源徽标与「第 N 次遇见 · 来自 M 篇论文」遇见史卡片（高亮原句目标词，无原句安静降级）；词本支持按论文分组与按需展开完整遇见时间线；设置页接通 Obsidian `.md` 与 Anki `.apkg` 一键导出；首次引导不再把 API Key 设为使用前提。
+- 2026-12-07 多原生协议与主流模型预设升级：
+  - 后端 `src-tauri/src/translation.rs` 与 `lib.rs` 接入三大原生协议：`openai`（Chat Completions）、`anthropic`（Messages `/v1/messages` + `x-api-key` + `anthropic-version`）、`gemini`（`generateContent` + `x-goog-api-key` Header，密钥绝不拼进 URL），并阻止跨 origin 重定向转发凭据；`save_settings` 与 `test_api_connection` 严格校验协议与 origin，切换服务商/协议时禁止静默复用旧密钥。
+  - 前端 `src/presets.ts`、`src/pages/SettingsPage.tsx`、`src/messages.ts` 移除冷门预设（`SiliconFlow`/`Ollama`），改为 **DeepSeek · OpenAI · Claude · Gemini · 通义千问 · Kimi · 智谱 GLM · 自定义** + 三协议联动选择与跨服务商密钥提示。
+  - 本轮验证：`node --test tests/*.test.mjs` **81/81 通过**、`tsc` / `vite build` / `git diff --check` 通过；`cargo fmt --check`、`cargo test --locked` **41/41 通过**（含三协议本机 mock HTTP 端到端测试与跨服务商密钥零外发断言）、`cargo clippy -D warnings` 通过。
 - 2026-12-07 macOS 真机首测修复（3 项）：
   - 启动零钥匙串密码弹窗：`get_settings` 优先内存缓存，冷启动仅读 SQLite 非敏感布尔标记 `has_api_key`（不触碰 Keychain、不存密钥原文）；macOS 覆盖写入改走 `Security.framework` 直接新增/更新，避免 `keyring::set_password` 内部先查旧密钥触发弹窗。
   - 原生 macOS 浮窗适配：`src/components/CapturePopup.tsx` 在 macOS 下将关闭键移至左上角（`12px` 珊瑚红点 + 悬停现 `×` + `24px` 非激活首击热区，Windows 保持右上角 `×`）、收紧 `38px` 顶栏与 `0.5px` 细边框；`src-tauri/src/popup.rs` 启用圆角裁切与 `invalidateShadow()`，浮窗默认高度增至 `340px`。

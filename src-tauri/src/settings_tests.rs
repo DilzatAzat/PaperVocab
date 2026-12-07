@@ -122,3 +122,28 @@ fn rejected_credential_write_rolls_back_settings_and_presence() {
     assert!(!actual.has_api_key);
     assert_eq!(credentials.reads.load(Ordering::SeqCst), 0);
 }
+
+#[test]
+fn legacy_key_isolated_on_switch_and_same_origin_edits_reuse_it() {
+    let credentials = MockCredentials::default();
+    *credentials.value.lock().unwrap() = Some("legacy-fixture".into());
+    let state = state(&credentials);
+    let old = settings_snapshot(&state).unwrap();
+    let mut next = settings_snapshot(&state).unwrap();
+    next.api_base_url = "https://another.example/v1".into();
+    next.api_protocol = "anthropic".into();
+    assert!(state.persist_settings(&old, &mut next, None).is_err());
+    assert_eq!(settings_snapshot(&state).unwrap().api_protocol, "openai");
+    state
+        .persist_settings(&old, &mut next, Some("replacement"))
+        .unwrap();
+    let saved = settings_snapshot(&state).unwrap();
+    assert_eq!(saved.api_protocol, "anthropic");
+    next.api_base_url = "https://ANOTHER.example:443/proxy".into();
+    next.model = "different-model".into();
+    state.persist_settings(&saved, &mut next, None).unwrap();
+    for other in ["http://another.example", "https://another.example:8443"] {
+        assert!(!translation::same_provider(&saved, other, "anthropic"));
+    }
+    assert_eq!(state.api_key().unwrap().as_deref(), Some("replacement"));
+}

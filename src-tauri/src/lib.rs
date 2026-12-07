@@ -8,7 +8,7 @@ use std::sync::{
     atomic::{AtomicBool, Ordering},
     Mutex,
 };
-use std::{thread, time::Duration};
+use std::thread;
 use tauri::{Manager, State};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 mod backup;
@@ -20,6 +20,7 @@ mod popup;
 mod translation;
 
 use platform::DEFAULT_SHORTCUT;
+use translation::ApiProtocol;
 const DEFAULT_TARGET_LANGUAGE: &str = "中文";
 const KEYRING_SERVICE: &str = "PaperVocab";
 const KEYRING_USER: &str = "translation-api-key";
@@ -91,6 +92,7 @@ struct Review {
 
 #[derive(Debug, Serialize)]
 struct Settings {
+    api_protocol: String,
     api_base_url: String,
     model: String,
     target_language: String,
@@ -464,6 +466,7 @@ fn save_encounter(
 }
 
 struct CloudSettings {
+    protocol: ApiProtocol,
     base: String,
     model: String,
     key: String,
@@ -476,6 +479,7 @@ fn cloud_settings(state: &AppState) -> Result<Option<CloudSettings>, String> {
     };
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
     Ok(Some(CloudSettings {
+        protocol: ApiProtocol::parse(&get_setting(&db, "api_protocol", "openai"))?,
         base: get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
         model: get_setting(&db, "model", "gpt-4o-mini"),
         key,
@@ -493,9 +497,7 @@ fn translate_job(
             .map(|c| {
                 translation::request(
                     &state.client,
-                    &c.base,
-                    &c.model,
-                    &c.key,
+                    &c,
                     &word.translation_language,
                     &word.original,
                     job.sentence.as_deref(),
@@ -805,6 +807,7 @@ fn settings_snapshot(state: &AppState) -> Result<Settings, String> {
     let cache = state.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
     Ok(Settings {
+        api_protocol: get_setting(&db, "api_protocol", "openai"),
         api_base_url: get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
         model: get_setting(&db, "model", "gpt-4o-mini"),
         target_language: get_target_language(&db),
@@ -830,6 +833,7 @@ async fn get_settings(app: tauri::AppHandle) -> Result<Settings, String> {
 
 fn store_settings(tx: &rusqlite::Transaction<'_>, settings: &Settings) -> Result<(), String> {
     for (key, value) in [
+        ("api_protocol", &settings.api_protocol),
         ("api_base_url", &settings.api_base_url),
         ("model", &settings.model),
         ("target_language", &settings.target_language),
@@ -852,9 +856,17 @@ impl AppState {
                 let db = self.db.lock().map_err(|_| "数据库锁定失败")?;
                 get_setting(&db, "has_api_key", "").is_empty()
             };
-            if needs_confirmation {
-                // Older databases have no presence marker. Confirm on explicit save.
-                self.api_key()?;
+            let switched = !translation::same_provider(old, &next.api_base_url, &next.api_protocol);
+            let has_key = if old.has_api_key {
+                true
+            } else if needs_confirmation || switched {
+                // A legacy or stale marker must not rebind an existing credential.
+                self.api_key()?.is_some()
+            } else {
+                false
+            };
+            if switched && has_key {
+                return Err("切换服务商或协议时请重新填写对应的 API 密钥".into());
             }
         }
         let mut cache = self.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
@@ -890,9 +902,11 @@ async fn save_settings(
     model: String,
     target_language: String,
     api_key_value: Option<String>,
+    api_protocol: Option<String>,
     shortcut: String,
 ) -> Result<Settings, String> {
-    translation::endpoint(&base_url, &model)?;
+    let api_protocol = api_protocol.unwrap_or_else(|| "openai".into());
+    translation::endpoint(ApiProtocol::parse(&api_protocol)?, &base_url, &model)?;
     let shortcut = shortcut.trim().to_uppercase();
     shortcut
         .parse::<tauri_plugin_global_shortcut::Shortcut>()
@@ -907,6 +921,7 @@ async fn save_settings(
             .map(str::trim)
             .filter(|s| !s.is_empty());
         let mut next = Settings {
+            api_protocol,
             api_base_url: base_url.trim().into(),
             model: model.trim().into(),
             target_language: language,
@@ -1106,7 +1121,7 @@ pub fn run() {
             app.manage(AppState {
                 db: Mutex::new(connection),
                 popup: Mutex::default(),
-                client: Client::builder().timeout(Duration::from_secs(20)).build()?,
+                client: translation::client_builder().build()?,
                 credentials: Box::new(SystemCredentials),
                 api_key_cache: Mutex::new(None),
                 settings_change: Mutex::new(()),
@@ -1273,6 +1288,7 @@ mod tests {
         let db = database();
         db.execute_batch("CREATE TRIGGER fail_model BEFORE INSERT ON settings WHEN NEW.key='model' BEGIN SELECT RAISE(ABORT,'write failure'); END;").unwrap();
         let next = Settings {
+            api_protocol: "openai".into(),
             api_base_url: "http://localhost".into(),
             model: "m".into(),
             target_language: "English".into(),

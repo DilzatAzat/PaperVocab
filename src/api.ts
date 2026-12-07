@@ -1,7 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ApiTestResult, CaptureEvent, Encounter, LibraryStats, PlatformInfo, PlatformOs, Review, Settings, Word } from "./types";
+import type { ApiProtocol, ApiTestResult, CaptureEvent, Encounter, LibraryStats, PlatformInfo, PlatformOs, Review, Settings, Word } from "./types";
 
 export type {
+  ApiProtocol,
   ApiTestResult,
   CaptureEvent,
   Encounter,
@@ -32,6 +33,7 @@ export const previewPlatform: PlatformInfo = guessedOs === "macos"
   : { os: "windows", default_shortcut: "CTRL+SHIFT+L", copy_shortcut: "Ctrl+C", credential_store: "Windows 凭据管理器", accessibility_required: false, accessibility_granted: true };
 
 export const defaultSettings: Settings = {
+  api_protocol: "openai",
   api_base_url: "https://api.openai.com/v1",
   model: "gpt-4o-mini",
   target_language: "中文",
@@ -55,10 +57,10 @@ export const api = {
   openCapturePermissionSettings: () => invoke<void>("open_capture_permission_settings"),
   /** Kept for compatibility. The main window must not call this on capture events; Rust shows the popup. */
   showCaptureWindow: () => invoke<void>("show_capture_window"),
-  saveSettings: (baseUrl: string, model: string, targetLanguage: string, apiKey: string, shortcut: string) =>
-    invoke<Settings>("save_settings", { baseUrl, model, targetLanguage, apiKeyValue: apiKey || null, shortcut }),
-  testApiConnection: (baseUrl: string, model: string, apiKey?: string) =>
-    invoke<ApiTestResult>("test_api_connection", { baseUrl, model, apiKeyValue: apiKey || null }),
+  saveSettings: (baseUrl: string, model: string, targetLanguage: string, apiKey: string, shortcut: string, apiProtocol: ApiProtocol) =>
+    invoke<Settings>("save_settings", { baseUrl, model, targetLanguage, apiKeyValue: apiKey || null, shortcut, apiProtocol }),
+  testApiConnection: (baseUrl: string, model: string, apiKey: string | undefined, apiProtocol: ApiProtocol) =>
+    invoke<ApiTestResult>("test_api_connection", { baseUrl, model, apiKeyValue: apiKey || null, apiProtocol }),
   retry: (wordId: number) => invoke<void>("retry_translation", { wordId }),
   dismissCapturePopup: () => invoke<void>("dismiss_capture_popup"),
   /** Native drag of the popup window; falls back to the webview drag if the command is unavailable. */

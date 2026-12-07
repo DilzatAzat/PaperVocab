@@ -44,7 +44,11 @@ export type Encounter = {
 export type Review = { id: number; word_id: number; rating: string; reviewed_at: string; due_at: string };
 export type ReviewRating = "unknown" | "familiar" | "known";
 
+/** Wire protocol the backend uses to reach the configured service. */
+export type ApiProtocol = "openai" | "anthropic" | "gemini";
+
 export type Settings = {
+  api_protocol: ApiProtocol;
   api_base_url: string;
   model: string;
   target_language: string;

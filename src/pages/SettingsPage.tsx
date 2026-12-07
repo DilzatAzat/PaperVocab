@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CircleAlert, CircleCheck, Download, FileText, Layers, Plug, ShieldCheck, Upload } from "lucide-react";
-import { api, tauriAvailable, type ApiTestResult, type PlatformInfo, type Settings } from "../api";
+import { api, tauriAvailable, type ApiProtocol, type ApiTestResult, type PlatformInfo, type Settings } from "../api";
 import { ShortcutRecorder } from "../components/ShortcutRecorder";
 import { ankiFileName, glossaryFileName } from "../encounters";
 import { useI18n, type Locale } from "../i18n";
 import type { ThemeMode } from "../preferences";
-import { matchPreset, providerPresets } from "../presets";
+import { apiProtocols, keyHint, matchPreset, normalizeProtocol, providerPresets } from "../presets";
 
 const TARGET_LANGUAGES = ["中文", "English", "Deutsch", "Français", "日本語"];
 /** Must match `identifier` in src-tauri/tauri.conf.json, or the reset silently targets nothing. */
 const TCC_RESET_COMMAND = "tccutil reset Accessibility com.papervocab.app";
+const BASE_URL_EXAMPLE: Record<ApiProtocol, string> = {
+  openai: "https://api.openai.com/v1",
+  anthropic: "https://api.anthropic.com/v1",
+  gemini: "https://generativelanguage.googleapis.com/v1beta",
+};
 
 type Props = {
   settings: Settings | null;
@@ -46,6 +51,7 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
   const [model, setModel] = useState(settings?.model || "gpt-4o-mini");
   const [targetLanguage, setTargetLanguage] = useState(settings?.target_language || "中文");
   const [key, setKey] = useState("");
+  const [protocol, setProtocol] = useState<ApiProtocol>(normalizeProtocol(settings?.api_protocol));
   const [shortcut, setShortcut] = useState(settings?.shortcut || platform.default_shortcut);
   const [saveNotice, setSaveNotice] = useState<Notice>(null);
   const [testing, setTesting] = useState(false);
@@ -61,6 +67,7 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     if (!settings) return;
     setBaseUrl(settings.api_base_url);
     setModel(settings.model);
+    setProtocol(normalizeProtocol(settings.api_protocol));
     setTargetLanguage(settings.target_language);
     setShortcut(settings.shortcut);
   }, [settings]);
@@ -74,23 +81,32 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     return () => window.removeEventListener("focus", refresh);
   }, [platform.accessibility_required, onPlatformChanged]);
 
-  const activePreset = matchPreset(baseUrl);
-  const keyPlaceholder = activePreset?.localNoKey ? t("settings.apiKeyLocal") : settings?.has_api_key ? t("settings.apiKeySaved") : "sk-…";
+  const activePreset = matchPreset(baseUrl, protocol);
+  const hint = keyHint(settings, baseUrl, protocol);
+  // Only promise "blank keeps the saved key" while the form still points at that same service.
+  const keyPlaceholder = hint.kind === "saved" ? t("settings.apiKeySaved") : hint.example;
 
   const choosePreset = (id: string) => {
     const preset = providerPresets.find((item) => item.id === id);
     setTestResult(null);
     setTestError("");
     if (!preset) return;
+    // A preset is one coherent choice: protocol, endpoint and a fast default model together.
+    setProtocol(preset.protocol);
     setBaseUrl(preset.baseUrl);
     setModel(preset.model);
-    if (preset.localNoKey && !key && !settings?.has_api_key) setKey("ollama");
+  };
+
+  const chooseProtocol = (next: ApiProtocol) => {
+    setProtocol(next);
+    setTestResult(null);
+    setTestError("");
   };
 
   const save = async () => {
     if (!tauriAvailable) { setSaveNotice({ kind: "error", text: t("settings.saveNeedsDesktop") }); return; }
     try {
-      const next = await api.saveSettings(baseUrl.trim(), model.trim(), targetLanguage, key, shortcut);
+      const next = await api.saveSettings(baseUrl.trim(), model.trim(), targetLanguage, key, shortcut, protocol);
       onSaved(next);
       setKey("");
       setSaveNotice(next.shortcut_error ? { kind: "error", text: next.shortcut_error } : { kind: "ok", text: t("settings.saved") });
@@ -102,7 +118,7 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     setTestError("");
     if (!tauriAvailable) { setTestError(t("settings.testNeedsDesktop")); return; }
     setTesting(true);
-    try { setTestResult(await api.testApiConnection(baseUrl.trim(), model.trim(), key || undefined)); }
+    try { setTestResult(await api.testApiConnection(baseUrl.trim(), model.trim(), key || undefined, protocol)); }
     catch (error) { setTestError(String(error)); }
     finally { setTesting(false); }
   };
@@ -182,15 +198,25 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
         <span className="field-label">{t("settings.presets")}</span>
         <div className="preset-row" role="radiogroup" aria-label={t("settings.presets")}>
           {providerPresets.map((preset) => <button key={preset.id} type="button" role="radio" aria-checked={activePreset?.id === preset.id} className={`preset-chip ${activePreset?.id === preset.id ? "is-active" : ""}`} onClick={() => choosePreset(preset.id)}>
-            {preset.label}{preset.localNoKey && <small>{t("settings.presetLocal")}</small>}
+            {preset.label}
           </button>)}
           <span className={`preset-chip is-static ${activePreset ? "" : "is-active"}`} aria-hidden={Boolean(activePreset)}>{t("settings.presetCustom")}</span>
         </div>
       </div>
 
-      <label className="field">{t("settings.baseUrl")}<input value={baseUrl} onChange={(event) => { setBaseUrl(event.target.value); setTestResult(null); }} placeholder="https://api.openai.com/v1" spellCheck={false} /></label>
+      <div className="field">
+        <span className="field-label">{t("settings.protocol")}</span>
+        <div>
+          <div className="segmented" role="radiogroup" aria-label={t("settings.protocol")}>
+            {apiProtocols.map((value) => <button key={value} type="button" role="radio" aria-checked={protocol === value} className={protocol === value ? "is-active" : ""} onClick={() => chooseProtocol(value)}>{t(`protocol.${value}`)}</button>)}
+          </div>
+          <span className="field-hint">{t(`protocol.${protocol}.hint`)}</span>
+        </div>
+      </div>
+
+      <label className="field">{t("settings.baseUrl")}<input value={baseUrl} onChange={(event) => { setBaseUrl(event.target.value); setTestResult(null); }} placeholder={BASE_URL_EXAMPLE[protocol]} spellCheck={false} /></label>
       <label className="field">{t("settings.model")}<input value={model} onChange={(event) => { setModel(event.target.value); setTestResult(null); }} placeholder="gpt-4o-mini" spellCheck={false} /></label>
-      <label className="field">{t("settings.apiKey")}<input type="password" value={key} onChange={(event) => setKey(event.target.value)} placeholder={keyPlaceholder} autoComplete="off" /></label>
+      <label className="field">{t("settings.apiKey")}<div><input type="password" value={key} onChange={(event) => setKey(event.target.value)} placeholder={keyPlaceholder} autoComplete="off" />{hint.kind === "replace" && <span className="field-hint is-warn">{t("settings.apiKeyOtherService")}</span>}</div></label>
       <label className="field">{t("settings.targetLanguage")}<select value={targetLanguage} onChange={(event) => setTargetLanguage(event.target.value)}>{TARGET_LANGUAGES.map((language) => <option key={language} value={language}>{language}</option>)}</select></label>
 
       <div className="test-row">

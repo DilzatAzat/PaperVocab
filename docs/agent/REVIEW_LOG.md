@@ -1,5 +1,10 @@
 # 审查记录
 
+## 2026-12-07：三大原生协议与主流预设升级复核
+
+- 后端协议与安全隔离（Codex + Antigravity）：`translation.rs` 新增 `ApiProtocol`（`openai` / `anthropic` / `gemini`），Gemini 仅通过 `x-goog-api-key` Header 传密钥（绝不入 URL）、校验 model 路径字符安全、HTTP 客户端阻止跨 origin 重定向转发凭据；`save_settings` 与 `test_api_connection` 切换协议或 origin 时拒绝静默复用旧密钥。`cargo fmt --check`、`cargo test --locked`（41/41，含三协议本机 `127.0.0.1` mock HTTP 与跨服务商零外发断言）、`cargo clippy -D warnings` 全部通过。
+- 前端主流预设与交互（Claude Code + Antigravity）：移除 `SiliconFlow`/`Ollama` 预设，上线 7 大主流预设（DeepSeek / OpenAI / Claude / Gemini / 通义千问 / Kimi / 智谱 GLM）+ 自定义与三协议联动选择，`keyHint` 跨服务商切换时明确提示输入新密钥；`node --test tests/*.test.mjs` 81/81、`tsc --noEmit`、`vite build`、`git diff --check` 全部通过。真实 Claude / Gemini 线上 API 仍待用户填写真实 Key 实测。
+
 ## 2026-12-07：macOS 真机首测 3 项体验缺陷修复复核
 
 - 根因与修复：

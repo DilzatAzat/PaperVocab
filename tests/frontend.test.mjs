@@ -90,15 +90,67 @@ test("recorded shortcuts round-trip through the label formatter", () => {
   assert.equal(shortcut.formatShortcut(recorded.value, "windows"), "Ctrl + Alt + J");
 });
 
-test("provider presets are OpenAI-compatible base URLs and match loosely", () => {
-  for (const preset of presets.providerPresets) {
-    assert.match(preset.baseUrl, /^https?:\/\/[^/]+.*\/v1$/, preset.id);
-    assert.ok(preset.model, preset.id);
+test("the seven mainstream presets cover all three protocols and drop the niche ones", () => {
+  const ids = presets.providerPresets.map((preset) => preset.id);
+  assert.deepEqual(ids, ["deepseek", "openai", "anthropic", "gemini", "qwen", "kimi", "zhipu"]);
+  for (const gone of ["ollama", "siliconflow", "openrouter"]) {
+    assert.ok(!ids.includes(gone), `${gone} must no longer occupy a preset chip`);
   }
-  assert.equal(presets.matchPreset("https://api.deepseek.com/v1/")?.id, "deepseek");
-  assert.equal(presets.matchPreset("https://API.OpenAI.com/v1/chat/completions")?.id, "openai");
-  assert.equal(presets.matchPreset("http://localhost:11434/v1")?.localNoKey, true);
-  assert.equal(presets.matchPreset("https://example.com/v1"), null);
+  for (const preset of presets.providerPresets) {
+    assert.match(preset.baseUrl, /^https:\/\/[^/]+\/\S+$/, preset.id);
+    assert.ok(preset.model, preset.id);
+    assert.ok(presets.apiProtocols.includes(preset.protocol), preset.id);
+  }
+  // Each protocol must be reachable from a chip, not only by hand.
+  assert.deepEqual([...new Set(presets.providerPresets.map((p) => p.protocol))].sort(), ["anthropic", "gemini", "openai"]);
+  assert.deepEqual(presets.apiProtocols, ["openai", "anthropic", "gemini"]);
+});
+
+test("matchPreset needs the endpoint and the protocol to agree", () => {
+  assert.equal(presets.matchPreset("https://api.deepseek.com/v1/", "openai")?.id, "deepseek");
+  assert.equal(presets.matchPreset("https://API.OpenAI.com/v1/chat/completions", "openai")?.id, "openai");
+  // Right URL, wrong protocol: not a match, so the chip does not light up misleadingly.
+  assert.equal(presets.matchPreset("https://api.anthropic.com/v1", "openai"), null);
+  assert.equal(presets.matchPreset("https://api.openai.com/v1", "anthropic"), null);
+  assert.equal(presets.matchPreset("https://example.com/v1", "openai"), null);
+  assert.equal(presets.matchPreset("", "openai"), null);
+  assert.equal(presets.matchPreset("   ", "openai"), null);
+});
+
+test("full request URLs pasted from provider docs still match their preset", () => {
+  assert.equal(presets.matchPreset("https://api.anthropic.com/v1/messages", "anthropic")?.id, "anthropic");
+  assert.equal(presets.matchPreset("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", "gemini")?.id, "gemini");
+  assert.equal(presets.matchPreset("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse", "gemini")?.id, "gemini");
+  assert.equal(presets.matchPreset("https://generativelanguage.googleapis.com/v1beta:generateContent", "gemini")?.id, "gemini");
+  assert.equal(presets.matchPreset("https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", "openai")?.id, "qwen");
+  assert.equal(presets.matchPreset("https://open.bigmodel.cn/api/paas/v4/", "openai")?.id, "zhipu");
+});
+
+test("normalizeProtocol falls back to openai for stored or unknown values", () => {
+  assert.equal(presets.normalizeProtocol("anthropic"), "anthropic");
+  assert.equal(presets.normalizeProtocol("gemini"), "gemini");
+  for (const value of ["openai", "OPENAI", "", null, undefined, 7, {}]) {
+    assert.equal(presets.normalizeProtocol(value), "openai", String(value));
+  }
+});
+
+test("the key hint never promises to reuse a key saved for another service", () => {
+  const saved = { has_api_key: true, api_base_url: "https://api.openai.com/v1", api_protocol: "openai" };
+  // Same host and protocol: blank really does keep the key.
+  assert.deepEqual(presets.keyHint(saved, "https://api.openai.com/v1", "openai"), { kind: "saved" });
+  assert.deepEqual(presets.keyHint(saved, "https://api.openai.com/v1/chat/completions", "openai"), { kind: "saved" });
+  // Switching provider or protocol must ask for a new key, with that provider's key shape.
+  assert.deepEqual(presets.keyHint(saved, "https://api.anthropic.com/v1", "anthropic"), { kind: "replace", example: "sk-ant-…" });
+  assert.deepEqual(presets.keyHint(saved, "https://generativelanguage.googleapis.com/v1beta", "gemini"), { kind: "replace", example: "AIza…" });
+  assert.deepEqual(presets.keyHint(saved, "https://api.deepseek.com/v1", "openai"), { kind: "replace", example: "sk-…" });
+  // Same host but a different protocol is still the wrong key.
+  assert.deepEqual(presets.keyHint(saved, "https://api.openai.com/v1", "anthropic"), { kind: "replace", example: "sk-ant-…" });
+  // Nothing saved yet: just show the shape.
+  for (const none of [null, undefined, { has_api_key: false, api_base_url: "", api_protocol: "openai" }]) {
+    assert.deepEqual(presets.keyHint(none, "https://api.anthropic.com/v1", "anthropic"), { kind: "example", example: "sk-ant-…" });
+  }
+  // A legacy saved config without api_protocol is treated as openai.
+  assert.deepEqual(presets.keyHint({ has_api_key: true, api_base_url: "https://api.openai.com/v1" }, "https://api.openai.com/v1", "openai"), { kind: "saved" });
 });
 
 test("popup ignores late results from an earlier capture", () => {
@@ -381,4 +433,53 @@ test("the Accessibility reset hint shows only on macOS without permission, with 
   assert.match(settings, new RegExp(`tccutil reset Accessibility ${config.identifier.replace(/\./g, "\\.")}"`));
   assert.ok(messages.translate("zh", "settings.permissionResetHint").includes("重置"));
   assert.ok(messages.translate("en", "settings.permissionResetHint").includes("Reset"));
+});
+
+// ---------- Three native protocols in Settings ----------
+
+test("settings passes the selected protocol to both save and test", () => {
+  const api = read("api.ts");
+  assert.match(api, /invoke<Settings>\("save_settings", \{ baseUrl, model, targetLanguage, apiKeyValue: apiKey \|\| null, shortcut, apiProtocol \}\)/);
+  assert.match(api, /invoke<ApiTestResult>\("test_api_connection", \{ baseUrl, model, apiKeyValue: apiKey \|\| null, apiProtocol \}\)/);
+  assert.match(api, /api_protocol: "openai"/, "defaultSettings must default to openai");
+  const page = read("pages/SettingsPage.tsx");
+  assert.match(page, /api\.saveSettings\(baseUrl\.trim\(\), model\.trim\(\), targetLanguage, key, shortcut, protocol\)/);
+  assert.match(page, /api\.testApiConnection\(baseUrl\.trim\(\), model\.trim\(\), key \|\| undefined, protocol\)/);
+});
+
+test("choosing a preset switches protocol, endpoint and model together", () => {
+  const page = read("pages/SettingsPage.tsx");
+  const choose = page.slice(page.indexOf("const choosePreset"), page.indexOf("const chooseProtocol"));
+  assert.match(choose, /setProtocol\(preset\.protocol\)/);
+  assert.match(choose, /setBaseUrl\(preset\.baseUrl\)/);
+  assert.match(choose, /setModel\(preset\.model\)/);
+  assert.match(page, /matchPreset\(baseUrl, protocol\)/);
+  assert.match(page, /apiProtocols\.map/);
+  assert.match(page, /setProtocol\(normalizeProtocol\(settings\.api_protocol\)\)/, "saved protocol must load into the form");
+});
+
+test("the key field reads its placeholder from keyHint, not from has_api_key alone", () => {
+  const page = read("pages/SettingsPage.tsx");
+  assert.match(page, /keyHint\(settings, baseUrl, protocol\)/);
+  assert.match(page, /hint\.kind === "saved" \? t\("settings\.apiKeySaved"\) : hint\.example/);
+  assert.match(page, /hint\.kind === "replace" && <span className="field-hint is-warn">\{t\("settings\.apiKeyOtherService"\)\}/);
+  // The old shortcut promised to keep the saved key for any provider.
+  assert.doesNotMatch(page, /settings\?\.has_api_key \? t\("settings\.apiKeySaved"\)/);
+  assert.doesNotMatch(page, /localNoKey|setKey\("ollama"\)/);
+});
+
+test("protocol copy is bilingual and no longer says other protocols are unsupported", () => {
+  for (const key of ["settings.protocol", "protocol.openai", "protocol.anthropic", "protocol.gemini",
+    "protocol.openai.hint", "protocol.anthropic.hint", "protocol.gemini.hint", "settings.apiKeyOtherService"]) {
+    assert.ok(messages.translate("zh", key) !== key, `zh missing ${key}`);
+    assert.ok(messages.translate("en", key) !== key, `en missing ${key}`);
+  }
+  for (const locale of ["zh", "en"]) {
+    const body = messages.translate(locale, "settings.translationBody", { store: "X" });
+    assert.match(body, /Anthropic/);
+    assert.match(body, /Gemini/);
+    assert.doesNotMatch(body, /暂不支持|not supported/);
+  }
+  assert.ok(!messages.messageKeys.includes("settings.presetLocal"));
+  assert.ok(!messages.messageKeys.includes("settings.apiKeyLocal"));
 });

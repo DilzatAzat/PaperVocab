@@ -5,16 +5,68 @@ use std::{
     time::{Duration, Instant},
 };
 use windows::Win32::{
-    Foundation::HWND,
-    System::DataExchange::GetClipboardSequenceNumber,
+    Foundation::{CloseHandle, HWND},
+    System::{
+        DataExchange::{
+            GetClipboardSequenceNumber, IsClipboardFormatAvailable, RegisterClipboardFormatW,
+        },
+        Threading::{
+            OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32,
+            PROCESS_QUERY_LIMITED_INFORMATION,
+        },
+    },
     UI::{
         Input::KeyboardAndMouse::{
             GetAsyncKeyState, SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT,
             KEYEVENTF_KEYUP, VK_C, VK_CONTROL, VK_LWIN, VK_MENU, VK_RWIN, VK_SHIFT,
         },
-        WindowsAndMessaging::GetForegroundWindow,
+        WindowsAndMessaging::{GetForegroundWindow, GetWindowTextW, GetWindowThreadProcessId},
     },
 };
+
+fn source_metadata(hwnd: HWND) -> (Option<String>, Option<String>) {
+    let mut buf = [0u16; 4096];
+    let title_len = unsafe { GetWindowTextW(hwnd, &mut buf) };
+    let title = (title_len > 0).then(|| String::from_utf16_lossy(&buf[..title_len as usize]));
+    let mut pid = 0;
+    unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+    let app = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) }
+        .ok()
+        .and_then(|process| {
+            let mut length = buf.len() as u32;
+            let result = unsafe {
+                QueryFullProcessImageNameW(
+                    process,
+                    PROCESS_NAME_WIN32,
+                    windows::core::PWSTR(buf.as_mut_ptr()),
+                    &mut length,
+                )
+            };
+            let _ = unsafe { CloseHandle(process) };
+            result.ok()?;
+            let path = String::from_utf16_lossy(&buf[..length as usize]);
+            std::path::Path::new(&path)
+                .file_name()?
+                .to_str()
+                .map(str::to_owned)
+        });
+    (app, title)
+}
+
+fn has_files() -> bool {
+    // CF_HDROP (15), Explorer shell items, and virtual files (e.g. mail attachments).
+    let formats = unsafe {
+        [
+            15,
+            RegisterClipboardFormatW(windows::core::w!("Shell IDList Array")),
+            RegisterClipboardFormatW(windows::core::w!("FileGroupDescriptorW")),
+            RegisterClipboardFormatW(windows::core::w!("FileGroupDescriptor")),
+        ]
+    };
+    formats
+        .iter()
+        .any(|&id| id != 0 && unsafe { IsClipboardFormatAvailable(id) }.is_ok())
+}
 
 fn current_foreground() -> HWND {
     unsafe { GetForegroundWindow() }
@@ -74,8 +126,15 @@ pub fn selection(source: HWND) -> Result<super::Selection, String> {
     if source.0.is_null() || current_foreground() != source {
         return Err("阅读器焦点已改变，请重新选择后取词".into());
     }
-    let previous = snapshot();
+    let (source_app, source_title) = source_metadata(source);
     let before = unsafe { GetClipboardSequenceNumber() };
+    if has_files() {
+        return Err("剪贴板含文件，请使用手动收词".into());
+    }
+    let previous = snapshot();
+    if unsafe { GetClipboardSequenceNumber() } != before || current_foreground() != source {
+        return Err("剪贴板或阅读器已改变，请重新取词".into());
+    }
     let key = |vk, up| INPUT {
         r#type: INPUT_KEYBOARD,
         Anonymous: INPUT_0 {
@@ -117,8 +176,10 @@ pub fn selection(source: HWND) -> Result<super::Selection, String> {
                 restore(previous, after);
                 return Ok(super::Selection {
                     text,
-                    source_app: None,
-                    source_title: None,
+                    source_app,
+                    source_title,
+                    source_sentence: None,
+                    capture_method: "clipboard",
                 });
             }
         }

@@ -2,7 +2,7 @@ name: Windows Checks and Installer
 
 on:
   push:
-    branches: [master, phase1-cross-platform]
+    branches: [master, phase1-cross-platform, phase2-encounter-moat]
   pull_request:
   workflow_dispatch:
 

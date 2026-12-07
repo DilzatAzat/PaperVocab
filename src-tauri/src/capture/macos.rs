@@ -1,9 +1,10 @@
 use super::{is_new_text, should_restore};
 
 use core_foundation::{
-    base::{CFType, CFTypeRef, TCFType},
+    base::{CFRange, CFType, CFTypeRef, TCFType},
     boolean::CFBoolean,
     dictionary::CFDictionary,
+    number::CFNumber,
     string::{CFString, CFStringRef},
 };
 use core_graphics::{
@@ -35,6 +36,16 @@ extern "C" {
         value: *mut CFTypeRef,
     ) -> i32;
     fn AXUIElementGetPid(element: CFTypeRef, pid: *mut i32) -> i32;
+    fn AXUIElementSetMessagingTimeout(element: CFTypeRef, timeout: f32) -> i32;
+    fn AXUIElementCopyParameterizedAttributeValue(
+        element: CFTypeRef,
+        attribute: CFStringRef,
+        parameter: CFTypeRef,
+        value: *mut CFTypeRef,
+    ) -> i32;
+    fn AXValueGetTypeID() -> usize;
+    fn AXValueGetValue(value: CFTypeRef, kind: u32, output: *mut c_void) -> u8;
+    fn AXValueCreate(kind: u32, value: *const c_void) -> CFTypeRef;
     fn AXUIElementGetTypeID() -> usize;
 }
 
@@ -70,6 +81,7 @@ fn owned_ax(value: CFTypeRef) -> Result<CFType, String> {
     if value.type_of() != unsafe { AXUIElementGetTypeID() } {
         return Err("阅读器没有可访问的选区窗口，请使用手动收词".into());
     }
+    unsafe { AXUIElementSetMessagingTimeout(value.as_CFTypeRef(), 0.2) };
     Ok(value)
 }
 
@@ -91,7 +103,10 @@ fn attribute(element: &CFType, name: &str) -> Option<CFType> {
 }
 
 fn ax_element(element: &CFType, name: &str) -> Option<CFType> {
-    attribute(element, name).filter(|v| v.type_of() == unsafe { AXUIElementGetTypeID() })
+    let value =
+        attribute(element, name).filter(|v| v.type_of() == unsafe { AXUIElementGetTypeID() })?;
+    unsafe { AXUIElementSetMessagingTimeout(value.as_CFTypeRef(), 0.2) };
+    Some(value)
 }
 
 fn ax_string(element: &CFType, name: &str) -> Option<String> {
@@ -210,19 +225,96 @@ fn command_copy(pid: i32) -> Result<(), String> {
     Ok(())
 }
 
+fn sentence_for_selection(element: &CFType, text: &str) -> Option<String> {
+    // AX ranges use UTF-16 code units, including surrogate pairs.
+    const CF_RANGE: u32 = 4;
+    let value = attribute(element, "AXSelectedTextRange")?;
+    if value.type_of() != unsafe { AXValueGetTypeID() } {
+        return None;
+    }
+    let mut range = CFRange {
+        location: 0,
+        length: 0,
+    };
+    if unsafe { AXValueGetValue(value.as_CFTypeRef(), CF_RANGE, (&raw mut range).cast()) } == 0
+        || range.location < 0
+        || !(1..=4096).contains(&range.length)
+    {
+        return None;
+    }
+    let total = isize::try_from(
+        attribute(element, "AXNumberOfCharacters")?
+            .downcast::<CFNumber>()?
+            .to_i64()?,
+    )
+    .ok()?;
+    let end = range.location.checked_add(range.length)?;
+    if end > total {
+        return None;
+    }
+    let left = range.location.saturating_sub(280).max(0);
+    let right = end.saturating_add(280).min(total);
+    let window = CFRange {
+        location: left,
+        length: right - left,
+    };
+    let ptr = unsafe { AXValueCreate(CF_RANGE, (&raw const window).cast()) };
+    if ptr.is_null() {
+        return None;
+    }
+    let parameter = unsafe { CFType::wrap_under_create_rule(ptr) };
+    let name = CFString::new("AXStringForRange");
+    let mut result = ptr::null();
+    if unsafe {
+        AXUIElementCopyParameterizedAttributeValue(
+            element.as_CFTypeRef(),
+            name.as_concrete_TypeRef(),
+            parameter.as_CFTypeRef(),
+            &mut result,
+        )
+    } != 0
+        || result.is_null()
+    {
+        return None;
+    }
+    let string = unsafe { CFType::wrap_under_create_rule(result) }
+        .downcast::<CFString>()?
+        .to_string();
+    let units: Vec<_> = string.encode_utf16().collect();
+    let start = (range.location - left) as usize;
+    let stop = (end - left) as usize;
+    if String::from_utf16(units.get(start..stop)?).ok()? != text {
+        return None;
+    }
+    super::sentence_at(
+        &String::from_utf16(units.get(..start)?).ok()?,
+        text,
+        &String::from_utf16(units.get(stop..)?).ok()?,
+        left == 0,
+        right == total,
+    )
+}
+
 pub fn selection(source: Source) -> Result<super::Selection, String> {
-    // NSPasteboard runs on this worker; drain Cocoa autoreleased objects.
     autoreleasepool(|_| {
         let selected = ax_element(&source.system, "AXFocusedUIElement")
-            .filter(|element| pid(element) == Some(source.pid))
-            .and_then(|element| ax_string(&element, "AXSelectedText"));
-        let text = match selected {
-            Some(text) if same_source(&source) => text,
-            Some(_) => return Err("取词期间阅读器焦点已改变".into()),
-            None => selection_inner(&source)?,
+            .filter(|e| pid(e) == Some(source.pid))
+            .and_then(|e| {
+                let text = ax_string(&e, "AXSelectedText")?;
+                let sentence = sentence_for_selection(&e, &text);
+                Some((text, sentence, "ax"))
+            });
+        let (text, source_sentence, capture_method) = match selected {
+            Some(result) => result,
+            None => (selection_inner(&source)?, None, "clipboard"),
         };
+        if !same_source(&source) {
+            return Err("取词期间阅读器焦点已改变".into());
+        }
         Ok(super::Selection {
             text,
+            source_sentence,
+            capture_method,
             source_app: ax_string(&source.application, "AXTitle"),
             source_title: source.window.as_ref().and_then(|w| ax_string(w, "AXTitle")),
         })

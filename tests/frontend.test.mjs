@@ -156,3 +156,190 @@ test("failed translations surface the backend message before the generic fallbac
 test("Word carries the optional translation_message the backend sends on failure", () => {
   assert.match(read("types.ts"), /translation_message\?:\s*string \| null;/);
 });
+
+// ---------- Phase 2: encounter moat ----------
+
+const encounters = await load("encounters.ts");
+
+const word = (over = {}) => ({
+  id: 1, original: "robust", normalized_key: "robust", part_of_speech: "adj.",
+  meaning_zh: "稳健的", explanation_zh: null, example_en: null,
+  translation_language: "中文", translation_generation: 1, translation_status: "translated",
+  first_seen_at: "2026-12-01T08:00:00", last_seen_at: "2026-12-01T08:00:00", encounter_count: 1,
+  ...over,
+});
+
+const met = (over = {}) => ({ id: 1, word_id: 1, original: "robust", seen_at: "2026-12-01T08:00:00", source_sentence: null, ...over });
+
+test("highlightSegments marks every occurrence case-insensitively", () => {
+  assert.deepEqual(encounters.highlightSegments("a Robust estimator is robust", "robust"), [
+    { text: "a ", match: false },
+    { text: "Robust", match: true },
+    { text: " estimator is ", match: false },
+    { text: "robust", match: true },
+  ]);
+  // Nothing to mark still yields renderable output, never an empty render.
+  assert.deepEqual(encounters.highlightSegments("no match here", "robust"), [{ text: "no match here", match: false }]);
+  assert.deepEqual(encounters.highlightSegments("", "robust"), []);
+  assert.deepEqual(encounters.highlightSegments("text", "  "), [{ text: "text", match: false }]);
+});
+
+test("highlightSegments treats the word as literal text, not a pattern", () => {
+  // A regex-special headword (e.g. "C++", "f(x)") must not blow up or match wildly.
+  assert.deepEqual(encounters.highlightSegments("use C++ here", "C++"), [
+    { text: "use ", match: false },
+    { text: "C++", match: true },
+    { text: " here", match: false },
+  ]);
+  assert.deepEqual(encounters.highlightSegments("a.b", "."), [
+    { text: "a", match: false },
+    { text: ".", match: true },
+    { text: "b", match: false },
+  ]);
+});
+
+test("encounter history appears for repeats and for first-time words with real context", () => {
+  // A repeat visit is interesting even with no sentences recorded.
+  const repeat = encounters.encounterHistory({ status: "translated", word: word({ encounter_count: 4 }), distinct_sources: 3 });
+  assert.equal(repeat.count, 4);
+  assert.equal(repeat.sources, 3);
+
+  // First sighting with no context: nothing worth showing.
+  assert.equal(encounters.encounterHistory({ status: "translated", word: word() }), null);
+  assert.equal(encounters.encounterHistory(null), null);
+
+  // First sighting that carries a sentence is worth showing.
+  const withContext = encounters.encounterHistory({
+    status: "translated", word: word(), recent_encounters: [met({ source_sentence: "a robust estimator" })],
+  });
+  assert.equal(withContext.rows.length, 1);
+});
+
+test("encounter history degrades quietly: no sources count, no contextless rows, max 3", () => {
+  const history = encounters.encounterHistory({
+    status: "translated",
+    word: word({ encounter_count: 9 }),
+    distinct_sources: 0,
+    recent_encounters: [
+      met({ id: 1, source_sentence: "one" }),
+      met({ id: 2, source_title: "paper.pdf" }),
+      met({ id: 3, source_sentence: "   " }), // whitespace only: not context
+      met({ id: 4, source_sentence: "four" }),
+      met({ id: 5, source_sentence: "five" }),
+    ],
+  });
+  // 0 distinct sources stays 0, so the caller renders the count-only title.
+  assert.equal(history.sources, 0);
+  assert.deepEqual(history.rows.map((row) => row.id), [1, 2, 4]);
+  assert.equal(history.rows.length, encounters.MAX_POPUP_ENCOUNTERS);
+});
+
+test("meaningLayer shows the offline sense instead of a blank wait", () => {
+  // Loading with a lexicon hit: show it now, fetch context underneath.
+  assert.deepEqual(encounters.meaningLayer({ status: "loading", word: word({ dictionary_meaning: "稳健的", dictionary_pos: "adj." }) }),
+    { kind: "dictionary-first", pos: "adj.", meaning: "稳健的" });
+  // Loading with no hit: a plain spinner.
+  assert.deepEqual(encounters.meaningLayer({ status: "saved", word: word({ meaning_zh: null }) }), { kind: "loading" });
+  assert.deepEqual(encounters.meaningLayer(null), { kind: "loading" });
+});
+
+test("a dictionary result is a success, never an error state", () => {
+  const layer = encounters.meaningLayer({
+    status: "translated",
+    word: word({ translation_source: "dictionary", meaning_zh: "稳健的", part_of_speech: "adj." }),
+  });
+  assert.deepEqual(layer, { kind: "dictionary-only", pos: "adj.", meaning: "稳健的" });
+});
+
+test("a failed model call keeps the offline sense and only then falls back to the failure state", () => {
+  assert.deepEqual(encounters.meaningLayer({ status: "failed", word: word({ dictionary_meaning: "稳健的", dictionary_pos: "adj." }) }),
+    { kind: "dictionary-fallback", pos: "adj.", meaning: "稳健的" });
+  assert.deepEqual(encounters.meaningLayer({ status: "failed", message: "offline" }), { kind: "failed" });
+});
+
+test("the base dictionary sense is shown beside the AI sense only when they differ", () => {
+  assert.deepEqual(encounters.meaningLayer({
+    status: "translated", word: word({ translation_source: "llm", meaning_zh: "统计显著的", dictionary_meaning: "重要的" }),
+  }), { kind: "llm", dictionaryReference: "重要的" });
+  // Identical senses would just repeat themselves.
+  assert.deepEqual(encounters.meaningLayer({
+    status: "translated", word: word({ translation_source: "llm", meaning_zh: "稳健的", dictionary_meaning: "稳健的" }),
+  }), { kind: "llm", dictionaryReference: null });
+});
+
+test("groupBySource keeps order and collects unattributed words last", () => {
+  const groups = encounters.groupBySource([
+    word({ id: 1, latest_source_title: "Attention Is All You Need" }),
+    word({ id: 2, latest_source_title: null }),
+    word({ id: 3, latest_source_title: "Attention Is All You Need" }),
+    word({ id: 4, latest_source_title: "   " }), // blank counts as unattributed
+    word({ id: 5, latest_source_title: "BERT" }),
+  ]);
+  assert.deepEqual(groups.map((group) => group.title), ["Attention Is All You Need", "BERT", null]);
+  assert.deepEqual(groups[0].words.map((w) => w.id), [1, 3]);
+  assert.deepEqual(groups[2].words.map((w) => w.id), [2, 4]);
+  assert.deepEqual(encounters.groupBySource([]), []);
+});
+
+test("export file names carry a date stamp and the right extension", () => {
+  const day = new Date(2026, 11, 6);
+  assert.equal(encounters.glossaryFileName(day), "papervocab-glossary-20261206.md");
+  assert.equal(encounters.ankiFileName(day), "papervocab-anki-20261206.apkg");
+});
+
+test("api exposes the three Phase 2 backend commands with matching names", () => {
+  const source = read("api.ts");
+  assert.match(source, /wordEncounters:\s*\(wordId: number\)\s*=>\s*invoke<Encounter\[\]>\("list_word_encounters",\s*\{ wordId \}\)/);
+  assert.match(source, /exportMarkdown:\s*\(\)\s*=>\s*invoke<string>\("export_markdown"\)/);
+  assert.match(source, /exportAnkiApkg:\s*\(\)\s*=>\s*invoke<number\[\]>\("export_anki_apkg"\)/);
+});
+
+test("settings wires both exports, keeping the apkg binary-exact", () => {
+  const source = read("pages/SettingsPage.tsx");
+  assert.match(source, /api\.exportMarkdown\(\)/);
+  assert.match(source, /api\.exportAnkiApkg\(\)/);
+  // A byte array must go through Uint8Array, or the Blob would stringify the numbers.
+  assert.match(source, /new Blob\(\[new Uint8Array\(bytes\)\]/);
+  assert.match(source, /glossaryFileName\(\)/);
+  assert.match(source, /ankiFileName\(\)/);
+});
+
+test("the library offers a by-paper view and loads each timeline on demand", () => {
+  const source = read("pages/LibraryPage.tsx");
+  assert.match(source, /groupBySource\(words\)/);
+  assert.match(source, /library\.view\.byPaper/);
+  assert.match(source, /api\.wordEncounters\(word\.id\)/);
+  // The fetch belongs to expansion, not to render, or every row would query on mount.
+  assert.doesNotMatch(source, /useEffect\(\(\) => \{[^}]*wordEncounters/);
+});
+
+test("the popup renders both meaning layers and the encounter card", () => {
+  const source = read("components/CapturePopup.tsx");
+  assert.match(source, /meaningLayer\(capture\)/);
+  assert.match(source, /encounterHistory\(capture\)/);
+  assert.match(source, /popup\.source\.llm/);
+  assert.match(source, /popup\.source\.dictionary/);
+  assert.match(source, /popup\.contextLoading/);
+  assert.match(source, /popup\.dictionaryHint/);
+  assert.match(source, /<EncounterHistoryCard/);
+});
+
+test("onboarding no longer blocks on an API key", () => {
+  const source = read("components/OnboardingBanner.tsx");
+  assert.match(source, /onboarding\.offline/);
+  assert.match(source, /onboarding\.apiOptionalBody/);
+  // The old copy made the key step a prerequisite.
+  assert.doesNotMatch(source, /"onboarding\.apiBody"/);
+});
+
+test("the paper look is carried by tokens, not glass", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /backdrop-filter/, "the glass treatment must be gone");
+  assert.match(css, /--font-serif:/);
+  assert.match(css, /--bg: #f6f2e9;/);
+  assert.match(css, /--accent: #1d5c46;/);
+  // English headwords are the serif anchors of the whole look.
+  for (const rule of [/\.popup-word \{[^}]*var\(--font-serif\)/, /\.word-original \{[^}]*var\(--font-serif\)/, /\.review-word \{[^}]*var\(--font-serif\)/]) {
+    assert.match(css, rule);
+  }
+});

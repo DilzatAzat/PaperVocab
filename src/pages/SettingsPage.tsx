@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleAlert, CircleCheck, Download, Plug, ShieldCheck, Upload } from "lucide-react";
+import { CircleAlert, CircleCheck, Download, FileText, Layers, Plug, ShieldCheck, Upload } from "lucide-react";
 import { api, tauriAvailable, type ApiTestResult, type PlatformInfo, type Settings } from "../api";
 import { ShortcutRecorder } from "../components/ShortcutRecorder";
+import { ankiFileName, glossaryFileName } from "../encounters";
 import { useI18n, type Locale } from "../i18n";
 import type { ThemeMode } from "../preferences";
 import { matchPreset, providerPresets } from "../presets";
@@ -23,6 +24,18 @@ type Notice = { kind: "ok" | "error"; text: string } | null;
 function backupFileName(now = new Date()): string {
   const pad = (value: number) => String(value).padStart(2, "0");
   return `papervocab-backup-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.json`;
+}
+
+/** Hands a blob to the browser as a download, then drops the object URL. */
+function saveBlob(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatformChanged, onSaved, onDataChanged }: Props) {
@@ -112,15 +125,35 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     try {
       const json = await api.exportJson();
       const name = backupFileName();
-      const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      saveBlob(new Blob([json], { type: "application/json" }), name);
       setDataNotice({ kind: "ok", text: t("settings.exported", { file: name }) });
+    } catch (error) { setDataNotice({ kind: "error", text: t("settings.exportFailed", { error: String(error) }) }); }
+    finally { setDataBusy(false); }
+  };
+
+  const exportMarkdown = async () => {
+    if (!tauriAvailable || dataBusy) return;
+    setDataBusy(true);
+    setDataNotice(null);
+    try {
+      const markdown = await api.exportMarkdown();
+      const name = glossaryFileName();
+      saveBlob(new Blob([markdown], { type: "text/markdown" }), name);
+      setDataNotice({ kind: "ok", text: t("settings.exportedMarkdown", { file: name }) });
+    } catch (error) { setDataNotice({ kind: "error", text: t("settings.exportFailed", { error: String(error) }) }); }
+    finally { setDataBusy(false); }
+  };
+
+  const exportAnki = async () => {
+    if (!tauriAvailable || dataBusy) return;
+    setDataBusy(true);
+    setDataNotice(null);
+    try {
+      // The command returns the .apkg as a byte array, which must stay binary-exact.
+      const bytes = await api.exportAnkiApkg();
+      const name = ankiFileName();
+      saveBlob(new Blob([new Uint8Array(bytes)], { type: "application/octet-stream" }), name);
+      setDataNotice({ kind: "ok", text: t("settings.exportedAnki", { file: name }) });
     } catch (error) { setDataNotice({ kind: "error", text: t("settings.exportFailed", { error: String(error) }) }); }
     finally { setDataBusy(false); }
   };
@@ -214,6 +247,19 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
         <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event)} />
       </div>
       {dataNotice && <span className={`save-message ${dataNotice.kind === "error" ? "is-error" : ""}`} role="status">{dataNotice.text}</span>}
+
+      <div className="export-cards">
+        <div className="export-card">
+          <div className="export-card-head"><FileText size={15} />{t("settings.exportMarkdown")}</div>
+          <p>{t("settings.exportMarkdownHint")}</p>
+          <button type="button" className="secondary-button" disabled={dataBusy || !tauriAvailable} onClick={() => void exportMarkdown()}><Download size={14} />{t("settings.exportMarkdown")}</button>
+        </div>
+        <div className="export-card">
+          <div className="export-card-head"><Layers size={15} />{t("settings.exportAnki")}</div>
+          <p>{t("settings.exportAnkiHint")}</p>
+          <button type="button" className="secondary-button" disabled={dataBusy || !tauriAvailable} onClick={() => void exportAnki()}><Download size={14} />{t("settings.exportAnki")}</button>
+        </div>
+      </div>
     </div>
   </section>;
 }

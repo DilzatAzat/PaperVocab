@@ -1,8 +1,27 @@
 # 当前状态
 
-更新时间：2026-12-06
+更新时间：2026-12-07
 
-## 最新检查点：Phase 1 跨平台单主干与 macOS/UI 升级改造收尾
+## 最新检查点：Phase 2 核心落地（离线学术词典、原句遇见史、纸感统一与 Obsidian/Anki 导出）
+
+- 工作分支：`phase2-encounter-moat`（基于已通过 Windows x64 + macOS arm64/x64 全量 CI 的 Phase 1 提交 `bcc850e` 切出；Phase 1 远端 CI 运行：`Windows #47614197512` 10m29s 通过并产出 `PaperVocab-windows-x64`，`macOS #47614197532` 双架构通过并产出 `PaperVocab-macos-aarch64` / `PaperVocab-macos-x64`）。
+- 原创 MIT 许可离线学术词库：
+  - 新增 `src-tauri/data/academic_lexicon.tsv`（700+ 条学术/科研高频词头与短语，保留 `mAP`/`MAP` 等大小写缩写区分，含中英文简明学术释义）与 `tests/lexicon.test.mjs`。
+  - 新增 `src-tauri/src/lexicon.rs`：编译期嵌入 + `OnceLock` 内存索引，支持精确大小写优先、规范化小写、短语匹配与英文屈折还原。
+- 双层释义与原句遇见史闭环（`src-tauri/src/`）：
+  - `lib.rs`、`translation.rs`、`popup.rs`、`backup.rs`：扩展 `Word`（`translation_source`、`dictionary_pos`、`dictionary_meaning`、`latest_source_app/title/sentence`、`distinct_sources`）、`Encounter`（`source_app`、`source_title`、`context_meaning`、`capture_method`）与 `CaptureEvent`（`source_sentence`、`recent_encounters`、`distinct_sources`），含数据库增量迁移与旧备份向后兼容。
+  - 无 API Key 且离线命中时 0 延迟直接返回 `translation_source = "dictionary"`（0 报错、0 外发请求）；有 API Key 时先展示离线义再异步带原句请求 LLM，按 `encounter_id` 精确写回 `context_meaning`，LLM 失败时平滑保底离线词典义。
+  - `capture/macos.rs` 接入 `AXSelectedTextRange` + `AXStringForRange` 原句窗口读取与断句；`capture/windows.rs` 补齐前台应用/窗口标题采集与 `CF_HDROP` 文件剪贴板保护。
+  - 新增 `src-tauri/src/exports/`：Obsidian Markdown 分组导出与幂等合并（保留用户手写笔记），以及纯 Rust 无新增依赖生成的标准 Anki `.apkg` 牌组导出（稳定 Note GUID 防重复导入）；注册 `list_word_encounters`、`export_markdown`、`export_anki_apkg`。
+- 前端学术纸感统一与交互升级（`src/`、`index.html`、`tests/frontend.test.mjs`）：
+  - 统一为暖纸色 + 深森林绿 + 英文衬线词头视觉系统，移除玻璃模糊割裂感。
+  - 新增 `src/components/EncounterHistory.tsx` 与 `src/encounters.ts`：浮窗展示双层来源徽标与「第 N 次遇见 · 来自 M 篇论文」遇见史卡片（高亮原句目标词，无原句安静降级）；词本支持按论文分组与按需展开完整遇见时间线；设置页接通 Obsidian `.md` 与 Anki `.apkg` 一键导出；首次引导不再把 API Key 设为使用前提。
+- 本轮实际本地验证（macOS Apple Silicon `arm64`）：
+  - `node --test tests/*.test.mjs` 62/62 通过；`./node_modules/.bin/tsc --noEmit` 通过；`./node_modules/.bin/vite build` 通过；`git diff --check` 通过。
+  - `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check` 通过；`cargo test --locked --manifest-path src-tauri/Cargo.toml` 33/33 通过（含 `src-tauri/src/translation_tests.rs` 本机 `127.0.0.1` mock HTTP 端到端测试、断网 0 请求断言与 `.apkg` SQLite 反向读取校验）；`cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings` 通过。
+- 仍待实测：本轮 Phase 2 的远端 Windows x64 / macOS x64/arm64 CI、真实 PDF 阅读器中的 macOS AX 原句提取与重复遇见浮窗卡片、Windows 文件剪贴板保护及真实 API/Anki 导入体验均待实测。
+
+## 历史检查点（2026-12-06）：Phase 1 跨平台单主干与 macOS/UI 升级改造收尾
 
 - 工作分支：`phase1-cross-platform`（基于 `master` `a1afff2` 切出；基线提交 `0abcd73` 已将 `origin/codex/macos` 的双平台基础与 `master` 主页/文档统一到单主干）。工作目录已迁移至 `/Users/dilzay/projects/PaperVocab`，`.playwright-mcp/` 已加入 `.gitignore`。
 - 后端与 macOS 底层改造（`src-tauri/` & `.github/workflows/`）：

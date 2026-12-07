@@ -13,6 +13,8 @@ use tauri::{Manager, State};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 mod backup;
 mod capture;
+mod exports;
+mod lexicon;
 mod platform;
 mod popup;
 mod translation;
@@ -48,15 +50,33 @@ struct Word {
     encounter_count: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
     translation_message: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    translation_source: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    dictionary_pos: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    dictionary_meaning: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    latest_source_app: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    latest_source_title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    latest_sentence: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    distinct_sources: Option<i64>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 struct Encounter {
     id: i64,
     word_id: i64,
     original: String,
     seen_at: String,
     source_sentence: Option<String>,
+    source_app: Option<String>,
+    source_title: Option<String>,
+    context_meaning: Option<String>,
+    capture_method: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -138,28 +158,53 @@ fn init_schema(connection: &Connection) -> Result<(), String> {
     "#,
         )
         .map_err(|e| e.to_string())?;
-    let columns = connection
-        .prepare("PRAGMA table_info(words)")
-        .and_then(|mut q| {
-            q.query_map([], |r| r.get::<_, String>(1))?
-                .collect::<rusqlite::Result<Vec<_>>>()
-        })
+    let tx = connection
+        .unchecked_transaction()
         .map_err(|e| e.to_string())?;
-    for (column, definition) in [
-        ("translation_language", "TEXT NOT NULL DEFAULT '中文'"),
-        ("translation_generation", "INTEGER NOT NULL DEFAULT 0"),
-        ("translation_message", "TEXT"),
+    for (table, fields) in [
+        (
+            "words",
+            &[
+                ("translation_language", "TEXT NOT NULL DEFAULT '中文'"),
+                ("translation_generation", "INTEGER NOT NULL DEFAULT 0"),
+                ("translation_message", "TEXT"),
+                ("translation_source", "TEXT"),
+                ("dictionary_pos", "TEXT"),
+                ("dictionary_meaning", "TEXT"),
+            ][..],
+        ),
+        (
+            "encounters",
+            &[
+                ("source_app", "TEXT"),
+                ("source_title", "TEXT"),
+                ("context_meaning", "TEXT"),
+                ("capture_method", "TEXT"),
+                ("context_generation", "INTEGER NOT NULL DEFAULT 0"),
+            ][..],
+        ),
     ] {
-        if !columns.iter().any(|name| name == column) {
-            connection
-                .execute(
-                    &format!("ALTER TABLE words ADD COLUMN {column} {definition}"),
+        let columns = tx
+            .prepare(&format!("PRAGMA table_info({table})"))
+            .and_then(|mut q| {
+                q.query_map([], |r| r.get::<_, String>(1))?
+                    .collect::<rusqlite::Result<Vec<_>>>()
+            })
+            .map_err(|e| e.to_string())?;
+        for &(column, definition) in fields {
+            if !columns.iter().any(|c| c == column) {
+                tx.execute(
+                    &format!("ALTER TABLE {table} ADD COLUMN {column} {definition}"),
                     [],
                 )
                 .map_err(|e| e.to_string())?;
+            }
         }
     }
-    migrate_settings(connection)
+    tx.execute_batch("CREATE INDEX IF NOT EXISTS encounters_latest ON encounters(word_id,seen_at DESC,id DESC);
+                      CREATE INDEX IF NOT EXISTS encounters_sources ON encounters(word_id,source_title);").map_err(|e|e.to_string())?;
+    migrate_settings(&tx)?;
+    tx.commit().map_err(|e| e.to_string())
 }
 
 fn row_to_word(row: &rusqlite::Row<'_>) -> rusqlite::Result<Word> {
@@ -178,13 +223,24 @@ fn row_to_word(row: &rusqlite::Row<'_>) -> rusqlite::Result<Word> {
         last_seen_at: row.get(11)?,
         encounter_count: row.get(12)?,
         translation_message: row.get(13)?,
+        translation_source: row.get(14)?,
+        dictionary_pos: row.get(15)?,
+        dictionary_meaning: row.get(16)?,
+        latest_source_app: row.get(17)?,
+        latest_source_title: row.get(18)?,
+        latest_sentence: row.get(19)?,
+        distinct_sources: row.get(20)?,
     })
 }
 
 const WORD_COLUMNS: &str =
     "w.id,w.original,w.normalized_key,w.part_of_speech,w.meaning_zh,w.explanation_zh,
     w.example_en,w.translation_language,w.translation_generation,w.translation_status,
-    w.first_seen_at,w.last_seen_at,w.encounter_count,w.translation_message";
+    w.first_seen_at,w.last_seen_at,w.encounter_count,w.translation_message,w.translation_source,w.dictionary_pos,w.dictionary_meaning,
+    (SELECT source_app FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
+    (SELECT source_title FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
+    (SELECT source_sentence FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
+    (SELECT COUNT(DISTINCT source_title) FROM encounters WHERE word_id=w.id AND trim(source_title)<>'')";
 
 fn find_word(connection: &Connection, id: i64) -> Result<Word, String> {
     connection
@@ -297,19 +353,47 @@ impl AppState {
 }
 
 fn recover_pending(db: &Connection) -> Result<usize, String> {
-    db.execute(
-        "UPDATE words SET translation_status='failed', translation_message='上次翻译未完成，可点击重试' WHERE translation_status='pending'",
-        [],
-    )
-    .map_err(|e| e.to_string())
+    // A crash during the cloud upgrade must not hide an already saved offline definition.
+    db.execute("UPDATE words SET
+        translation_status=CASE WHEN dictionary_meaning IS NULL THEN 'failed' ELSE 'translated' END,
+        translation_source=CASE WHEN dictionary_meaning IS NULL THEN translation_source ELSE 'dictionary' END,
+        meaning_zh=COALESCE(dictionary_meaning,meaning_zh),part_of_speech=COALESCE(dictionary_pos,part_of_speech),
+        translation_message=CASE WHEN dictionary_meaning IS NULL THEN '上次翻译未完成，可点击重试' ELSE '上次云端翻译未完成，当前显示离线词典释义' END
+        WHERE translation_status='pending'",[]).map_err(|e|e.to_string())
 }
 
+#[cfg(test)]
 fn upsert_word(
-    connection: &Connection,
+    db: &Connection,
     original: &str,
     sentence: Option<&str>,
-    target_language: &str,
+    language: &str,
 ) -> Result<Word, String> {
+    save_encounter(
+        db,
+        &capture::Selection::manual(original.to_owned(), sentence.map(str::to_owned)),
+        language,
+    )
+    .map(|job| job.word)
+}
+
+struct TranslationJob {
+    word: Word,
+    encounter_id: Option<i64>,
+    sentence: Option<String>,
+}
+
+fn save_encounter(
+    connection: &Connection,
+    selection: &capture::Selection,
+    target_language: &str,
+) -> Result<TranslationJob, String> {
+    let original = &selection.text;
+    let sentence = selection
+        .source_sentence
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
     if original.len() > 4096 || original.contains('\0') {
         return Err("选词上限为 4096 字节，且不能包含空字符".into());
     }
@@ -327,106 +411,148 @@ fn upsert_word(
         .unchecked_transaction()
         .map_err(|e| e.to_string())?;
     let timestamp = now();
+    let target = normalize_target_language(target_language);
+    let (pos, meaning) = lexicon::lookup(&original, target).unzip();
     tx.execute(
-        "INSERT INTO words (original,normalized_key,first_seen_at,last_seen_at,encounter_count,translation_language) VALUES (?1,?2,?3,?3,1,?4) ON CONFLICT(normalized_key) DO UPDATE SET last_seen_at=?3, encounter_count=encounter_count+1, deleted_at=NULL, translation_status=CASE WHEN words.translation_language=?4 THEN words.translation_status ELSE 'pending' END, translation_language=?4",
-        params![original, key, timestamp, normalize_target_language(target_language)]
-    ).map_err(|e| e.to_string())?;
-    let word_id: i64 = tx
+        "INSERT INTO words (original,normalized_key,first_seen_at,last_seen_at,encounter_count,translation_language,dictionary_pos,dictionary_meaning,translation_generation)
+         VALUES (?1,?2,?3,?3,1,?4,?5,?6,1) ON CONFLICT(normalized_key) DO UPDATE SET
+         last_seen_at=?3, encounter_count=encounter_count+1, deleted_at=NULL, translation_status='pending',
+         translation_language=?4,dictionary_pos=?5,dictionary_meaning=?6,translation_generation=translation_generation+1,translation_message=NULL,
+         translation_source=NULL,part_of_speech=NULL,meaning_zh=NULL,explanation_zh=NULL,example_en=NULL",
+        params![original,key,timestamp,target,pos,meaning]).map_err(|e|e.to_string())?;
+    let (word_id, generation): (i64, i64) = tx
         .query_row(
-            "SELECT id FROM words WHERE normalized_key=?1",
+            "SELECT id,translation_generation FROM words WHERE normalized_key=?1",
             [&key],
-            |row| row.get(0),
+            |row| Ok((row.get(0)?, row.get(1)?)),
         )
         .map_err(|e| e.to_string())?;
     tx.execute(
-        "INSERT INTO encounters (word_id,original,seen_at,source_sentence) VALUES (?1,?2,?3,?4)",
-        params![
-            word_id,
-            original,
-            timestamp,
-            sentence.filter(|s| !s.is_empty())
-        ],
-    )
-    .map_err(|e| e.to_string())?;
+        "INSERT INTO encounters (word_id,original,seen_at,source_sentence,source_app,source_title,capture_method,context_generation)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",params![word_id,original,timestamp,sentence,selection.source_app,selection.source_title,selection.capture_method,generation]
+    ).map_err(|e|e.to_string())?;
+    let encounter_id = tx.last_insert_rowid();
     let word = find_word(&tx, word_id)?;
     tx.commit().map_err(|e| e.to_string())?;
-    Ok(word)
+    Ok(TranslationJob {
+        word,
+        encounter_id: Some(encounter_id),
+        sentence: sentence.map(str::to_owned),
+    })
 }
 
-fn translate_word(state: &AppState, word: &mut Word) -> Result<Word, String> {
-    let (base, model, target, key) = {
-        // Pair endpoint and key from the same configuration, without holding the
-        // SQLite lock during Keychain access or the network request.
-        let _change = state.settings_change.lock().map_err(|_| "设置状态不可用")?;
-        let (base, model, target) = {
-            let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-            let target = get_target_language(&db);
-            let count=db.execute("UPDATE words SET translation_generation=translation_generation+1,translation_status='pending',translation_message=NULL WHERE id=?1 AND translation_language=?2 AND deleted_at IS NULL",params![word.id,target]).map_err(|e|e.to_string())?;
-            if count == 0 {
-                return Err("该单词已删除或目标语言已改变".into());
-            }
-            *word = find_word(&db, word.id)?;
-            (
-                get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
-                get_setting(&db, "model", "gpt-4o-mini"),
-                target,
-            )
-        };
-        (
-            base,
-            model,
-            target,
-            state.api_key()?.ok_or("尚未配置 API 密钥，请先打开设置")?,
-        )
+struct CloudSettings {
+    base: String,
+    model: String,
+    key: String,
+}
+
+fn cloud_settings(state: &AppState) -> Result<Option<CloudSettings>, String> {
+    let _change = state.settings_change.lock().map_err(|_| "设置状态不可用")?;
+    let Some(key) = state.api_key()?.filter(|k| !k.trim().is_empty()) else {
+        return Ok(None);
     };
-    let parsed = translation::request(&state.client, &base, &model, &key, &target, &word.original)?;
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-    if get_target_language(&db) != target {
-        return Err("目标语言已改变，请重新翻译".into());
+    Ok(Some(CloudSettings {
+        base: get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
+        model: get_setting(&db, "model", "gpt-4o-mini"),
+        key,
+    }))
+}
+
+fn translate_job(
+    state: &AppState,
+    job: &TranslationJob,
+    cloud: Result<Option<CloudSettings>, String>,
+) -> Result<Option<Word>, String> {
+    let word = &job.word;
+    let response = cloud.and_then(|settings| {
+        settings
+            .map(|c| {
+                translation::request(
+                    &state.client,
+                    &c.base,
+                    &c.model,
+                    &c.key,
+                    &word.translation_language,
+                    &word.original,
+                    job.sentence.as_deref(),
+                )
+            })
+            .transpose()
+    });
+    let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
+    let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
+    if get_target_language(&tx) != word.translation_language {
+        tx.execute(
+            "UPDATE words SET translation_status='stale' WHERE id=?1 AND translation_generation=?2",
+            params![word.id, word.translation_generation],
+        )
+        .map_err(|e| e.to_string())?;
+        tx.commit().map_err(|e| e.to_string())?;
+        return Ok(None);
     }
-    let updated=db.execute("UPDATE words SET part_of_speech=?1,meaning_zh=?2,explanation_zh=?3,example_en=?4,translation_status='translated' WHERE id=?5 AND translation_language=?6 AND translation_generation=?7 AND deleted_at IS NULL",params![parsed.part_of_speech,parsed.meaning,parsed.explanation,parsed.example,word.id,target,word.translation_generation]).map_err(|e|e.to_string())?;
-    if updated == 0 {
-        return Err("该翻译已被更新的请求取代".into());
-    }
-    find_word(&db, word.id)
+    let (source, pos, meaning, explanation, example, message) = match response {
+        Ok(Some(parsed)) => {
+            tx.execute("UPDATE encounters SET context_meaning=?1 WHERE id=?2 AND word_id=?3 AND context_generation=?4",params![parsed.meaning,job.encounter_id,word.id,word.translation_generation]).map_err(|e|e.to_string())?;
+            (
+                Some("llm"),
+                Some(parsed.part_of_speech),
+                Some(parsed.meaning),
+                parsed.explanation,
+                parsed.example,
+                None,
+            )
+        }
+        result => {
+            let hit = word.dictionary_meaning.is_some();
+            let message = match (hit, result.err()) {
+                (true, Some(_)) => Some("云端语境释义暂时失败，当前显示离线词典释义".into()),
+                (true, None) => None,
+                (false, Some(err)) => Some(err),
+                (false, None) => Some("离线词库未收录；配置 API 密钥后可获取论文语境释义".into()),
+            };
+            (
+                hit.then_some("dictionary"),
+                word.dictionary_pos.clone(),
+                word.dictionary_meaning.clone(),
+                None,
+                None,
+                message,
+            )
+        }
+    };
+    let status = if meaning.is_some() {
+        "translated"
+    } else {
+        "failed"
+    };
+    let changed=tx.execute("UPDATE words SET part_of_speech=?1,meaning_zh=?2,explanation_zh=?3,example_en=?4,translation_source=?5,translation_status=?6,translation_message=?7 WHERE id=?8 AND translation_generation=?9 AND deleted_at IS NULL",params![pos,meaning,explanation,example,source,status,message,word.id,word.translation_generation]).map_err(|e|e.to_string())?;
+    let updated = (changed > 0).then(|| find_word(&tx, word.id)).transpose()?;
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(updated)
 }
 
 fn finish_translation(
     app: &tauri::AppHandle,
-    mut word: Word,
+    job: TranslationJob,
     event: CaptureEvent,
-) -> Result<(), String> {
+    cloud: Result<Option<CloudSettings>, String>,
+) -> Result<Word, String> {
     let state = app.state::<AppState>();
-    match translate_word(&state, &mut word) {
-        Ok(updated) => {
-            popup::publish(app, event.update("translated", Some(&updated), None));
-            Ok(())
-        }
-        Err(message) => {
-            let updated = {
-                let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-                let status = if get_target_language(&db) != word.translation_language {
-                    "stale"
-                } else {
-                    "failed"
-                };
-                let changed=db.execute("UPDATE words SET translation_status=?1 WHERE id=?2 AND translation_language=?3 AND translation_generation=?4 AND translation_status IN ('pending','stale') AND deleted_at IS NULL",
-                    params![status,word.id,word.translation_language,word.translation_generation]).map_err(|e|e.to_string())?;
-                if changed > 0 {
-                    Some(find_word(&db, word.id)?)
-                } else {
-                    None
-                }
-            };
-            if let Some(current) = updated {
-                popup::publish(
-                    app,
-                    event.update("failed", Some(&current), Some(message.clone())),
-                );
-            }
-            Err(message)
-        }
-    }
+    let Some(updated) = translate_job(&state, &job, cloud)? else {
+        return Err("该翻译已被更新的请求取代".into());
+    };
+    let status = if updated.translation_status == "translated" {
+        "translated"
+    } else {
+        "failed"
+    };
+    popup::publish(
+        app,
+        event.update(status, Some(&updated), updated.translation_message.clone()),
+    );
+    Ok(updated)
 }
 
 fn process_capture(app: tauri::AppHandle) {
@@ -439,23 +565,23 @@ fn process_capture(app: tauri::AppHandle) {
     let source = capture::foreground();
     popup::publish(&app, event.clone());
     let result = source.and_then(capture::selection).and_then(|selection| {
-        event.source_app = selection.source_app;
-        event.source_title = selection.source_title;
+        event.source_app.clone_from(&selection.source_app);
+        event.source_title.clone_from(&selection.source_title);
+        event.source_sentence.clone_from(&selection.source_sentence);
         let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-        upsert_word(&db, &selection.text, None, &get_target_language(&db))
+        save_encounter(&db, &selection, &get_target_language(&db))
     });
     match result {
-        Ok(word) => {
-            event = event.update("saved", Some(&word), None);
+        Ok(job) => {
+            event = event.update("saved", Some(&job.word), None);
             popup::publish(&app, event.clone());
-            if word.translation_status == "translated" {
-                popup::publish(&app, event.update("translated", Some(&word), None));
-            } else {
-                popup::publish(&app, event.update("loading", Some(&word), None));
-                state.capture_busy.store(false, Ordering::SeqCst);
-                let _ = finish_translation(&app, word, event);
-                return;
+            state.capture_busy.store(false, Ordering::SeqCst);
+            let cloud = cloud_settings(&state);
+            if matches!(cloud, Ok(Some(_))) {
+                popup::publish(&app, event.update("loading", Some(&job.word), None));
             }
+            let _ = finish_translation(&app, job, event, cloud);
+            return;
         }
         Err(message) => popup::publish(&app, event.update("failed", None, Some(message))),
     }
@@ -491,20 +617,48 @@ fn list_encounters(
     date: Option<String>,
 ) -> Result<Vec<Encounter>, String> {
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-    let mut statement = db.prepare("SELECT e.id,e.word_id,e.original,e.seen_at,e.source_sentence FROM encounters e WHERE (?1 IS NULL OR date(e.seen_at,'localtime')=?1) ORDER BY e.seen_at DESC").map_err(|e| e.to_string())?;
-    let rows = statement
-        .query_map([date.filter(|s| !s.is_empty())], |row| {
+    encounter_rows(&db, None, date.as_deref().filter(|d| !d.is_empty()), -1)
+}
+
+fn encounter_rows(
+    db: &Connection,
+    word_id: Option<i64>,
+    date: Option<&str>,
+    limit: i64,
+) -> Result<Vec<Encounter>, String> {
+    let filter = if word_id.is_some() {
+        "e.word_id=?1"
+    } else {
+        "?1 IS NULL"
+    };
+    let mut q=db.prepare(&format!("SELECT e.id,e.word_id,e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method FROM encounters e
+        WHERE {filter} AND (?2 IS NULL OR date(e.seen_at,'localtime')=?2) ORDER BY e.seen_at DESC,e.id DESC LIMIT ?3")).map_err(|e|e.to_string())?;
+    let rows = q
+        .query_map(params![word_id, date, limit], |r| {
             Ok(Encounter {
-                id: row.get(0)?,
-                word_id: row.get(1)?,
-                original: row.get(2)?,
-                seen_at: row.get(3)?,
-                source_sentence: row.get(4)?,
+                id: r.get(0)?,
+                word_id: r.get(1)?,
+                original: r.get(2)?,
+                seen_at: r.get(3)?,
+                source_sentence: r.get(4)?,
+                source_app: r.get(5)?,
+                source_title: r.get(6)?,
+                context_meaning: r.get(7)?,
+                capture_method: r.get(8)?,
             })
         })
         .map_err(|e| e.to_string())?;
-    rows.collect::<Result<Vec<_>, _>>()
+    rows.collect::<rusqlite::Result<_>>()
         .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn list_word_encounters(
+    state: State<'_, AppState>,
+    word_id: i64,
+) -> Result<Vec<Encounter>, String> {
+    let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
+    encounter_rows(&db, Some(word_id), None, -1)
 }
 
 #[tauri::command]
@@ -543,28 +697,41 @@ fn get_library_stats(state: State<'_, AppState>) -> Result<LibraryStats, String>
 }
 
 #[tauri::command]
-fn add_manual_word(
+async fn add_manual_word(
     app: tauri::AppHandle,
-    state: State<'_, AppState>,
     original: String,
     sentence: Option<String>,
 ) -> Result<Word, String> {
-    let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-    let target_language = get_target_language(&db);
-    let word = upsert_word(&db, &original, sentence.as_deref(), &target_language)?;
-    drop(db);
-    if word.translation_status != "translated" {
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<AppState>();
+        let job = {
+            let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
+            save_encounter(
+                &db,
+                &capture::Selection::manual(original, sentence),
+                &get_target_language(&db),
+            )?
+        };
         let event = state
             .popup
             .lock()
             .map_err(|_| "浮窗状态不可用")?
-            .begin(false);
-        let current = word.clone();
-        thread::spawn(move || {
-            let _ = finish_translation(&app, current, event);
-        });
-    }
-    Ok(word)
+            .begin(false)
+            .update("saved", Some(&job.word), None);
+        popup::publish(&app, event.clone());
+        let cloud = cloud_settings(&state);
+        if matches!(cloud, Ok(Some(_))) {
+            let pending = job.word.clone();
+            thread::spawn(move || {
+                let _ = finish_translation(&app, job, event, cloud);
+            });
+            Ok(pending)
+        } else {
+            finish_translation(&app, job, event, cloud)
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -753,23 +920,42 @@ async fn retry_translation(app: tauri::AppHandle, word_id: i64) -> Result<(), St
 
 fn retry_word(app: &tauri::AppHandle, word_id: i64) -> Result<(), String> {
     let state = app.state::<AppState>();
-    let word = {
+    let job = {
         let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-        let language = get_target_language(&db);
-        db.execute(
-            "UPDATE words SET translation_language=?1, translation_status='pending', translation_message=NULL
-             WHERE id=?2 AND deleted_at IS NULL AND translation_status IN ('pending','failed','stale','error')",
-            params![language, word_id]
-        ).map_err(|e| e.to_string())?;
-        find_word(&db, word_id)?
+        let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
+        let language = get_target_language(&tx);
+        let original = find_word(&tx, word_id)?.original;
+        let (pos, meaning) = lexicon::lookup(&original, &language).unzip();
+        if tx.execute("UPDATE words SET translation_language=?1,dictionary_pos=?2,dictionary_meaning=?3,translation_status='pending',translation_generation=translation_generation+1,translation_message=NULL WHERE id=?4 AND deleted_at IS NULL",params![language,pos,meaning,word_id]).map_err(|e|e.to_string())?==0{return Err("该单词已删除".into())}
+        let word = find_word(&tx, word_id)?;
+        let last = encounter_rows(&tx, Some(word_id), None, 1)?.pop();
+        let encounter_id = last.as_ref().map(|e| e.id);
+        tx.execute(
+            "UPDATE encounters SET context_generation=?1 WHERE id=?2",
+            params![word.translation_generation, encounter_id],
+        )
+        .map_err(|e| e.to_string())?;
+        tx.commit().map_err(|e| e.to_string())?;
+        TranslationJob {
+            word,
+            encounter_id,
+            sentence: last.and_then(|e| e.source_sentence),
+        }
     };
-    let event = state
+    let mut event = state
         .popup
         .lock()
         .map_err(|_| "浮窗状态不可用")?
         .for_retry(word_id);
-    popup::publish(app, event.update("loading", Some(&word), None));
-    finish_translation(app, word, event)
+    event.source_sentence.clone_from(&job.sentence);
+    event.source_title.clone_from(&job.word.latest_source_title);
+    event.source_app.clone_from(&job.word.latest_source_app);
+    popup::publish(app, event.update("loading", Some(&job.word), None));
+    let updated = finish_translation(app, job, event, cloud_settings(&state))?;
+    if updated.translation_status == "failed" {
+        return Err(updated.translation_message.unwrap_or_default());
+    }
+    Ok(())
 }
 
 #[tauri::command]
@@ -927,6 +1113,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_words,
             list_encounters,
+            list_word_encounters,
+            exports::export_markdown,
+            exports::export_anki_apkg,
             list_due_reviews,
             add_manual_word,
             delete_word,
@@ -1144,3 +1333,6 @@ mod tests {
         assert_eq!(parsed.example.as_deref(), Some("example"));
     }
 }
+
+#[cfg(test)]
+mod translation_tests;

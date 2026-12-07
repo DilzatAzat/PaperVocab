@@ -8,8 +8,9 @@
 - [x] 前端模块化重构：Mac 标题栏与自适应深色模式、中英文 UI、服务商预设/测试连接、快捷键录制器、浮窗快捷操作、撤销删除 Toast、复习快捷键与 JSON 导入导出 UI
 - [x] 前后端 3 处联调对齐（原生面板拖动、窗口级事件 `target`、失败态 `translation_message`）、45 项前端单测、24 项 Rust 单测、Clippy 及本机 macOS `arm64` `.app` 构建与签名校验
 - [ ] macOS 本机交互式桌面实测（`docs/MACOS_TEST.md`：真实 PDF 取词、焦点与拖动、真实 API、安装/重启恢复）与 Windows CI/真机回归验收
-- [ ] Phase 2：内置轻量离线词典兜底、语境化原句/来源 Prompt 增强、更多原生 API 协议适配器
-- [ ] Phase 3：FSRS 间隔重复算法、Anki/Obsidian 导出、演示 GIF / Homebrew Cask / winget 与阅读器扩展
+- [x] Phase 2 核心落地（`phase2-encounter-moat`）：内置原创 MIT 离线学术词典、双层释义流、macOS AX 原句提取与 Windows 来源/文件剪贴板保护、浮窗遇见史卡片、按论文分组词本、学术纸感视觉统一、Obsidian Markdown & Anki `.apkg` 导出，及本机 mock HTTP 端到端测试（62 前端 + 33 Rust 全绿）
+- [ ] Phase 2 实机与推广准备：双平台 CI 验证、真实 PDF 连续取词与真实 API 验收、15 秒实拍 GIF、英文优先 `README.md` + `README.zh.md` 与官网可交互遇见史 Demo
+- [ ] Phase 3：FSRS 间隔重复算法、更多原生 API 协议适配器（Anthropic / Gemini）、Homebrew Cask / winget 与阅读器扩展
 
 ## README 与宣传主页更新
 

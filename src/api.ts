@@ -67,4 +67,9 @@ export const api = {
   openMainWindow: (wordId?: number) => invoke<void>("open_main_window", { wordId: wordId ?? null }),
   exportJson: () => invoke<string>("export_json"),
   importJson: (data: string) => invoke<void>("import_json", { data }),
+  /** Full encounter timeline for one word, loaded on demand when a library row expands. */
+  wordEncounters: (wordId: number) => invoke<Encounter[]>("list_word_encounters", { wordId }),
+  exportMarkdown: () => invoke<string>("export_markdown"),
+  /** Returns the .apkg as a byte array; the caller wraps it in a Uint8Array before download. */
+  exportAnkiApkg: () => invoke<number[]>("export_anki_apkg"),
 };

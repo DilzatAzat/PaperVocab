@@ -34,6 +34,12 @@ struct Word {
     last_seen_at: String,
     encounter_count: i64,
     deleted_at: Option<String>,
+    #[serde(default)]
+    translation_source: Option<String>,
+    #[serde(default)]
+    dictionary_pos: Option<String>,
+    #[serde(default)]
+    dictionary_meaning: Option<String>,
 }
 
 fn default_translation_language() -> String {
@@ -50,6 +56,14 @@ struct Encounter {
     original: String,
     seen_at: String,
     source_sentence: Option<String>,
+    #[serde(default)]
+    source_app: Option<String>,
+    #[serde(default)]
+    source_title: Option<String>,
+    #[serde(default)]
+    context_meaning: Option<String>,
+    #[serde(default)]
+    capture_method: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, PartialEq)]
@@ -88,7 +102,7 @@ pub fn export(db: &Connection) -> Result<String, String> {
     let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
     let origin = schema(&tx)?;
     let words = {
-        let mut q = tx.prepare("SELECT id,original,normalized_key,part_of_speech,meaning_zh,explanation_zh,example_en,translation_language,translation_status,first_seen_at,last_seen_at,encounter_count,deleted_at FROM words ORDER BY id").map_err(|e| e.to_string())?;
+        let mut q = tx.prepare("SELECT id,original,normalized_key,part_of_speech,meaning_zh,explanation_zh,example_en,translation_language,translation_status,first_seen_at,last_seen_at,encounter_count,deleted_at,translation_source,dictionary_pos,dictionary_meaning FROM words ORDER BY id").map_err(|e| e.to_string())?;
         let rows = q
             .query_map([], |r| {
                 Ok(Word {
@@ -105,6 +119,9 @@ pub fn export(db: &Connection) -> Result<String, String> {
                     last_seen_at: r.get(10)?,
                     encounter_count: r.get(11)?,
                     deleted_at: r.get(12)?,
+                    translation_source: r.get(13)?,
+                    dictionary_pos: r.get(14)?,
+                    dictionary_meaning: r.get(15)?,
                 })
             })
             .map_err(|e| e.to_string())?;
@@ -112,7 +129,7 @@ pub fn export(db: &Connection) -> Result<String, String> {
             .map_err(|e| e.to_string())?
     };
     let encounters = {
-        let mut q = tx.prepare("SELECT e.id,e.word_id,COALESCE(o.origin,?1),COALESCE(o.event_id,e.id),e.original,e.seen_at,e.source_sentence FROM encounters e LEFT JOIN backup_event_origins o ON o.kind='encounter' AND o.local_id=e.id ORDER BY e.id").map_err(|e| e.to_string())?;
+        let mut q = tx.prepare("SELECT e.id,e.word_id,COALESCE(o.origin,?1),COALESCE(o.event_id,e.id),e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method FROM encounters e LEFT JOIN backup_event_origins o ON o.kind='encounter' AND o.local_id=e.id ORDER BY e.id").map_err(|e| e.to_string())?;
         let rows = q
             .query_map([&origin], |r| {
                 Ok(Encounter {
@@ -123,6 +140,10 @@ pub fn export(db: &Connection) -> Result<String, String> {
                     original: r.get(4)?,
                     seen_at: r.get(5)?,
                     source_sentence: r.get(6)?,
+                    source_app: r.get(7)?,
+                    source_title: r.get(8)?,
+                    context_meaning: r.get(9)?,
+                    capture_method: r.get(10)?,
                 })
             })
             .map_err(|e| e.to_string())?;
@@ -224,6 +245,14 @@ fn validate(data: &Backup) -> Result<(), String> {
         optional_text(&w.meaning_zh, 16384)?;
         optional_text(&w.explanation_zh, 16384)?;
         optional_text(&w.example_en, 16384)?;
+        optional_text(&w.dictionary_pos, 512)?;
+        optional_text(&w.dictionary_meaning, 16384)?;
+        if w.translation_source
+            .as_deref()
+            .is_some_and(|s| !matches!(s, "dictionary" | "llm"))
+        {
+            return Err("Invalid translation source".into());
+        }
         if !["中文", "English", "Deutsch", "Français", "日本語"]
             .contains(&w.translation_language.as_str())
         {
@@ -255,6 +284,10 @@ fn validate(data: &Backup) -> Result<(), String> {
         text(&e.original, 4096, true)?;
         timestamp(&e.seen_at)?;
         optional_text(&e.source_sentence, 16384)?;
+        optional_text(&e.source_app, 16384)?;
+        optional_text(&e.source_title, 16384)?;
+        optional_text(&e.context_meaning, 16384)?;
+        optional_text(&e.capture_method, 16384)?;
     }
     ids.clear();
     events.clear();
@@ -337,7 +370,7 @@ pub fn import(db: &mut Connection, json: &str) -> Result<(), String> {
         let id = if let Some(id) = existing {
             id
         } else {
-            tx.execute("INSERT INTO words(original,normalized_key,part_of_speech,meaning_zh,explanation_zh,example_en,translation_language,translation_status,first_seen_at,last_seen_at,encounter_count,deleted_at) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)", params![w.original,w.normalized_key,w.part_of_speech,w.meaning_zh,w.explanation_zh,w.example_en,w.translation_language,w.translation_status,w.first_seen_at,w.last_seen_at,w.encounter_count,w.deleted_at]).map_err(|e| e.to_string())?;
+            tx.execute("INSERT INTO words(original,normalized_key,part_of_speech,meaning_zh,explanation_zh,example_en,translation_language,translation_status,first_seen_at,last_seen_at,encounter_count,deleted_at,translation_source,dictionary_pos,dictionary_meaning) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15)", params![w.original,w.normalized_key,w.part_of_speech,w.meaning_zh,w.explanation_zh,w.example_en,w.translation_language,w.translation_status,w.first_seen_at,w.last_seen_at,w.encounter_count,w.deleted_at,w.translation_source,w.dictionary_pos,w.dictionary_meaning]).map_err(|e| e.to_string())?;
             let id = tx.last_insert_rowid();
             new_words.insert(id);
             id
@@ -364,11 +397,12 @@ pub fn import(db: &mut Connection, json: &str) -> Result<(), String> {
             {
                 return Err("Conflicting encounter identity; no data imported".into());
             }
+            tx.execute("UPDATE encounters SET source_app=COALESCE(source_app,?1),source_title=COALESCE(source_title,?2),context_meaning=COALESCE(context_meaning,?3),capture_method=COALESCE(capture_method,?4) WHERE id=?5",params![e.source_app,e.source_title,e.context_meaning,e.capture_method,id]).map_err(|e|e.to_string())?;
             continue;
         }
         tx.execute(
-            "INSERT INTO encounters(word_id,original,seen_at,source_sentence) VALUES(?1,?2,?3,?4)",
-            params![word_id, e.original, e.seen_at, e.source_sentence],
+            "INSERT INTO encounters(word_id,original,seen_at,source_sentence,source_app,source_title,context_meaning,capture_method) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+            params![word_id, e.original, e.seen_at, e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method],
         )
         .map_err(|e| e.to_string())?;
         tx.execute("INSERT INTO backup_event_origins(kind,local_id,origin,event_id) VALUES('encounter',?1,?2,?3)", params![tx.last_insert_rowid(),e.origin,e.event_id]).map_err(|e| e.to_string())?;
@@ -418,17 +452,13 @@ mod tests {
 
     fn database() -> Connection {
         let db = Connection::open_in_memory().unwrap();
-        db.execute_batch("PRAGMA foreign_keys=ON;
-            CREATE TABLE words(id INTEGER PRIMARY KEY,original TEXT NOT NULL,normalized_key TEXT UNIQUE NOT NULL,part_of_speech TEXT,meaning_zh TEXT,explanation_zh TEXT,example_en TEXT,translation_language TEXT NOT NULL DEFAULT '中文',translation_status TEXT NOT NULL,first_seen_at TEXT NOT NULL,last_seen_at TEXT NOT NULL,encounter_count INTEGER NOT NULL,deleted_at TEXT);
-            CREATE TABLE encounters(id INTEGER PRIMARY KEY,word_id INTEGER NOT NULL REFERENCES words(id),original TEXT NOT NULL,seen_at TEXT NOT NULL,source_sentence TEXT);
-            CREATE TABLE reviews(id INTEGER PRIMARY KEY,word_id INTEGER NOT NULL REFERENCES words(id),rating TEXT NOT NULL,reviewed_at TEXT NOT NULL,due_at TEXT NOT NULL);
-            CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);").unwrap();
+        crate::init_schema(&db).unwrap();
         db
     }
 
     fn seed(db: &Connection) {
-        db.execute_batch("INSERT INTO words VALUES(9,'DNA','DNA','noun','deoxyribonucleic acid',NULL,NULL,'English','ready','2026-09-27T00:00:00Z','2026-09-27T00:00:00Z',1,'2026-09-27T01:00:00Z');
-            INSERT INTO encounters VALUES(11,9,'DNA','2026-09-27T00:00:00Z','Original sentence');
+        db.execute_batch("INSERT INTO words(id,original,normalized_key,part_of_speech,meaning_zh,explanation_zh,example_en,translation_language,translation_status,first_seen_at,last_seen_at,encounter_count,deleted_at) VALUES(9,'DNA','DNA','noun','deoxyribonucleic acid',NULL,NULL,'English','ready','2026-09-27T00:00:00Z','2026-09-27T00:00:00Z',1,'2026-09-27T01:00:00Z');
+            INSERT INTO encounters(id,word_id,original,seen_at,source_sentence) VALUES(11,9,'DNA','2026-09-27T00:00:00Z','Original sentence');
             INSERT INTO reviews VALUES(13,9,'known','2026-09-27T00:00:00Z','2026-10-04T00:00:00Z');
             INSERT INTO settings VALUES('api_key','SECRET_MUST_NOT_EXPORT');").unwrap();
     }
@@ -454,7 +484,7 @@ mod tests {
             .query_row("SELECT translation_language FROM words", [], |r| r.get(0))
             .unwrap();
         assert_eq!(language, "English");
-        assert_eq!(count(&target, "settings"), 0);
+        assert_eq!(count(&target, "settings"), 1); // Only the local target-language default.
         let deleted: String = target
             .query_row("SELECT deleted_at FROM words", [], |r| r.get(0))
             .unwrap();
@@ -540,11 +570,71 @@ mod tests {
             .as_object_mut()
             .unwrap()
             .remove("translation_language");
+        for key in ["translation_source", "dictionary_meaning", "dictionary_pos"] {
+            value["words"][0].as_object_mut().unwrap().remove(key);
+        }
+        for key in [
+            "source_app",
+            "source_title",
+            "context_meaning",
+            "capture_method",
+        ] {
+            value["encounters"][0].as_object_mut().unwrap().remove(key);
+        }
         let mut target = database();
         import(&mut target, &value.to_string()).unwrap();
         let language: String = target
             .query_row("SELECT translation_language FROM words", [], |r| r.get(0))
             .unwrap();
         assert_eq!(language, "中文");
+    }
+}
+
+#[cfg(test)]
+mod phase2_tests {
+    use super::*;
+    #[test]
+    fn phase1_database_migrates_twice_and_roundtrips_new_metadata() {
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch("CREATE TABLE words(id INTEGER PRIMARY KEY,original TEXT NOT NULL,normalized_key TEXT NOT NULL UNIQUE,part_of_speech TEXT,meaning_zh TEXT,explanation_zh TEXT,example_en TEXT,translation_status TEXT NOT NULL DEFAULT 'pending',first_seen_at TEXT NOT NULL,last_seen_at TEXT NOT NULL,encounter_count INTEGER NOT NULL DEFAULT 0,deleted_at TEXT);
+        CREATE TABLE encounters(id INTEGER PRIMARY KEY,word_id INTEGER NOT NULL REFERENCES words(id),original TEXT NOT NULL,seen_at TEXT NOT NULL,source_sentence TEXT);
+        INSERT INTO words VALUES(4,'robust','robust','adj','old',NULL,NULL,'translated','2026-01-01T00:00:00Z','2026-01-01T00:00:00Z',1,NULL);
+        INSERT INTO encounters VALUES(8,4,'robust','2026-01-01T00:00:00Z','old sentence');").unwrap();
+        crate::init_schema(&db).unwrap();
+        crate::init_schema(&db).unwrap();
+        assert_eq!(
+            crate::find_word(&db, 4).unwrap().meaning_zh.as_deref(),
+            Some("old")
+        );
+        let mut sel =
+            crate::capture::Selection::manual("robust".into(), Some("new sentence".into()));
+        sel.source_app = Some("PDF".into());
+        sel.source_title = Some("paper".into());
+        let job = crate::save_encounter(&db, &sel, "English").unwrap();
+        db.execute(
+            "UPDATE encounters SET context_meaning='context' WHERE id=?1",
+            [job.encounter_id],
+        )
+        .unwrap();
+        db.execute("UPDATE words SET translation_source='llm',translation_status='translated',meaning_zh='cloud' WHERE id=4",[]).unwrap();
+        let mut target = Connection::open_in_memory().unwrap();
+        crate::init_schema(&target).unwrap();
+        let data = export(&db).unwrap();
+        import(&mut target, &data).unwrap();
+        import(&mut target, &data).unwrap();
+        let row = crate::encounter_rows(&target, None, None, 1)
+            .unwrap()
+            .pop()
+            .unwrap();
+        let word = crate::find_word(&target, row.word_id).unwrap();
+        assert_eq!(word.translation_source.as_deref(), Some("llm"));
+        assert_eq!(word.dictionary_meaning, job.word.dictionary_meaning);
+        assert_eq!(word.latest_sentence.as_deref(), Some("new sentence"));
+        assert_eq!(word.latest_source_title.as_deref(), Some("paper"));
+        assert_eq!(word.latest_source_app.as_deref(), Some("PDF"));
+        assert_eq!(word.distinct_sources, Some(1));
+        assert_eq!(word.encounter_count, 2);
+        assert_eq!(row.capture_method.as_deref(), Some("manual"));
+        assert_eq!(row.context_meaning.as_deref(), Some("context"));
     }
 }

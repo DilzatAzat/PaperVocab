@@ -1,4 +1,4 @@
-use crate::{AppState, Word};
+use crate::{AppState, Encounter, Word};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, State, WebviewWindow};
 
@@ -17,6 +17,12 @@ pub(crate) struct CaptureEvent {
     pub source_app: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_sentence: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recent_encounters: Option<Vec<Encounter>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distinct_sources: Option<i64>,
 }
 
 impl CaptureEvent {
@@ -58,6 +64,9 @@ impl PopupState {
             word: None,
             source_app: None,
             source_title: None,
+            source_sentence: None,
+            recent_encounters: None,
+            distinct_sources: None,
         };
         if popup {
             self.active_capture_id = Some(event.capture_id);
@@ -83,8 +92,14 @@ impl PopupState {
     }
 }
 
-pub(crate) fn publish(app: &AppHandle, event: CaptureEvent) {
+pub(crate) fn publish(app: &AppHandle, mut event: CaptureEvent) {
     let state = app.state::<AppState>();
+    if let Some(word) = event.word.as_ref() {
+        event.distinct_sources = word.distinct_sources;
+        if let Ok(db) = state.db.lock() {
+            event.recent_encounters = crate::encounter_rows(&db, Some(word.id), None, 3).ok();
+        }
+    }
     let (is_active, show) = {
         let mut popup = state.popup.lock().expect("popup state");
         popup.record(&event);

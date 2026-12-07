@@ -1,5 +1,12 @@
 # 审查记录
 
+## 2026-12-07：Phase 2 离线学术词典、原句遇见史与 Obsidian/Anki 导出复核
+
+- 离线词库与许可合规（Antigravity）：新增原创 MIT 许可词库 `src-tauri/data/academic_lexicon.tsv`（700+ 条学术/科研高频词与短语，保留 `mAP`/`MAP` 大小写区分），未混入来源不清的外部抓取词表；`tests/lexicon.test.mjs` 校验格式、去重与 5 MiB 预算通过。
+- 后端实现与自动化自测（Codex）：完成 `lexicon.rs`、`exports/`（Obsidian 幂等合并 + 纯 Rust `.apkg` ZIP/SQLite 导出）、macOS `AXSelectedTextRange`/`AXStringForRange` 原句抓取、Windows 来源标题与 `CF_HDROP` 文件剪贴板保护、`lib.rs`/`popup.rs`/`translation.rs`/`backup.rs` 增量迁移与双层释义写回；`cargo fmt --check`、`cargo test --locked`（33/33，含本机 `127.0.0.1` mock HTTP 端到端测试与 `.apkg` 反向读取校验）、`cargo clippy --locked --all-targets -- -D warnings` 在 `aarch64-apple-darwin` 全部通过。
+- 前端与契约双向对齐（Claude Code + Antigravity）：完成暖纸/深绿/衬线词头视觉统一、`EncounterHistory.tsx` 遇见史卡片、按论文分组词本与按需时间线、Obsidian `.md` 与 Anki `.apkg` 二进制精确导出；逐项核对序列化字段与 3 个新命令名完全一致；`node --test tests/*.test.mjs`（62/62）、`tsc --noEmit`、`vite build`、`git diff --check` 及 `localStorage` 密钥边界审查全部通过。
+- 边界声明：Phase 2 的远端 Windows/macOS CI、真实 PDF 阅读器 AX 原句提取、浮窗重复遇见实拍与真实 Anki 导入仍待实测。
+
 ## 2026-12-06：Phase 1 跨平台单主干与前后端联调复核
 
 - 联调收尾（Claude Code）：补齐 `startCaptureDrag` 原生面板拖动（带 webview 回退）、`useTauriEvent` 按当前窗口 label 过滤事件（确认 Tauri 2.12 广播 `app.emit` 不受影响且 `emit_to("main", ...)` 不再串入浮窗）、`Word.translation_message` 类型与词本/浮窗失败态优先展示，并新增 4 项单测（总计 45/45 通过）。

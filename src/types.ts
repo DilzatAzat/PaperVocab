@@ -16,9 +16,31 @@ export type Word = {
   encounter_count: number;
   /** Backend-supplied reason for a failed translation; absent when there is nothing to explain. */
   translation_message?: string | null;
+  /** Which layer produced `meaning_zh`: the bundled academic lexicon, or the configured model. */
+  translation_source?: "dictionary" | "llm" | null;
+  /** Offline lexicon hit, kept alongside the LLM result so the popup never shows a blank state. */
+  dictionary_pos?: string | null;
+  dictionary_meaning?: string | null;
+  /** Denormalized newest encounter, so the library can group and preview without a second query. */
+  latest_source_app?: string | null;
+  latest_source_title?: string | null;
+  latest_sentence?: string | null;
+  /** How many distinct papers this word was met in; 0 or absent when unknown. */
+  distinct_sources?: number;
 };
 
-export type Encounter = { id: number; word_id: number; original: string; seen_at: string; source_sentence: string | null };
+export type Encounter = {
+  id: number;
+  word_id: number;
+  original: string;
+  seen_at: string;
+  source_sentence: string | null;
+  source_app?: string | null;
+  source_title?: string | null;
+  /** Per-encounter contextual sense, which can differ from the word's current meaning. */
+  context_meaning?: string | null;
+  capture_method?: string | null;
+};
 export type Review = { id: number; word_id: number; rating: string; reviewed_at: string; due_at: string };
 export type ReviewRating = "unknown" | "familiar" | "known";
 
@@ -55,6 +77,11 @@ export type CaptureEvent = {
   word?: Word;
   source_app?: string | null;
   source_title?: string | null;
+  /** Sentence around the selection, when the platform could read it. Often absent — treat as a bonus. */
+  source_sentence?: string | null;
+  /** Earlier encounters of the same word, newest first, for the encounter-history card. */
+  recent_encounters?: Encounter[];
+  distinct_sources?: number;
 };
 
 export type FocusWordEvent = { word_id: number };

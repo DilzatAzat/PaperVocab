@@ -20,9 +20,12 @@ export function OnboardingBanner({ hasApiKey, needsPermission, permissionGranted
   const [collapsed, setCollapsed] = useState(readOnboardingCollapsed);
 
   const steps: Step[] = [
-    { key: "api", title: "onboarding.api", body: "onboarding.apiBody", done: hasApiKey },
+    // The bundled lexicon answers without any setup, so this step starts done and reads as a fact.
+    { key: "offline", title: "onboarding.offline", body: "onboarding.offlineBody", done: true },
     ...(needsPermission ? [{ key: "permission", title: "onboarding.permission" as MessageKey, body: "onboarding.permissionBody" as MessageKey, done: permissionGranted }] : []),
     { key: "first", title: "onboarding.first", body: "onboarding.firstBody", done: hasWords, values: { shortcut: shortcutLabel } },
+    // Optional, and last: a key upgrades the sense, it is no longer a prerequisite.
+    { key: "api", title: "onboarding.api", body: "onboarding.apiOptionalBody", done: hasApiKey },
   ];
   const doneCount = steps.filter((step) => step.done).length;
 

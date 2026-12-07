@@ -10,8 +10,9 @@
   - `PaperVocab_0.2.0_aarch64.dmg`：6,415,478 字节，SHA-256 `3d2af52cd5e86f12a850c130b46cd541b4701a0fb67b25f3c175c4c5b55387c1`（ad-hoc 签名，未公证）
   - `PaperVocab_0.2.0_x64.dmg`：6,745,469 字节，SHA-256 `bbedcbc8cebac33d7be490bda5734a6e8f4141cb29cf8342bd901a0250bf43be`（ad-hoc 签名，未公证）
 - GitHub 仓库元数据（About 简介、Homepage `https://dilzat.com/PaperVocab/`、12 个 Topics）已更新；`site/release.js`、`site/index.html`、`site/app.js`、`README.md`、`README.zh.md` 与 `tests/site-release.test.mjs` 已同步钉牢真实核验的 `v0.2.0` 下载链接、校验值与三协议/双语/离线词典说明，同时保持未签名说明、示意非录屏标注与待补齐真机验收边界。
-- 本机 `v0.2.0` `PaperVocab.app`（17.41 MiB，`arm64`，`codesign --verify --deep --strict` 通过）已重编安装至 `/Applications/PaperVocab.app` 并执行 `tccutil reset Accessibility com.papervocab.app`。
-- 仍待完成：15 秒真实 PDF 连续取词实拍 GIF 替换 README 示意横幅、完整 Windows/macOS 真实阅读器/API/安装卸载验收、SignPath 免费代码签名申请（及后续 Apple Developer ID 公证）。
+- 本机 `v0.2.0` `PaperVocab.app`（17.41 MiB，`arm64`，`codesign --verify --deep --strict` 通过）已重编安装至 `/Applications/PaperVocab.app` 并完成用户亲手授权辅助功能后的真实双论文实机录屏（Preview 阅读 `Deep_Residual_Learning.pdf` 与 `Attention_Is_All_You_Need.pdf`，双击选中 `residual` 触发 `⌃⇧L` 离线词典与 `Encounter 2 · from 2 papers` 遇见史，点击 `Open in library` 展开按论文分组时间线）；录制前备份的个人 SQLite 数据库已逐字节还原（SHA-256 `6334df0e...` 一致）。
+- 已产出并验收双语电影级演示素材：`site/media/demo-v020-en.gif`（2.8 MB，已嵌入 `README.md` 顶图）、`site/media/demo-v020-zh.gif`（3.0 MB，已嵌入 `README.zh.md` 顶图），以及两份 1080p60 3.8 MB 高清 MP4（位于被 `.gitignore` 忽略的 `output/demos/` 供社交与视频平台首发）。
+- 仍待完成：多阅读器/真实 API/Windows 完整桌面安装卸载验收、SignPath 免费代码签名申请（及后续 Apple Developer ID 公证）、按 `docs/LAUNCH.md` 启动外部社区传播。
 
 ## 历史检查点：v0.2.0 统一三平台发布准备与全量门禁通过
 

@@ -2,7 +2,7 @@
 
 # PaperVocab
 
-![PaperVocab：读懂一个词，留住下一次遇见。](site/media/readme-zh.png)
+![PaperVocab v0.2.0 macOS 实机录屏：离线学术查词与跨论文遇见史](site/media/demo-v020-zh.gif)
 
 <p align="center"><strong>不是又一个翻译浮窗。<br>PaperVocab 记得你在哪篇论文里遇见过每一个词。</strong></p>
 
@@ -16,7 +16,7 @@
 - **内置 2,800+ 词离线学术词典，再叠加论文语境义。** 内置 MIT 开源学术词典，无需 API 密钥、无需联网即可即时给出基础义项。按需配置自己的 API（原生支持 OpenAI 兼容、Anthropic Claude、Google Gemini）后，同一个词还会得到它*在这篇论文里*的意思：`significant` 是“统计显著的”，不是“重要的”。
 - **一键导出到 Obsidian 与 Anki。** 生成可放进 Obsidian 库的幂等按论文分组 Markdown，或带释义与原句的标准 `.apkg` 牌组。PaperVocab 给你已经在用的工具供料，而不是取代它们。
 
-顶部图片是**产品流程示意，不是真实录屏**，示例释义也不是真实 API 验收记录。完成完整桌面验收后，会换成 15 秒真机实拍 GIF。
+*顶部为 PaperVocab `v0.2.0` 在 macOS 桌面使用“预览”阅读两篇公开 arXiv 论文（`Deep_Residual_Learning.pdf` 与 `Attention_Is_All_You_Need.pdf`）的真实离线取词与跨论文遇见史录屏（内置离线学术词典，无需配置 API），后期叠加了步骤微标、`⌃⇧L` 按键提示与推近特写。多阅读器兼容、真实 API 与 Windows 完整桌面验收仍在持续补齐。*
 
 **适合经常读英文论文的学生、研究者和工程师。** 软件免费、MIT 开源，无需 PaperVocab 账号，桌面界面支持**中文与 English** 切换。
 

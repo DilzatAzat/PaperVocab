@@ -2,7 +2,7 @@
 
 # PaperVocab
 
-![PaperVocab: Understand a word. Keep it for next time.](site/media/readme-en.png)
+![PaperVocab v0.2.0 real macOS demo: offline lookup and cross-paper encounter history](site/media/demo-v020-en.gif)
 
 <p align="center"><strong>Not another popup translator.<br>PaperVocab remembers which paper you met every word in.</strong></p>
 
@@ -16,7 +16,7 @@ Every other lookup tool forgets the word the moment you close the popup. PaperVo
 - **A 2,800+ term offline academic lexicon, then a paper-context sense on top.** A bundled MIT-licensed academic lexicon answers instantly with no API key and no network. Add your own key (OpenAI-compatible, Anthropic Claude, or Google Gemini) and the same word gets the sense it carries *in your paper* — `significant` as "statistically significant", not "important".
 - **One-click export to Obsidian and Anki.** Idempotent paper-grouped Markdown for your Obsidian vault, or a standard `.apkg` deck with definitions and available sentences. PaperVocab feeds the tools you already use instead of replacing them.
 
-The banner above is a **flow illustration, not a screen recording**, and its example explanation is not an API acceptance record. A 15-second real-capture GIF will replace it once full desktop acceptance is complete.
+*Above: real macOS desktop recording of PaperVocab `v0.2.0` reading two public arXiv PDFs (`Deep_Residual_Learning.pdf` and `Attention_Is_All_You_Need.pdf`) in Preview with the bundled offline academic lexicon (zero API setup), with editorial step captions, `⌃⇧L` keycap overlay, and zoom callout added in post-production. Multi-reader, live API, and Windows desktop acceptance are ongoing.*
 
 ## Download
 

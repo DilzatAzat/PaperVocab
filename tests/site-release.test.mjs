@@ -571,10 +571,11 @@ test("README.md is English-first and keeps every download and trust link", () =>
     "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg",
     "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg",
     "https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0",
+    "site/media/demo-v020-en.gif",
     "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "README.zh.md",
   ]) assert.ok(en.includes(link), `README.md lost ${link}`);
   assert.match(en, /unsigned/);
-  assert.match(en, /not a screen recording/);
+  assert.match(en, /real macOS desktop recording/);
   assert.match(en, /Anthropic Messages/);
   assert.match(en, /Google Gemini/);
 });
@@ -587,10 +588,11 @@ test("README.zh.md is a complete Chinese counterpart with the same boundaries", 
     "releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg",
     "releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg",
     "releases/tag/v0.2.0",
+    "site/media/demo-v020-zh.gif",
     "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "docs/GETTING_STARTED.md",
   ]) assert.ok(zh.includes(link), `README.zh.md lost ${link}`);
   assert.match(zh, /未签名/);
-  assert.match(zh, /不是真实录屏/);
+  assert.match(zh, /真实离线取词与跨论文遇见史录屏/);
   assert.match(zh, /Anthropic Messages/);
   assert.match(zh, /Google Gemini/);
   for (const heading of ["## 下载", "## 从第一个词开始", "## 阅读时用得上的功能", "## 常见问题", "## 许可证"]) {

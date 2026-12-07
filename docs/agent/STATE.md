@@ -16,10 +16,13 @@
 - 前端学术纸感统一与交互升级（`src/`、`index.html`、`tests/frontend.test.mjs`）：
   - 统一为暖纸色 + 深森林绿 + 英文衬线词头视觉系统，移除玻璃模糊割裂感。
   - 新增 `src/components/EncounterHistory.tsx` 与 `src/encounters.ts`：浮窗展示双层来源徽标与「第 N 次遇见 · 来自 M 篇论文」遇见史卡片（高亮原句目标词，无原句安静降级）；词本支持按论文分组与按需展开完整遇见时间线；设置页接通 Obsidian `.md` 与 Anki `.apkg` 一键导出；首次引导不再把 API Key 设为使用前提。
-- 本轮实际本地验证（macOS Apple Silicon `arm64`）：
-  - `node --test tests/*.test.mjs` 62/62 通过；`./node_modules/.bin/tsc --noEmit` 通过；`./node_modules/.bin/vite build` 通过；`git diff --check` 通过。
-  - `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check` 通过；`cargo test --locked --manifest-path src-tauri/Cargo.toml` 33/33 通过（含 `src-tauri/src/translation_tests.rs` 本机 `127.0.0.1` mock HTTP 端到端测试、断网 0 请求断言与 `.apkg` SQLite 反向读取校验）；`cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings` 通过。
-- 仍待实测：本轮 Phase 2 的远端 Windows x64 / macOS x64/arm64 CI、真实 PDF 阅读器中的 macOS AX 原句提取与重复遇见浮窗卡片、Windows 文件剪贴板保护及真实 API/Anki 导入体验均待实测。
+- 本轮实际本地与远端 CI 验证：
+  - `node --test tests/*.test.mjs` **69/69 通过**（含词库校验、遇见史/双层释义/导出单测、英文优先 README 及官网可交互遇见史预览单测）；`node --check site/app.js && node --check site/release.js`、`./node_modules/.bin/tsc --noEmit`、`./node_modules/.bin/vite build`、`git diff --check` 全部通过。
+  - `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check`、`cargo test --locked`（**33/33 通过**，含本机 `127.0.0.1` mock HTTP 端到端测试、断网 0 请求断言与 `.apkg` SQLite 反向读取校验）、`cargo clippy --locked --all-targets -- -D warnings` 全部通过。
+  - **远端双平台 GitHub Actions CI（提交 `c152a80`）全部通过**：`Windows Checks and Installer`（`#47738076192`，产出 `PaperVocab-windows-x64`）与 `macOS checks and installers`（`#47738076188`，产出 `PaperVocab-macos-aarch64` 与 `PaperVocab-macos-x64`）。
+  - 本机 Phase 2 `PaperVocab.app` 构建通过并已安装至 `/Applications/PaperVocab.app`（`arm64`，17.24 MiB，内嵌词库与 Phase 2 全功能主程序仅增 348 KB / +2.01%，`codesign --verify --deep --strict` 通过，ad-hoc 签名）。
+  - 英文优先 `README.md` + 完整中文 `README.zh.md` + `README.en.md` 兼容入口及 `site/` 可交互「遇见史 + 离线/语境双层释义」预览已完成，Playwright 实测 1280/390/320px 中英文全部 16 种互动状态无横向溢出，下载校验/未签名声明保持原样。
+- 仍待实测：真实 PDF 阅读器中的 macOS AX 原句提取与重复遇见浮窗实测、真实 API 与 Anki 导入体验、15 秒真机实拍 GIF、Windows 真机完整验收与代码签名申请。
 
 ## 历史检查点（2026-12-06）：Phase 1 跨平台单主干与 macOS/UI 升级改造收尾
 

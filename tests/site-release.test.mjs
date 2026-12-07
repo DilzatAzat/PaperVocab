@@ -52,6 +52,13 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
   const close = interactive();
   const demoStatus = { textContent: "" };
   const steps = ["selection", "lookup", "review"].map((demoStep) => interactive({ demoStep }));
+  const text = () => ({ textContent: "", innerHTML: "", hidden: false, dataset: {} });
+  const words = [text(), text()];
+  const badge = text(); const pos = text(); const meaning = text(); const reviewMeaning = text();
+  const base = text(); const hint = text(); const paper = text(); const history = text(); const historyTitle = text();
+  const historyRows = { children: [], set innerHTML(value) { if (value === "") this.children = []; }, append(...nodes) { this.children.push(...nodes); } };
+  const wordChoices = ["robust", "power", "significant", "ablation"].map((demoWordChoice) => interactive({ demoWordChoice }));
+  const modes = ["offline", "context"].map((demoMode) => interactive({ demoMode }));
   const elements = new Map([
     ["[data-release-status]", status],
     ["[data-release-version]", version],
@@ -72,10 +79,15 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
     ["[data-demo-lookup]", lookup], ["[data-demo-review]", review],
     ["[data-demo-answer]", answer], ["[data-demo-reveal]", reveal],
     ["[data-preview-reset]", reset], ["[data-demo-status]", demoStatus],
+    ["[data-demo-badge]", badge], ["[data-demo-pos]", pos], ["[data-demo-meaning]", meaning],
+    ["[data-demo-review-meaning]", reviewMeaning], ["[data-demo-base]", base], ["[data-demo-hint]", hint],
+    ["[data-demo-paper-sentence]", paper], ["[data-demo-history]", history],
+    ["[data-demo-history-title]", historyTitle], ["[data-demo-history-rows]", historyRows],
   ]);
   const document = {
     documentElement: {},
     querySelector(selector) { return elements.get(selector) || null; },
+    createElement(tag) { return { tag, textContent: "", innerHTML: "", children: [], append(...nodes) { this.children.push(...nodes); } }; },
     querySelectorAll(selector) {
       if (selector === "[data-release-page-link]") return [releaseNotes];
       if (selector === "[data-i18n]") return [helpTitle, trustAdvice, checksumLink];
@@ -83,6 +95,9 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
       if (selector === "[data-feedback-link]") return [feedback];
       if (selector === "[data-demo-step]") return steps;
       if (selector === "[data-preview-close]") return [close];
+      if (selector === "[data-demo-word]") return words;
+      if (selector === "[data-demo-word-choice]") return wordChoices;
+      if (selector === "[data-demo-mode]") return modes;
       return [];
     },
   };
@@ -103,7 +118,8 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
   const immediately = { href: installer.href, heroHref: heroInstaller.href, status: status.textContent, macHref: macApple.href, sha256: checksumText.textContent, trust: trustStatus.textContent };
   await new Promise(setImmediate);
   return { status, version, installer, heroInstaller, toggle, immediately, macStatus, macVersion, macApple, macIntel, macNotes, releaseNotes, trustStatus, fileMetadata, checksumRow, checksumText, checksumLink, helpTitle, trustAdvice, guide, feedback,
-    demo: { visual, card, lookup, review, answer, reveal, reset, close, steps, status: demoStatus },
+    demo: { visual, card, lookup, review, answer, reveal, reset, close, steps, status: demoStatus,
+      words, badge, pos, meaning, reviewMeaning, base, hint, paper, history, historyTitle, historyRows, wordChoices, modes },
     translations: runInNewContext("({ zh: Object.keys(copy.zh), en: Object.keys(copy.en) })", context),
   };
 }
@@ -457,4 +473,124 @@ test("asset version must match the release tag", async () => {
   assert.equal(status.textContent, "安装包尚未发布");
   assert.equal(version.hidden, true);
   assert.equal(installer.href, `${repository}/releases`);
+});
+
+test("interactive preview switches words and meaning layers in both languages", async () => {
+  const state = await loadWithRelease(() => { throw new Error("offline"); }, releaseFor());
+  const { demo } = state;
+  // Default: robust, offline lexicon, encounter history visible.
+  assert.equal(demo.words[0].textContent, "robust");
+  assert.equal(demo.badge.textContent, "离线词典");
+  assert.equal(demo.meaning.textContent, "稳健的；鲁棒的；抗噪声或分布偏移强的");
+  assert.equal(demo.hint.hidden, false);
+  assert.equal(demo.base.hidden, true);
+  assert.equal(demo.history.hidden, false);
+  assert.equal(demo.historyTitle.textContent, "第 4 次遇见 · 来自 3 篇论文");
+  assert.equal(demo.historyRows.children.length, 2);
+  assert.equal(demo.wordChoices[0].attributes["aria-pressed"], "true");
+
+  demo.modes[1].click();
+  assert.equal(demo.badge.textContent, "语境释义 · AI");
+  assert.match(demo.meaning.textContent, /重尾噪声/);
+  assert.equal(demo.hint.hidden, true);
+  assert.equal(demo.base.hidden, false);
+  assert.match(demo.base.textContent, /^基础词典义：稳健的/);
+  assert.equal(demo.modes[1].attributes["aria-pressed"], "true");
+
+  demo.wordChoices[2].click();
+  assert.equal(demo.words[0].textContent, "significant");
+  assert.equal(demo.words[1].textContent, "significant", "the review card follows the selected word");
+  assert.match(demo.meaning.textContent, /p 值/);
+  assert.equal(demo.historyTitle.textContent, "第 6 次遇见 · 来自 4 篇论文");
+  assert.match(demo.paper.innerHTML, /<mark>significant<\/mark>/);
+
+  state.toggle.click();
+  assert.equal(demo.badge.textContent, "Context · AI");
+  assert.equal(demo.historyTitle.textContent, "Encounter 6 · from 4 papers");
+  assert.match(demo.base.textContent, /^Base sense: /);
+  demo.modes[0].click();
+  assert.equal(demo.badge.textContent, "Offline dictionary");
+  assert.equal(demo.meaning.textContent, "unlikely to have occurred by chance, or notably large in impact");
+});
+
+test("word switching keeps close, restore and reveal working", async () => {
+  const state = await loadWithRelease(() => { throw new Error("offline"); }, releaseFor());
+  const { demo } = state;
+  demo.close.click();
+  assert.equal(demo.card.hidden, true);
+  demo.wordChoices[3].click();
+  assert.equal(demo.card.hidden, false, "choosing a word reopens the popup");
+  demo.steps[2].click();
+  demo.reveal.click();
+  assert.equal(demo.answer.hidden, false);
+  assert.equal(demo.reviewMeaning.textContent, "消融（实验）；移除组件以评估其贡献");
+  demo.wordChoices[1].click();
+  assert.equal(demo.answer.hidden, true, "a new word hides the previous answer");
+});
+
+test("offline preview text matches the bundled lexicon verbatim", () => {
+  const lexicon = new Map(readFileSync(new URL("../src-tauri/data/academic_lexicon.tsv", import.meta.url), "utf8")
+    .split(/\r?\n/).filter((line) => line && !line.startsWith("#")).map((line) => line.split("\t")).map(([word, pos, zh, en]) => [word, { pos, zh, en }]));
+  const context = {};
+  runInNewContext(`${source.split("function readStorage")[0]}; this.demoWords = demoWords;`, context);
+  for (const [word, entry] of Object.entries(context.demoWords)) {
+    const row = lexicon.get(word);
+    assert.ok(row, `${word} must exist in the lexicon`);
+    assert.equal(entry.offline.zh, row.zh, word);
+    assert.equal(entry.offline.en, row.en, word);
+    assert.equal(entry.pos.en, row.pos, word);
+  }
+});
+
+test("the preview never attributes invented sentences to real papers", () => {
+  const context = {};
+  runInNewContext(`${source.split("function readStorage")[0]}; this.demoWords = demoWords;`, context);
+  for (const entry of Object.values(context.demoWords)) {
+    for (const row of entry.encounters) {
+      assert.match(row.title.zh, /^示例论文 /);
+      assert.match(row.title.en, /^Example paper /);
+    }
+  }
+  const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  assert.match(html, /网页互动预览 · 非真实录屏/);
+  assert.match(html, /当前可下载的 v0\.1\.0 尚未包含/);
+});
+
+const readme = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+
+test("README.md is English-first and keeps every download and trust link", () => {
+  const en = readme("README.md");
+  assert.match(en, /Not another popup translator\./);
+  assert.match(en, /remembers which paper you met every word in/);
+  for (const link of [
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe",
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg",
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg",
+    "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "README.zh.md",
+  ]) assert.ok(en.includes(link), `README.md lost ${link}`);
+  assert.match(en, /unsigned/);
+  assert.match(en, /not a screen recording/);
+  assert.match(en, /not in the installers below/, "Phase 2 features must not be presented as downloadable");
+});
+
+test("README.zh.md is a complete Chinese counterpart with the same boundaries", () => {
+  const zh = readme("README.zh.md");
+  assert.match(zh, /不是又一个翻译浮窗/);
+  for (const link of [
+    "releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe",
+    "PaperVocab_0.1.0_aarch64.dmg", "PaperVocab_0.1.0_x64.dmg",
+    "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "docs/GETTING_STARTED.md",
+  ]) assert.ok(zh.includes(link), `README.zh.md lost ${link}`);
+  assert.match(zh, /未签名/);
+  assert.match(zh, /不是真实录屏/);
+  assert.match(zh, /不在下方安装包中/);
+  for (const heading of ["## 下载", "## 从第一个词开始", "## 阅读时用得上的功能", "## 常见问题", "## 许可证"]) {
+    assert.ok(zh.includes(heading), `README.zh.md lost ${heading}`);
+  }
+});
+
+test("README.en.md stays as a working redirect for old links", () => {
+  const legacy = readme("README.en.md");
+  assert.match(legacy, /\(README\.md\)/);
+  assert.match(legacy, /\(README\.zh\.md\)/);
 });

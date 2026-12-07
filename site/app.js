@@ -1,9 +1,9 @@
 const copy = {
   zh: {
     pageTitle: "PaperVocab | 读懂这个词，也记住它", metaDescription: "选中英文词，按下快捷键，查看释义并自动留在本地词库。PaperVocab 为 Windows 与 macOS 论文阅读提供收词和复习；翻译需自备兼容 API。", ogTitle: "PaperVocab | 读懂这个词，也记住它", ogDescription: "从论文选词，到本地收词，再到复习。Windows 下载与 macOS 测试版，自备翻译 API。", socialAlt: "PaperVocab：论文选词、本地收词、复习。产品界面示意。",
-    skipLink: "跳到正文", navWorkflow: "使用流程", navFaq: "常见问题", navDownload: "下载",
+    demoWordsLabel: "示例词", demoModeOffline: "仅离线词典", demoModeContext: "加上 API 语境", demoBadgeOffline: "离线词典", demoBadgeContext: "语境释义 · AI", demoBaseSense: "基础词典义", demoColon: "：", demoOfflineHint: "配置 API 可补充论文原句语境义。", demoHistoryWithSources: "第 {count} 次遇见 · 来自 {sources} 篇论文", demoHistoryCountOnly: "第 {count} 次遇见", demoVersionNote: "离线词典、遇见史与导出属于下一个版本；当前可下载的 v0.1.0 尚未包含。示例论文与原句为虚构演示内容。", skipLink: "跳到正文", navWorkflow: "使用流程", navFaq: "常见问题", navDownload: "下载",
     heroEyebrow: "给读英文论文的你", heroTitle: "读懂这个词。<br><em>也记住它。</em>", heroTagline: "从论文选词，到你的本地词库。", heroLede: "选中英文词或短语，按快捷键查看释义。生词自动收好，读完再复习。", heroPrimary: "下载 Windows 版 <span aria-hidden=\"true\">↗</span>", heroMac: "macOS 测试版 <span aria-hidden=\"true\">↗</span>", heroRequirement: "需自备兼容 API · 翻译服务费用自付<br>PaperVocab 无需注册账号", heroGuide: "第一次使用？看看配置指南 <span aria-hidden=\"true\">→</span>",
-    previewLabel: "产品流程示意 · 非真实录屏", demoReset: "重新演示 ↺", paperMeta: "示例论文片段", lookupPos: "形容词", lookupMeaning: "稳健的；强健的", lookupExplain: "常用于描述对噪声或变化不敏感的方法。具体含义需结合原句判断。", lookupSaved: "已收录到本地词库 · 示意", lookupClose: "关闭", selectionNote: "选中英文词或短语", demoSelect: "选词", demoLookup: "查看释义", demoReview: "留待复习", demoReviewLabel: "到期复习 · 示意", demoReveal: "查看释义", demoReviewHint: "在软件中选择认识程度，安排下次复习。", demoSelectionStatus: "选词示意：在可复制的 PDF 中选中英文词。", demoLookupStatus: "释义浮窗示意：原词先保存，再请求翻译。", demoReviewStatus: "复习示意：先回想词义，再主动查看释义。", demoClosedStatus: "示意浮窗已关闭。选择步骤或重新演示即可恢复。",
+    previewLabel: "网页互动预览 · 非真实录屏", demoReset: "重新演示 ↺", paperMeta: "示例论文片段", lookupPos: "形容词", lookupMeaning: "稳健的；强健的", lookupExplain: "常用于描述对噪声或变化不敏感的方法。具体含义需结合原句判断。", lookupSaved: "已收录到本地词库 · 示意", lookupClose: "关闭", selectionNote: "选中英文词或短语", demoSelect: "选词", demoLookup: "查看释义", demoReview: "留待复习", demoReviewLabel: "到期复习 · 示意", demoReveal: "查看释义", demoReviewHint: "在软件中选择认识程度，安排下次复习。", demoSelectionStatus: "选词示意：在可复制的 PDF 中选中英文词。", demoLookupStatus: "网页互动预览：切换示例词，或在“仅离线词典”与“加上 API 语境”之间切换。", demoReviewStatus: "复习示意：先回想词义，再主动查看释义。", demoClosedStatus: "示意浮窗已关闭。选择步骤或重新演示即可恢复。",
     workflowEyebrow: "一条自然的阅读路径", workflowTitle: "查过的词，不再散落。", workflowLede: "把查词、记录和复习连在一起，减少来回切换和手动整理。", stepOneTitle: "在阅读中查词", stepOneBody: "在可复制的 PDF 或浏览器中选词，按快捷键呼出小浮窗。快捷键可在设置中修改。", stepTwoTitle: "原词先留下", stepTwoBody: "先保存原词，再请求翻译。网络失败可以重试；再次遇见同一个词，会留下新的遇见记录。", stepSaved: "本地词库 · robust", stepThreeTitle: "读完，再记牢", stepThreeBody: "先回想英文，再主动查看释义。用“不认识 / 有点印象 / 认识”安排下一次复习。", reviewDemoStatus: "有点印象",
     libraryEyebrow: "你的词，放在一起", libraryTitle: "读过的论文，<br>留下自己的词库。", libraryLede: "一个收词汇总页，搜索单词或释义、按首次收录日期筛选、查看总数。重复遇见和完成复习分开记录。", libraryNoteLocal: "词库保存在设备本地。", libraryNoteLanguage: "目标语言：中文、英语、德语、法语、日语。", libraryNoteContext: "可以补充原句，帮助判断词义。", libraryPreviewLabel: "收词汇总示意 · 非软件截图", libraryNav: "收词汇总", libraryReview: "到期复习", librarySettings: "设置", libraryFiltered: "当前筛选结果", libraryTotal: "本地词库总数", librarySearch: "搜索单词或释义", libraryDate: "首次收录日期", libraryMeaningOne: "稳健的", libraryMeaningTwo: "表征；表示", libraryEncounter: "遇见 2 次", libraryEncounterOne: "遇见 1 次",
     startEyebrow: "第一次使用", startTitle: "带上你的 API，<br>从一个词开始。", startLede: "PaperVocab 不提供内置翻译额度。你需要一个兼容 OpenAI Chat Completions 协议的服务，以及它的地址、模型和密钥。", startGuide: "查看逐步配置指南 <span aria-hidden=\"true\">→</span>", setupOneTitle: "安装并打开", setupOneBody: "选择对应系统的安装包。Mac 测试版还需要辅助功能权限。", setupTwoTitle: "填写翻译设置", setupTwoBody: "填写 API Base URL、模型与密钥，选择目标语言。服务费用由提供方收取。", setupThreeTitle: "试一次真实选词", setupThreeBody: "打开可复制文本的 PDF，选一个英文词，按快捷键。遇到问题可以反馈使用体验。",
@@ -15,9 +15,9 @@ const copy = {
   },
   en: {
     pageTitle: "PaperVocab | Read it. Remember it.", metaDescription: "Select an English word, press a shortcut, and keep its meaning in a local library. PaperVocab connects lookup and review on Windows and macOS. Bring your own compatible translation API.", ogTitle: "PaperVocab | Read it. Remember it.", ogDescription: "From a word in a paper to a local library and a review habit. Windows downloads and a macOS preview. Bring your own translation API.", socialAlt: "PaperVocab: select a word, save locally, and review. Illustrated product interface.",
-    skipLink: "Skip to content", navWorkflow: "Workflow", navFaq: "FAQ", navDownload: "Download",
+    demoWordsLabel: "Example words", demoModeOffline: "Offline only", demoModeContext: "With API context", demoBadgeOffline: "Offline dictionary", demoBadgeContext: "Context · AI", demoBaseSense: "Base sense", demoColon: ": ", demoOfflineHint: "Add an API key to see the sense from your paper.", demoHistoryWithSources: "Encounter {count} · from {sources} papers", demoHistoryCountOnly: "Encounter {count}", demoVersionNote: "The offline dictionary, encounter history and exports ship in the next release; the downloadable v0.1.0 does not include them yet. Example papers and sentences are invented for this demo.", skipLink: "Skip to content", navWorkflow: "Workflow", navFaq: "FAQ", navDownload: "Download",
     heroEyebrow: "FOR READERS OF ENGLISH PAPERS", heroTitle: "Read it.<br><em>Remember it.</em>", heroTagline: "A vocabulary companion for your next paper.", heroLede: "Select an English word or phrase, press a shortcut, and see its meaning. It lands in your local library, ready to review after reading.", heroPrimary: "Download for Windows <span aria-hidden=\"true\">↗</span>", heroMac: "macOS preview <span aria-hidden=\"true\">↗</span>", heroRequirement: "Your own compatible API required · Provider fees apply<br>No PaperVocab account needed", heroGuide: "New here? See the setup guide <span aria-hidden=\"true\">→</span>",
-    previewLabel: "Product illustration · Not a screen recording", demoReset: "Replay ↺", paperMeta: "ILLUSTRATIVE PAPER EXCERPT", lookupPos: "adjective", lookupMeaning: "resilient; stable under change", lookupExplain: "Often describes a method that tolerates noise or change. Check the source sentence for the intended meaning.", lookupSaved: "Saved to the local library · Illustration", lookupClose: "Close", selectionNote: "Select an English word or phrase", demoSelect: "Select", demoLookup: "Look up", demoReview: "Review later", demoReviewLabel: "DUE REVIEW · ILLUSTRATION", demoReveal: "Show meaning", demoReviewHint: "In the app, rate your recall to schedule the next review.", demoSelectionStatus: "Selection illustration: highlight an English word in a copyable PDF.", demoLookupStatus: "Lookup illustration: save the word first, then request a translation.", demoReviewStatus: "Review illustration: recall the word, then reveal its meaning.", demoClosedStatus: "Illustration closed. Choose a step or replay to bring it back.",
+    previewLabel: "Interactive web preview · Not a screen recording", demoReset: "Replay ↺", paperMeta: "ILLUSTRATIVE PAPER EXCERPT", lookupPos: "adjective", lookupMeaning: "resilient; stable under change", lookupExplain: "Often describes a method that tolerates noise or change. Check the source sentence for the intended meaning.", lookupSaved: "Saved to the local library · Illustration", lookupClose: "Close", selectionNote: "Select an English word or phrase", demoSelect: "Select", demoLookup: "Look up", demoReview: "Review later", demoReviewLabel: "DUE REVIEW · ILLUSTRATION", demoReveal: "Show meaning", demoReviewHint: "In the app, rate your recall to schedule the next review.", demoSelectionStatus: "Selection illustration: highlight an English word in a copyable PDF.", demoLookupStatus: "Interactive web preview: switch example words, or toggle between Offline only and With API context.", demoReviewStatus: "Review illustration: recall the word, then reveal its meaning.", demoClosedStatus: "Illustration closed. Choose a step or replay to bring it back.",
     workflowEyebrow: "A SIMPLE READING ROUTINE", workflowTitle: "Give every lookup a place to stay.", workflowLede: "Connect lookup, collection, and review with less tab switching and manual note taking.", stepOneTitle: "Look up while reading", stepOneBody: "Select text in a copyable PDF or browser and use the shortcut for a compact popup. Change the shortcut in settings.", stepTwoTitle: "Keep the original word", stepTwoBody: "Words are saved before translation. Retry failed requests later; finding the same word adds an encounter record.", stepSaved: "Local library · robust", stepThreeTitle: "Read now. Review later.", stepThreeBody: "Recall the English first, then reveal the meaning. Choose Unknown, Somewhat familiar, or Known to set the next review.", reviewDemoStatus: "Somewhat familiar",
     libraryEyebrow: "YOUR WORDS, TOGETHER", libraryTitle: "A paper read.<br>A vocabulary kept.", libraryLede: "One word library: search words or meanings, filter by first collection date, and see your total. Encounters and completed reviews are recorded separately.", libraryNoteLocal: "Your word library stays on your device.", libraryNoteLanguage: "Targets: Chinese, English, German, French, Japanese.", libraryNoteContext: "Add a source sentence for a more useful explanation.", libraryPreviewLabel: "Library illustration · Not an app screenshot", libraryNav: "Word library", libraryReview: "Due reviews", librarySettings: "Settings", libraryFiltered: "Filtered results", libraryTotal: "Words in library", librarySearch: "Search words or meanings", libraryDate: "First collected date", libraryMeaningOne: "resilient; robust", libraryMeaningTwo: "representation", libraryEncounter: "Seen twice", libraryEncounterOne: "Seen once",
     startEyebrow: "YOUR FIRST LOOKUP", startTitle: "Bring your API.<br>Start with one word.", startLede: "PaperVocab does not include translation credits. You need a service compatible with OpenAI Chat Completions, plus its URL, model name, and API key.", startGuide: "Open the step by step guide <span aria-hidden=\"true\">→</span>", setupOneTitle: "Install and open", setupOneBody: "Choose your platform's installer. The Mac preview also needs Accessibility permission.", setupTwoTitle: "Set up translation", setupTwoBody: "Enter the API Base URL, model, and key, then choose a target language. Your provider sets the fees.", setupThreeTitle: "Try a real selection", setupThreeBody: "Open a PDF with copyable text, select an English word, and use the shortcut. Share any trouble you run into.",
@@ -28,6 +28,57 @@ const copy = {
     privacyPolicy: "Privacy policy", signingPolicy: "Code signing policy", footerText: "Make each paper part of your vocabulary.", footerRepo: "GitHub", footerFeedback: "Feedback"
   }
 };
+// Interactive preview data. Offline meanings are the verbatim rows of the bundled academic
+// lexicon (src-tauri/data/academic_lexicon.tsv); the contextual senses and encounter
+// sentences are illustrative examples written for this page, not captured user data.
+const demoWords = {
+  robust: {
+    pos: { zh: "adj.", en: "adj." },
+    offline: { zh: "稳健的；鲁棒的；抗噪声或分布偏移强的", en: "performing reliably despite noise, outliers, or perturbations" },
+    context: { zh: "（统计）对离群值不敏感的：此处指估计量在重尾噪声下仍然可靠", en: "(statistics) insensitive to outliers: here, an estimator that stays reliable under heavy-tailed noise" },
+    paper: "A useful representation should remain <mark>robust</mark> when the available labels are sparse.",
+    encounters: [
+      { sentence: "a <mark>robust</mark> estimator under heavy-tailed noise", title: { zh: "示例论文 A · 鲁棒估计", en: "Example paper A · Robust estimation" } },
+      { sentence: "<mark>robust</mark> to distribution shift at test time", title: { zh: "示例论文 B · 分布偏移", en: "Example paper B · Distribution shift" } },
+    ],
+    count: 4, sources: 3,
+  },
+  power: {
+    pos: { zh: "n.", en: "n." },
+    offline: { zh: "统计检验功效；功率；幂次", en: "probability of detecting a true effect, energy rate, or exponent" },
+    context: { zh: "（统计）检验功效：此处指样本量不足时漏掉真实效应的风险", en: "(statistics) statistical power: here, the risk of missing a real effect when the sample is too small" },
+    paper: "The study may lack the statistical <mark>power</mark> to detect a small effect.",
+    encounters: [
+      { sentence: "insufficient statistical <mark>power</mark> for subgroup analysis", title: { zh: "示例论文 C · 随机对照试验", en: "Example paper C · Randomized trial" } },
+    ],
+    count: 2, sources: 2,
+  },
+  significant: {
+    pos: { zh: "adj.", en: "adj." },
+    offline: { zh: "统计显著的；显著重要的", en: "unlikely to have occurred by chance, or notably large in impact" },
+    context: { zh: "（统计）统计显著的：此处是 p 值结论，不等于效应很大或很重要", en: "(statistics) statistically significant: a claim about the p-value here, not about the size or importance of the effect" },
+    paper: "The improvement was statistically <mark>significant</mark> (p &lt; 0.01).",
+    encounters: [
+      { sentence: "no statistically <mark>significant</mark> difference between groups", title: { zh: "示例论文 D · 医学统计", en: "Example paper D · Medical statistics" } },
+      { sentence: "a <mark>significant</mark> gain on three benchmarks", title: { zh: "示例论文 E · 基准评测", en: "Example paper E · Benchmarks" } },
+    ],
+    count: 6, sources: 4,
+  },
+  ablation: {
+    pos: { zh: "n.", en: "n." },
+    offline: { zh: "消融（实验）；移除组件以评估其贡献", en: "systematic removal of a component to measure its contribution" },
+    context: { zh: "（实验方法）消融实验：逐一去掉模块，用性能下降衡量它的贡献", en: "(methodology) ablation study: removing modules one by one and reading each contribution off the performance drop" },
+    paper: "Our <mark>ablation</mark> study removes each module in turn.",
+    encounters: [
+      { sentence: "the <mark>ablation</mark> confirms the attention term matters most", title: { zh: "示例论文 F · 模型结构", en: "Example paper F · Model architecture" } },
+    ],
+    count: 3, sources: 2,
+  },
+};
+const demoWordOrder = Object.keys(demoWords);
+let demoWord = "robust";
+let demoMode = "offline";
+
 function readStorage(key) {
   try { return window.localStorage?.getItem(key); } catch { return null; }
 }
@@ -78,6 +129,8 @@ function applyLanguage() {
   document.querySelector(".library-preview")?.setAttribute("aria-label", language === "zh" ? "PaperVocab 收词汇总示意" : "Illustrated PaperVocab word library");
   document.querySelector(".lookup-top [data-preview-close]")?.setAttribute("aria-label", language === "zh" ? "关闭示意浮窗" : "Close illustrated popup");
   document.querySelector(".demo-controls")?.setAttribute("aria-label", language === "zh" ? "产品流程示意步骤" : "Illustrated workflow steps");
+  document.querySelector(".demo-words")?.setAttribute("aria-label", language === "zh" ? "示例词" : "Example words");
+  document.querySelector(".demo-modes")?.setAttribute("aria-label", language === "zh" ? "释义模式" : "Meaning mode");
   document.querySelector(".site-footer-links")?.setAttribute("aria-label", language === "zh" ? "项目信息" : "Project information");
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = copy[language][element.dataset.i18n];
@@ -117,8 +170,75 @@ function renderDemo() {
   document.querySelectorAll("[data-demo-step]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.demoStep === demoStage));
   });
+  renderDemoWord();
   const status = document.querySelector("[data-demo-status]");
   if (status) status.textContent = copy[language][demoClosed ? "demoClosedStatus" : { selection: "demoSelectionStatus", lookup: "demoLookupStatus", review: "demoReviewStatus" }[demoStage]];
+}
+
+/** Renders the selected example word in the selected meaning mode. Illustrative data only. */
+function renderDemoWord() {
+  const entry = demoWords[demoWord];
+  if (!entry) return;
+  const contextual = demoMode === "context";
+  const meaning = contextual ? entry.context[language] : entry.offline[language];
+
+  document.querySelectorAll("[data-demo-word]").forEach((element) => { element.textContent = demoWord; });
+  const badge = document.querySelector("[data-demo-badge]");
+  if (badge) {
+    badge.textContent = copy[language][contextual ? "demoBadgeContext" : "demoBadgeOffline"];
+    badge.dataset.demoBadgeKind = contextual ? "context" : "offline";
+  }
+  const pos = document.querySelector("[data-demo-pos]");
+  if (pos) pos.textContent = entry.pos[language];
+  const meaningElement = document.querySelector("[data-demo-meaning]");
+  if (meaningElement) meaningElement.textContent = meaning;
+  const reviewMeaning = document.querySelector("[data-demo-review-meaning]");
+  if (reviewMeaning) reviewMeaning.textContent = meaning;
+
+  // The plain lexicon sense is worth repeating only when the contextual one differs from it.
+  const base = document.querySelector("[data-demo-base]");
+  if (base) {
+    base.hidden = !contextual;
+    base.textContent = contextual ? `${copy[language].demoBaseSense}${copy[language].demoColon}${entry.offline[language]}` : "";
+  }
+  const hint = document.querySelector("[data-demo-hint]");
+  if (hint) {
+    hint.hidden = contextual;
+    hint.textContent = contextual ? "" : copy[language].demoOfflineHint;
+  }
+
+  const paper = document.querySelector("[data-demo-paper-sentence]");
+  if (paper) paper.innerHTML = entry.paper;
+
+  const history = document.querySelector("[data-demo-history]");
+  const historyTitle = document.querySelector("[data-demo-history-title]");
+  const historyRows = document.querySelector("[data-demo-history-rows]");
+  const rows = entry.encounters || [];
+  if (history) history.hidden = rows.length === 0;
+  if (historyTitle) {
+    historyTitle.textContent = entry.sources > 0
+      ? copy[language].demoHistoryWithSources.replace("{count}", entry.count).replace("{sources}", entry.sources)
+      : copy[language].demoHistoryCountOnly.replace("{count}", entry.count);
+  }
+  if (historyRows) {
+    historyRows.innerHTML = "";
+    for (const row of rows) {
+      const item = document.createElement("li");
+      const quote = document.createElement("q");
+      quote.innerHTML = row.sentence;
+      const cite = document.createElement("cite");
+      cite.textContent = row.title[language];
+      item.append(quote, cite);
+      historyRows.append(item);
+    }
+  }
+
+  document.querySelectorAll("[data-demo-word-choice]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.demoWordChoice === demoWord));
+  });
+  document.querySelectorAll("[data-demo-mode]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.demoMode === demoMode));
+  });
 }
 
 function renderRelease() {
@@ -306,6 +426,23 @@ document.querySelector("[data-preview-reset]")?.addEventListener("click", () => 
   demoClosed = false;
   demoRevealed = false;
   renderDemo();
+});
+document.querySelectorAll("[data-demo-word-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!demoWordOrder.includes(button.dataset.demoWordChoice)) return;
+    demoWord = button.dataset.demoWordChoice;
+    demoClosed = false;
+    demoRevealed = false;
+    renderDemo();
+  });
+});
+document.querySelectorAll("[data-demo-mode]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!["offline", "context"].includes(button.dataset.demoMode)) return;
+    demoMode = button.dataset.demoMode;
+    demoClosed = false;
+    renderDemo();
+  });
 });
 document.querySelector("[data-demo-reveal]")?.addEventListener("click", () => {
   demoRevealed = !demoRevealed;

@@ -1,94 +1,105 @@
-<p align="center"><a href="README.md"><strong>简体中文</strong></a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="README.md"><strong>English</strong></a> · <a href="README.zh.md">简体中文</a></p>
 
 # PaperVocab
 
-![PaperVocab：读懂一个词，留住下一次遇见。](site/media/readme-zh.png)
+![PaperVocab: Understand a word. Keep it for next time.](site/media/readme-en.png)
 
-<p align="center"><strong>选中英文 → 按快捷键 → 查看释义 → 留在本地词本 → 稍后复习</strong></p>
-<p align="center"><a href="https://dilzat.com/PaperVocab/">产品主页</a> · <a href="#下载">下载安装</a> · <a href="docs/GETTING_STARTED.md">首次使用指南</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">反馈使用体验</a></p>
+<p align="center"><strong>Not another popup translator.<br>PaperVocab remembers which paper you met every word in.</strong></p>
 
-PaperVocab 是为英文论文阅读设计的桌面词汇伴侣。遇到生词时，在 PDF 或浏览器中选中它，按一次快捷键：原词先保存到本地，随后在小浮窗中显示释义。读完再打开词本，搜索、按日期找回，或完成一次简单复习。
+<p align="center"><a href="https://dilzat.com/PaperVocab/">Product site</a> · <a href="#download">Download</a> · <a href="docs/GETTING_STARTED.en.md">Getting started</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">Share your experience</a></p>
 
-**适合经常读英文论文、已有翻译 API 的学生、研究者和工程师。** 软件免费、MIT 开源，无需 PaperVocab 账号；翻译需要你自己的 API 地址、模型和密钥，服务商可能收费。当前桌面界面为中文。
+Every other lookup tool forgets the word the moment you close the popup. PaperVocab keeps the encounter: the sentence you met it in, the paper it came from, and how many times you have looked it up before.
 
-## 下载
+### Three things it does that a translator does not
 
-普通用户直接下载安装包，无需安装 Node.js、Rust 或打开开发终端。
+- **Encounter history with the original sentence.** The fourth time you look up `robust`, the popup tells you it is the fourth time, across three papers, and shows you the sentences.
+- **An offline academic lexicon, then a paper-context sense on top.** A bundled, curated lexicon answers instantly with no API key and no network. Add your own API key and the same word gets the sense it carries *in your paper* — `significant` as "statistically significant", not "important".
+- **One-click export to Obsidian and Anki.** Markdown entries for your vault, or an `.apkg` deck with the paper sentence on the front. PaperVocab feeds the tools you already use instead of replacing them.
 
-| 平台 | 安装包 | 系统要求与版本 |
+> **Version status, read this before downloading.** The three features above are implemented on the `phase2-encounter-moat` branch and pass the automated gates, but they are **not in the installers below**. The downloadable `v0.1.0` (Windows) and `macos-v0.1.0-beta.1` (Mac) builds are the earlier release: global capture, local library, and review, with translation requiring your own API key. Desktop acceptance on real PDFs is still outstanding for both.
+
+The banner above is a **flow illustration, not a screen recording**, and its example explanation is not an API acceptance record. A 15-second real-capture GIF will replace it once desktop acceptance is complete.
+
+## Download
+
+Use a packaged installer. You do not need Node.js, Rust or a development terminal.
+
+| Platform | Installer | Requirements and version |
 | --- | --- | --- |
-| Windows | [下载 Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe) | Windows 10/11 · v0.1.0 |
-| Mac · M 系列 | [下载 Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg) | macOS 11+ · 测试版 |
-| Mac · Intel | [下载 Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg) | macOS 11+ · 测试版 |
+| Windows | [Download Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe) | Windows 10/11 · v0.1.0 |
+| Mac · M series | [Download Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg) | macOS 11+ · Preview |
+| Mac · Intel | [Download Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg) | macOS 11+ · Preview |
 
-Windows：双击安装，从桌面或开始菜单打开。缺少 WebView2 时，安装器需要联网下载运行时。Mac：选择对应芯片的 DMG，将应用拖入“应用程序”；取词前按设置指引授予辅助功能权限。
+Windows: run the installer and launch from the desktop or Start menu. If WebView2 is missing, installation needs internet access to download it. Mac: choose the DMG for your chip, move the app into Applications, and follow Settings to grant Accessibility access before capturing words.
 
-**当前是早期版本。** Windows 包未签名，可能出现 Edge“通常不会下载”、未知发布者或 SmartScreen 提示；Mac 测试版尚无 Developer ID 签名和公证。请查看 [Windows 发布说明与校验文件](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.1.0)、[Mac 发布说明与校验文件](https://github.com/DilzatAzat/PaperVocab/releases/tag/macos-v0.1.0-beta.1)及[下载说明](docs/DOWNLOAD_TRUST.md)。完整真实 PDF、真实 API 和安装卸载验收仍在补齐，不承诺所有阅读器均兼容。
+**This is an early release.** The Windows package is unsigned and may trigger Edge's uncommon-download warning, an unknown publisher message or SmartScreen. The Mac preview has no Developer ID signing or notarization. See the [Windows release and checksums](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.1.0), [Mac release and checksums](https://github.com/DilzatAzat/PaperVocab/releases/tag/macos-v0.1.0-beta.1), and [download notes](docs/DOWNLOAD_TRUST.md). Verify the SHA-256 of what you downloaded against the `SHA256SUMS.txt` published in the same release. Full real PDF, real API and install/uninstall acceptance is still being completed; compatibility with every reader is not claimed.
 
-## 从第一个词开始
+## Start with one word
 
-1. **配置翻译。** 打开“设置”，填入服务商提供的 API Base URL、模型 ID 和 API 密钥，选择目标语言后保存。
-2. **选词取词。** 在可复制文本的英文 PDF 或浏览器中选一个词。Windows 默认按 `Ctrl+Shift+L`，Mac 默认按 `⌘+Shift+L`；松开组合键，等待释义。以设置中实际注册的快捷键为准。
-3. **找回并复习。** 在“收词汇总”查看已保存单词，使用搜索或首次收录日期筛选。进入“到期复习”，先看英文，再主动查看释义并选择“不认识 / 有点印象 / 认识”。
+In `v0.1.0` an API key is required for any explanation. Offline lookup arrives with the next release.
 
-没选到文本？可使用主窗口的手动输入备用入口。关闭主窗口会继续在托盘/菜单栏运行，从图标菜单选择退出才完全结束。
+1. **Configure translation.** Open Settings and enter your provider's API Base URL, model ID and API key. Choose a target language and save.
+2. **Capture a selection.** Select a word in a copyable English PDF or browser. The default shortcut is `Ctrl+Shift+L` on Windows or `⌘+Shift+L` on Mac. Release the keys and wait for the explanation; use the shortcut actually registered in Settings.
+3. **Revisit and review.** Open the word library (收词汇总), search or filter by first collection date. In due reviews (到期复习), reveal the meaning and choose Unknown / Somewhat familiar / Known.
 
-第一次配置不确定填什么？[首次使用指南](docs/GETTING_STARTED.md)给出字段说明和常见错误处理。**“设置已保存”不代表 API 已调用成功**，请先用 `robust` 这样的公开测试词完成一次翻译。
+If capture fails, the main window offers manual input as a fallback. Closing the main window keeps the app in the tray/menu bar; choose Quit from its menu to exit completely.
 
-## 阅读时用得上的功能
+Unsure what to enter? The [getting started guide](docs/GETTING_STARTED.en.md) explains the fields and common failures. **Saving settings does not verify the API.** Start with a public test word such as `robust` and complete one translation.
 
-| 阅读中的需要 | PaperVocab 的做法 |
+## Useful while reading
+
+| What you need | What PaperVocab does |
 | --- | --- |
-| 遇到一个词，继续读下去 | 全局快捷键取词，小浮窗查看词性、简洁释义和必要解释 |
-| 请求失败，也想留住原词 | 先写入本地 SQLite，再请求翻译；失败后保留原词并可重试 |
-| 同一个词反复出现 | 优先使用已成功翻译的缓存，追加遇见记录 |
-| 想找回昨天收的词 | 统一收词汇总、词库总数、搜索和首次收录日期筛选 |
-| 想把生词记住 | 到期复习、主动揭示释义、三档反馈；重复遇见不等于完成复习 |
-| 希望自己选择翻译服务 | 使用兼容 OpenAI Chat Completions 协议的 API，自选地址和模型 |
+| Understand a word and keep reading | A global shortcut and compact popup with part of speech, meaning and a brief explanation |
+| Keep the word when a request fails | Saves to local SQLite before translating; the original remains available for retry |
+| Notice the same word again | Reuses successful cached explanations and adds an encounter |
+| Find yesterday's words | One library, total word count, search and first collection date filter |
+| Remember what you read | Due reviews, reveal on request, and three ratings; an encounter is separate from a review |
+| Choose your own translation service | Configure a service compatible with the OpenAI Chat Completions protocol |
 
-目标语言可选 **中文、English、Deutsch、Français、日本語**，默认中文。源文本面向英文论文；这是释义语言选择，不是桌面界面语言切换。目前每个词保留最近一种目标语言释义，切换后可重新翻译。
+Explanation languages: **Chinese, English, German, French and Japanese**, with Chinese as the default. The source is English paper text. This setting changes the explanation language, not the app interface. Each word currently keeps its latest explanation in one target language and can be translated again after switching.
 
-顶部图片是产品流程示意，示例释义不是真实 API 验收记录。真实录屏和更多阅读器测试会在验证后补充。
+The desktop interface currently uses Chinese. This README being in English does not mean the app ships an English UI.
 
-## 常见问题
+## Questions
 
-**只能用 OpenAI 吗？** 不是必须使用 OpenAI 的服务。当前实现的是 **OpenAI Chat Completions 兼容协议**；其他服务只要接口与响应结构兼容，也可配置。原生 Anthropic Messages、Gemini 原生 API 等不同协议暂不支持直接接入。配置兼容接口不代表全部服务商或模型都已实测。
+**Does it require OpenAI?** It implements the **OpenAI Chat Completions compatible protocol**, rather than requiring OpenAI as the provider. Other services can be configured if their request and response formats are compatible. Native Anthropic Messages, native Gemini APIs and other protocols are not supported directly. Protocol support does not mean every provider or model has been tested.
 
-**可以离线使用吗？** 已保存的词库和释义可离线查看、复习；新释义通过配置的 API 请求，通常需要联网。软件不附带 API 密钥、翻译额度或离线词典。
+**Can I use it offline?** Saved vocabulary and explanations can be viewed and reviewed offline. In `v0.1.0`, every new explanation needs your configured API and a network connection; no offline dictionary is bundled. The next release adds a bundled academic lexicon that answers without a key or a network, while contextual senses still require the API.
 
-**我的词库和密钥会上传吗？** 词库保存在本机，密钥由 Windows 凭据管理器或 macOS Keychain 保存。翻译时，所收文本会发送到你选择的 API 服务；其隐私和收费政策适用。程序不持续上传剪贴板历史。详见[隐私政策](PRIVACY.md)。
+**Where do my words and keys go?** The library stays on your device. Keys use Windows Credential Manager or macOS Keychain. Translation sends the collected text to your chosen provider, whose privacy and billing policies apply. The app does not continuously upload clipboard history. Read the [Privacy policy](PRIVACY.md).
 
-**扫描 PDF 能取词吗？** 当前没有 OCR，需要阅读器里可选中、可复制的文本。扫描图片、禁止复制的 PDF 可能失败，不能靠手动入口证明全局取词正常。
+**Does it work with scanned PDFs?** There is no OCR. Capture requires selectable, copyable text. Scanned images and PDFs that prohibit copying may fail; manual input does not validate global capture.
 
-**可以在手机上用或自动同步吗？** 当前没有手机端、账号或云同步，也不是自带 PDF 阅读器。JSON 备份后端已实现，完整导入导出界面仍待补齐。
+**Is there a mobile app or sync?** There are no mobile apps, accounts or cloud sync, and PaperVocab does not include a PDF reader. JSON backup commands exist in `v0.1.0`; Markdown and Anki export arrive with the next release.
 
-## 一起把它做得更好
+## Help it grow
 
-如果 PaperVocab 对你的阅读有帮助，欢迎分享[产品主页](https://dilzat.com/PaperVocab/)给同样读论文的人，或给项目一个 Star，方便关注后续版本。
+If PaperVocab helps your reading, share the [product site](https://dilzat.com/PaperVocab/) with someone who reads papers, or Star the repository to follow future versions.
 
-更有价值的反馈是一次真实使用：你用什么系统和阅读器、是否完成第一个词的翻译、卡在哪一步。[提交使用体验](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml) · [报告问题](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml)。不要公开提交密钥、私人词库或论文全文。
+One real experience is especially useful: your OS and reader, whether your first translation worked, and where you got stuck. [Share your experience](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml) · [Report a bug](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml). Keep API keys, private libraries and full paper text out of public reports.
 
-代码贡献请先读 [贡献指南](CONTRIBUTING.md)；安全问题按 [SECURITY.md](SECURITY.md) 私下报告。欢迎帮助验证不同阅读器、改进首次配置流程和适配更多 API 协议。
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing code and use [SECURITY.md](SECURITY.md) for private security reports. Reader testing, a clearer setup flow and additional API protocols are welcome contributions.
 
 <details>
-<summary>开发、构建与验证</summary>
+<summary>Development, builds and verification</summary>
 
-Tauri 2 + React / TypeScript + Rust + SQLite。`master` 主要维护公开主页；桌面开发先选择对应分支：[Windows](https://github.com/DilzatAzat/PaperVocab/tree/codex/windows) / [macOS](https://github.com/DilzatAzat/PaperVocab/tree/codex/macos)。请在对应平台运行桌面程序。
+Tauri 2 + React / TypeScript + Rust + SQLite. `master` mainly maintains the public site. Choose the platform branch for desktop work: [Windows](https://github.com/DilzatAzat/PaperVocab/tree/codex/windows) / [macOS](https://github.com/DilzatAzat/PaperVocab/tree/codex/macos), and run desktop builds on that platform.
 
 ```bash
 git clone https://github.com/DilzatAzat/PaperVocab.git
 cd PaperVocab
-git switch codex/windows  # Mac 使用 codex/macos
+git switch codex/windows  # Use codex/macos for Mac
 pnpm install --frozen-lockfile
 pnpm test
 pnpm exec tsc --noEmit
 pnpm tauri dev
 ```
 
-打包：`pnpm tauri build`，Windows 生成 NSIS，Mac 生成 app/DMG。实际命令和恢复入口见 [AGENTS.md](AGENTS.md)，系统交互验证见 [Windows 清单](docs/WINDOWS_TEST.md) / [Mac 清单](docs/MACOS_TEST.md)。构建成功不等于这些项目已验收。签名状态见 [Code signing policy](CODE_SIGNING_POLICY.md)。
+Build with `pnpm tauri build`: NSIS on Windows, app/DMG on Mac. See [AGENTS.md](AGENTS.md) for real commands and the recovery entry point, and the [Windows](docs/WINDOWS_TEST.md) / [Mac](docs/MACOS_TEST.md) acceptance checklists. A build is not a substitute for desktop acceptance. Signing status is documented in the [Code signing policy](CODE_SIGNING_POLICY.md).
 
 </details>
 
-## 许可证
+## License
 
-[MIT](LICENSE)。图标使用的字体轮廓许可另见 [Berkshire Swash 字体许可](src-tauri/icons/BerkshireSwash-OFL.txt)。
+[MIT](LICENSE). The icon's font outlines have a separate [Berkshire Swash font license](src-tauri/icons/BerkshireSwash-OFL.txt).

@@ -9,7 +9,7 @@ const copy = {
     startEyebrow: "第一次使用", startTitle: "带上你的 API，<br>从一个词开始。", startLede: "PaperVocab 不提供内置翻译额度。你需要一个兼容 OpenAI Chat Completions 协议的服务，以及它的地址、模型和密钥。", startGuide: "查看逐步配置指南 <span aria-hidden=\"true\">→</span>", setupOneTitle: "安装并打开", setupOneBody: "选择对应系统的安装包。Mac 测试版还需要辅助功能权限。", setupTwoTitle: "填写翻译设置", setupTwoBody: "填写 API Base URL、模型与密钥，选择目标语言。服务费用由提供方收取。", setupThreeTitle: "试一次真实选词", setupThreeBody: "打开可复制文本的 PDF，选一个英文词，按快捷键。遇到问题可以反馈使用体验。",
     downloadEyebrow: "开始使用", downloadTitle: "下一篇论文，<br>带上 PaperVocab。", downloadLede: "选择你的系统，直接下载安装包。桌面界面目前为中文；此网页的中英文切换不代表软件已支持英文界面。", feedbackLink: "告诉我你的首次使用体验 <span aria-hidden=\"true\">→</span>", testingNote: "这是早期版本。真实 PDF、真实 API 与完整卸载仍待补齐验收，欢迎反馈具体问题。", downloadStatus: "最新公开版本", downloadChecking: "正在检查安装包", downloadPending: "安装包尚未发布", downloadUnknown: "请在 GitHub 查看发布状态", downloadButton: "下载 Windows 安装包 <span aria-hidden=\"true\">↗</span>", downloadFallback: "查看发布进度 <span aria-hidden=\"true\">↗</span>", downloadReleasePage: "查看 GitHub Release 页面", downloadMeta: "Windows 10/11 · x64 · NSIS installer",
     windowsHelpTitle: "下载说明与文件校验", windowsUnsignedNotice: "当前 {version} Windows 安装包未签名。Edge 可能提示“通常不会下载”，Windows 也可能显示 SmartScreen 提示。", windowsReleaseNotice: "此版本的签名状态和校验信息以对应发布说明为准。", windowsTrustAdvice: "请先确认下载来自本项目 GitHub Release，并核对 SHA-256；确认后由你决定是否打开。文件校验用于确认文件一致性，并不等于安全审查。", windowsChecksums: "下载 SHA256SUMS.txt", windowsBytes: "字节",
-    macPreview: "测试版", macChecking: "正在检查 Mac 安装包", macAvailable: "Mac 测试版已发布", macPending: "Mac 安装包尚未发布", macUnknown: "请在 GitHub 查看 Mac 发布状态", macApple: "Apple Silicon · M 系列 <span aria-hidden=\"true\">↗</span>", macIntel: "Intel Mac <span aria-hidden=\"true\">↗</span>", macFallback: "查看 Mac 发布进度 <span aria-hidden=\"true\">↗</span>", macMeta: "macOS 11 及以上 · DMG", macInstall: "选择对应芯片的安装包，将应用拖入“应用程序”。首次打开可能需要在“隐私与安全性”中允许运行；取词前在软件设置中授权辅助功能。", macValidation: "测试版未获 Apple Developer ID 签名与公证；完整 PDF 取词、权限和浮窗行为仍待 Mac 桌面实测。", macReleasePage: "Mac 测试版发布说明",
+    macPreview: "测试版", macStable: "正式版", macAvailableStable: "Mac 正式版已发布", macChecksums: "下载 SHA256SUMS.txt", macChecking: "正在检查 Mac 安装包", macAvailable: "Mac 测试版已发布", macPending: "Mac 安装包尚未发布", macUnknown: "请在 GitHub 查看 Mac 发布状态", macApple: "Apple Silicon · M 系列 <span aria-hidden=\"true\">↗</span>", macIntel: "Intel Mac <span aria-hidden=\"true\">↗</span>", macFallback: "查看 Mac 发布进度 <span aria-hidden=\"true\">↗</span>", macMeta: "macOS 11 及以上 · DMG", macInstall: "选择对应芯片的安装包，将应用拖入“应用程序”。首次打开可能需要在“隐私与安全性”中允许运行；取词前在软件设置中授权辅助功能。", macValidation: "Mac 安装包未获 Apple Developer ID 签名与公证；完整 PDF 取词、权限和浮窗行为仍待 Mac 桌面实测。", macReleasePage: "Mac 发布说明与校验文件",
     faqEyebrow: "先了解，再开始", faqTitle: "你可能想问。", faqCostTitle: "软件和翻译都免费吗？需要注册吗？", faqCostBody: "PaperVocab 可免费下载和使用，无需注册 PaperVocab 账号。翻译需要你自己的 API，服务商可能收取费用，也可能要求注册；软件不附赠翻译额度。", faqProtocolTitle: "只能用 OpenAI 吗？", faqProtocolBody: "“OpenAI Chat Completions”在这里指 API 协议，不是限定服务品牌。兼容这个协议的服务可以配置，但并非所有服务都经过逐一验证；其他原生协议目前未实现。", faqPdfTitle: "扫描 PDF 可以用吗？", faqPdfBody: "当前取词依赖源应用能复制选中文本。扫描图片、复制受限的 PDF 或部分阅读器可能无法取词；第一版不提供 OCR，可以手动输入或粘贴。", faqOfflineTitle: "没有网络时还能做什么？", faqOfflineBody: "已有词库和复习记录保存在本地，可以离线查看。新的原词会先保存，在线翻译失败后可以重试；调用外部 API 需要网络。", faqPrivacyTitle: "我的密钥、单词和原句放在哪里？", faqPrivacyBody: "词库保存在本机 SQLite；密钥保存在 Windows 凭据管理器或 macOS Keychain。翻译时，所选文本和你补充的原句会发送给配置的 API 服务。PaperVocab 不上传剪贴板历史，服务商的数据政策需自行核对。", faqWarningTitle: "为什么下载或启动时有安全提示？", faqWarningBody: "已核对的 v0.1.0 Windows 安装包未签名，可能出现 Edge 少下载或 SmartScreen 提示；Mac 测试版未做 Developer ID 签名与公证。请核对官方 Release 和校验文件。不能通过关闭系统安全保护来代替签名与验收。", faqLanguageTitle: "网页能切英文，软件也是双语吗？", faqLanguageBody: "目前 Windows 与 Mac 桌面界面为中文。网页和使用文档提供中英文；释义的目标语言可选中文、英语、德语、法语或日语。同一个词当前只保留最近目标语言的释义。",
     privacyPolicy: "隐私政策", signingPolicy: "代码签名政策", footerText: "让每次阅读，都留下积累。", footerRepo: "GitHub", footerFeedback: "反馈"
   },
@@ -23,7 +23,7 @@ const copy = {
     startEyebrow: "YOUR FIRST LOOKUP", startTitle: "Bring your API.<br>Start with one word.", startLede: "PaperVocab does not include translation credits. You need a service compatible with OpenAI Chat Completions, plus its URL, model name, and API key.", startGuide: "Open the step by step guide <span aria-hidden=\"true\">→</span>", setupOneTitle: "Install and open", setupOneBody: "Choose your platform's installer. The Mac preview also needs Accessibility permission.", setupTwoTitle: "Set up translation", setupTwoBody: "Enter the API Base URL, model, and key, then choose a target language. Your provider sets the fees.", setupThreeTitle: "Try a real selection", setupThreeBody: "Open a PDF with copyable text, select an English word, and use the shortcut. Share any trouble you run into.",
     downloadEyebrow: "MAKE IT YOURS", downloadTitle: "Take PaperVocab<br>to your next paper.", downloadLede: "Choose your platform and download the installer directly. The desktop interface is currently Chinese; this website's language switch does not change the app's language.", feedbackLink: "Share your first run experience <span aria-hidden=\"true\">→</span>", testingNote: "An early release. Real PDF, real API, and complete uninstall acceptance testing still needs to be completed. Specific feedback is welcome.", downloadStatus: "Latest public release", downloadChecking: "Checking for an installer", downloadPending: "Installer not yet published", downloadUnknown: "Check release status on GitHub", downloadButton: "Download the Windows installer <span aria-hidden=\"true\">↗</span>", downloadFallback: "View release progress <span aria-hidden=\"true\">↗</span>", downloadReleasePage: "View the GitHub Release page", downloadMeta: "Windows 10/11 · x64 · NSIS installer",
     windowsHelpTitle: "Download notes & file verification", windowsUnsignedNotice: "The current {version} Windows installer is unsigned. Edge may flag it as not commonly downloaded, and Windows may show a SmartScreen prompt.", windowsReleaseNotice: "See this version's release notes for its signature status and checksum information.", windowsTrustAdvice: "Confirm the download comes from this project's GitHub Release and compare its SHA-256 before deciding whether to open it. A matching checksum confirms file integrity; it is not a security review.", windowsChecksums: "Download SHA256SUMS.txt", windowsBytes: "bytes",
-    macPreview: "Preview", macChecking: "Checking for Mac installers", macAvailable: "Mac preview available", macPending: "Mac installers not yet published", macUnknown: "Check Mac release status on GitHub", macApple: "Apple Silicon · M series <span aria-hidden=\"true\">↗</span>", macIntel: "Intel Mac <span aria-hidden=\"true\">↗</span>", macFallback: "View Mac release progress <span aria-hidden=\"true\">↗</span>", macMeta: "macOS 11 or later · DMG", macInstall: "Choose your Mac's chip, then drag the app into Applications. You may need to allow the first launch in Privacy & Security. Grant Accessibility access in the app's settings before capturing words.", macValidation: "This preview has no Apple Developer ID signature or notarization. PDF capture, permission flows, and popup behavior still await interactive Mac desktop testing.", macReleasePage: "Mac preview release notes",
+    macPreview: "Preview", macStable: "Stable", macAvailableStable: "Mac stable release available", macChecksums: "Download SHA256SUMS.txt", macChecking: "Checking for Mac installers", macAvailable: "Mac preview available", macPending: "Mac installers not yet published", macUnknown: "Check Mac release status on GitHub", macApple: "Apple Silicon · M series <span aria-hidden=\"true\">↗</span>", macIntel: "Intel Mac <span aria-hidden=\"true\">↗</span>", macFallback: "View Mac release progress <span aria-hidden=\"true\">↗</span>", macMeta: "macOS 11 or later · DMG", macInstall: "Choose your Mac's chip, then drag the app into Applications. You may need to allow the first launch in Privacy & Security. Grant Accessibility access in the app's settings before capturing words.", macValidation: "The Mac builds have no Apple Developer ID signature or notarization. PDF capture, permission flows, and popup behavior still await interactive Mac desktop testing.", macReleasePage: "Mac release notes & checksums",
     faqEyebrow: "BEFORE YOU START", faqTitle: "A few useful answers.", faqCostTitle: "Are the app and translations free? Do I need an account?", faqCostBody: "PaperVocab is free to download and use, with no PaperVocab account. Translation requires your own API; the provider may charge fees or require an account. No translation credits are included.", faqProtocolTitle: "Does it only work with OpenAI?", faqProtocolBody: "OpenAI Chat Completions refers to the API protocol here, not a required provider brand. Services compatible with that protocol can be configured, but not every provider has been individually tested. Other native protocols are not implemented yet.", faqPdfTitle: "Can it read scanned PDFs?", faqPdfBody: "Capture depends on the source app being able to copy selected text. Scanned images, restricted PDFs, and some readers may not work. This release has no OCR; manual input or pasting is available.", faqOfflineTitle: "What works without a network?", faqOfflineBody: "Existing words and review records are local and can be viewed offline. New words are saved first, and failed translations can be retried. External API requests require a network connection.", faqPrivacyTitle: "Where do my key, words, and sentences go?", faqPrivacyBody: "Words stay in local SQLite. Keys stay in Windows Credential Manager or macOS Keychain. Translation sends your selected text and any source sentence you add to your configured API. PaperVocab does not upload clipboard history; check your provider's data policy.", faqWarningTitle: "Why are there download or launch warnings?", faqWarningBody: "The verified v0.1.0 Windows installer is unsigned and may trigger Edge or SmartScreen prompts. The Mac preview has no Developer ID signature or notarization. Check the official Release and checksum files. Turning off system protections is not a substitute for signing or testing.", faqLanguageTitle: "Is the desktop app bilingual like this website?", faqLanguageBody: "The Windows and Mac desktop interfaces are currently Chinese. This website and setup docs are bilingual. Meaning targets include Chinese, English, German, French, and Japanese. A word currently keeps only its most recent target language explanation.",
     privacyPolicy: "Privacy policy", signingPolicy: "Code signing policy", footerText: "Make each paper part of your vocabulary.", footerRepo: "GitHub", footerFeedback: "Feedback"
   }
@@ -144,6 +144,7 @@ function applyLanguage() {
   });
   renderDemo();
   renderRelease();
+  renderMacRelease();
   writeStorage("papervocab-language", language);
 }
 
@@ -287,8 +288,17 @@ function renderWindowsVerification() {
 function renderMacRelease() {
   const status = document.querySelector("[data-mac-release-status]");
   if (!status) return;
-  const key = { checking: "macChecking", available: "macAvailable", pending: "macPending", unknown: "macUnknown" }[macState];
+  const stable = macRelease?.channel === "stable";
+  const key = { checking: "macChecking", available: stable ? "macAvailableStable" : "macAvailable", pending: "macPending", unknown: "macUnknown" }[macState];
   status.textContent = copy[language][key];
+  const badge = document.querySelector("[data-mac-channel-badge]");
+  if (badge) badge.textContent = copy[language][stable ? "macStable" : "macPreview"];
+  const checksum = document.querySelector("[data-mac-checksum-link]");
+  if (checksum) {
+    checksum.hidden = !macRelease?.checksumUrl;
+    checksum.href = macRelease?.checksumUrl || "#mac-download";
+    checksum.innerHTML = copy[language].macChecksums;
+  }
   const version = document.querySelector("[data-mac-release-version]");
   version.textContent = macRelease?.version || "";
   version.hidden = !macRelease;
@@ -300,24 +310,48 @@ function renderMacRelease() {
   document.querySelector("[data-mac-release-page-link]").href = macRelease ? `${repository}/releases/tag/${macRelease.version}` : releasePageLink;
 }
 
+// A unified `v<x.y.z>` release carries the Windows installer and both DMGs; the older
+// Mac-only `macos-v<x.y.z>-beta.<n>` tags stay recognized so already published previews resolve.
+// A final release outranks every preview of the same version, hence the sentinel build number.
+const MAC_TAG_FORMS = [
+  { pattern: /^v(\d+\.\d+\.\d+)$/, channel: "stable", build: () => Number.MAX_SAFE_INTEGER },
+  { pattern: /^macos-v(\d+\.\d+\.\d+)-beta\.(\d+)$/, channel: "preview", build: (tag) => Number(tag[2]) },
+];
+
 function validatedMacRelease(release) {
-  const tag = /^macos-v(\d+\.\d+\.\d+)-beta\.(\d+)$/.exec(release?.tag_name);
-  if (!repository || !tag || !Array.isArray(release.assets)) return null;
-  const urls = {};
-  for (const architecture of ["aarch64", "x64"]) {
-    const name = `PaperVocab_${tag[1]}_${architecture}.dmg`;
-    const url = `${repository}/releases/download/${release.tag_name}/${name}`;
-    if (!release.assets.some((asset) => asset?.name === name && asset.browser_download_url === url)) return null;
-    urls[architecture] = url;
+  if (!repository || !Array.isArray(release?.assets)) return null;
+  for (const form of MAC_TAG_FORMS) {
+    const tag = form.pattern.exec(release.tag_name);
+    if (!tag) continue;
+    // Both architectures must be present, or the panel would offer half a platform.
+    const urls = {};
+    for (const architecture of ["aarch64", "x64"]) {
+      const name = `PaperVocab_${tag[1]}_${architecture}.dmg`;
+      const url = `${repository}/releases/download/${release.tag_name}/${name}`;
+      if (!release.assets.some((asset) => asset?.name === name && asset.browser_download_url === url)) return null;
+      urls[architecture] = url;
+    }
+    const checksumUrl = `${repository}/releases/download/${release.tag_name}/SHA256SUMS.txt`;
+    const hasChecksums = release.assets.some((asset) => asset?.name === "SHA256SUMS.txt" && asset.browser_download_url === checksumUrl);
+    return {
+      version: release.tag_name,
+      channel: form.channel,
+      numbers: [...tag[1].split(".").map(Number), form.build(tag)],
+      urls,
+      checksumUrl: hasChecksums ? checksumUrl : "",
+    };
   }
-  return { version: release.tag_name, numbers: [...tag[1].split(".").map(Number), Number(tag[2])], urls };
+  return null;
 }
 
 function useMacRelease(candidate) {
   if (!candidate) return false;
   if (macRelease) {
+    // A stable release always outranks a preview, whatever the version numbers say.
+    if (macRelease.channel === "stable" && candidate.channel !== "stable") return false;
+    const channelUpgrade = macRelease.channel !== "stable" && candidate.channel === "stable";
     const changed = candidate.numbers.findIndex((part, index) => part !== macRelease.numbers[index]);
-    if (changed !== -1 && candidate.numbers[changed] < macRelease.numbers[changed]) return false;
+    if (!channelUpgrade && changed !== -1 && candidate.numbers[changed] < macRelease.numbers[changed]) return false;
   }
   macRelease = candidate;
   macState = "available";

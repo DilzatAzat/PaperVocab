@@ -1,56 +1,127 @@
 # 从第一个词开始
 
-[中文](GETTING_STARTED.md) · [English](GETTING_STARTED.en.md) · [回到 README](../README.md)
+[中文](GETTING_STARTED.md) · [English](GETTING_STARTED.en.md) · [回到 README](../README.zh.md)
 
-PaperVocab 软件免费；翻译需要自己配置 API。当前桌面界面为中文，Windows 为早期版，Mac 为测试版。先用公开测试词完成一次翻译，再尝试论文选区。
+本指南对应 **v0.2.0**。`v0.1.0` 没有离线词典、遇见史和导出，翻译必须先配置 API；如果你装的是旧版，请先升级。
 
-## 1. 安装桌面软件
+PaperVocab 软件免费、无需账号。内置离线学术词典，不配置任何 API 也能查词；配置自己的 API 后，还能得到这个词在当前论文里的语境义。桌面界面可在“设置 → 外观 → 界面语言”切换中文或 English。
 
-在[官网](https://dilzat.com/PaperVocab/#download)选择平台。Windows 10/11 x64 使用 setup.exe；Mac 的 M 系列选择 Apple Silicon，Intel 选择 Intel Mac，最低 macOS 11。Mac 将应用拖入“应用程序”，按照软件设置指引授权辅助功能。
+## 1. 安装
 
-当前 Windows 未签名，Mac 无 Developer ID 签名和公证；查看对应 Release 的说明和校验文件后自行决定是否安装。[下载提示说明](DOWNLOAD_TRUST.md)解释当前状态，不需要为此关闭系统安全保护。Windows 缺少 WebView2 时需联网下载运行时。
+在[官网](https://dilzat.com/PaperVocab/#download)或 [GitHub Release](https://github.com/DilzatAzat/PaperVocab/releases) 下载对应平台：
 
-## 2. 准备自己的 API
+| 平台 | 安装包 |
+| --- | --- |
+| Windows 10/11 x64 | `PaperVocab_0.2.0_x64-setup.exe` |
+| Mac · M 系列 | `PaperVocab_0.2.0_aarch64.dmg` |
+| Mac · Intel | `PaperVocab_0.2.0_x64.dmg` |
 
-你需要一个支持 **OpenAI Chat Completions 兼容协议**的服务。OpenAI 在这里是接口协议名称，服务商不必是 OpenAI；并非所有服务或模型已测试兼容。原生 Anthropic Messages、Gemini 原生 API 不能直接填入，除非服务商另提供兼容端点。
+三个安装包的 SHA-256 列在同一 Release 的 `SHA256SUMS.txt` 中，请按完整文件名核对你下载的文件。Windows 安装包未签名，可能出现 SmartScreen 或“通常不会下载”提示；Mac 应用仅有 ad-hoc 签名，未经 Apple 公证。[下载提示说明](DOWNLOAD_TRUST.md)解释了当前状态，不需要为此关闭系统安全保护。
 
-到你选择的服务商控制台获取以下信息。网页聊天订阅不必然包含 API 权限或额度；以服务商规则为准。
+Mac：把应用拖入“应用程序”，打开后在“设置 → 取词”中点击“请求授权”，在系统设置里开启 PaperVocab 的辅助功能权限，再回到软件点“刷新状态”。
 
-| 设置字段 | 填写内容 | 注意 |
-| --- | --- | --- |
-| API Base URL | 服务商提供的 API 根地址，通常包含 `/v1` | 填 API 地址，而非控制台/聊天网页地址；推荐使用可信 HTTPS |
-| 模型 | 控制台显示的准确模型 ID | 必须是此账号可调用且支持上述接口的模型 |
-| API 密钥 | 服务商生成的密钥 | 只在软件设置中填写，不发到 Issue、截图或聊天 |
-| 目标语言 | 中文、English、Deutsch、Français 或日本語 | 默认中文；只改变释义语言 |
-| 快捷键 | 选择未被其他应用占用的组合键 | 初始默认 `Ctrl+Shift+L` / `⌘+Shift+L`；以实际保存的配置为准 |
+## 2. 不配置任何 API，先查一个词
 
-地址格式示意：`https://api.example.com/v1`。**这是占位示例，不是真实服务，不能直接使用。** 软件会请求 `{Base URL}/chat/completions`；若你填的是完整 `/chat/completions` 端点，软件也会使用它，不重复添加后缀。
+1. 打开一个可以复制文字的英文 PDF 或网页，选中 `robust`。
+2. 按 `Ctrl+Shift+L`（Mac 上显示为 `⌃⇧L`），然后松开所有按键。以“设置”里实际保存的快捷键为准。
+3. 浮窗出现，带“离线词典”徽标，显示内置学术词典的词性和释义。原词同时存入本地词本。
 
-保存后密钥进入 Windows 凭据管理器或 macOS Keychain。留空密钥表示保留已保存密钥，并不是删除密钥。软件不附送翻译额度；首次请求前建议在服务商控制台设置较小预算。
+内置词典收录常见学术词、短语和常见词形变化，不是完整的通用词典。没收录的词会保存原词，配置 API 后可以翻译。
 
-## 3. 完成一次翻译
+没选中文字时，可以在主窗口“快速收词”里手动输入。手动输入成功只说明词库正常，不代表全局取词正常。
 
-“设置已保存”仅代表配置保存，不证明网络或密钥有效。先在主窗口“手动输入单词或短语”中输入 `robust` 并收录。成功后应看到原词和释义；遇到失败原词应仍在，按下面的表排查后点击重试。这一步只检查手动收词和 API，不能替代 PDF 全局取词验收。
+## 3. 按需配置 API，解锁语境义
 
-然后打开可复制的英文 PDF，在阅读器中选词，按实际配置的快捷键并松开所有组合键。没有新文本时不应收旧剪贴板内容。扫描 PDF、禁止复制的 PDF 和部分阅读器可能不能取词；当前没有 OCR。
+打开“设置 → 翻译服务”，点一个服务商，协议、地址和推荐模型会一起填好；你只需填密钥。
 
-## 4. 找回与复习
+| 服务商 | 接口协议 | 预填 Base URL | 预填模型 |
+| --- | --- | --- | --- |
+| DeepSeek | OpenAI 兼容 | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| OpenAI | OpenAI 兼容 | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| Claude | Anthropic | `https://api.anthropic.com/v1` | `claude-haiku-4-5` |
+| Gemini | Google Gemini | `https://generativelanguage.googleapis.com/v1beta` | `gemini-2.5-flash` |
+| 通义千问 (Qwen) | OpenAI 兼容 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
+| Kimi | OpenAI 兼容 | `https://api.moonshot.cn/v1` | `moonshot-v1-8k` |
+| 智谱 GLM | OpenAI 兼容 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` |
 
-“收词汇总”默认显示全部词，可搜索单词或释义、查看词库总数；日期筛选是**首次收录日期**。同词再次遇见追加遇见记录，重复遇见不算复习。
+模型 ID 是建议值，服务商会更名或下线模型，请以你账号控制台里的可用模型为准。预设和协议已实现，但并非每家服务商、每个模型都经过真实账号实测。
 
-进入“到期复习”，先看英文，主动点击“查看释义”，再选择“不认识 / 有点印象 / 认识”。当前间隔规则分别为 1 / 3 / 7 天。关闭主窗口后应用继续在托盘/菜单栏运行；从该图标菜单退出，再打开可检查已保存单词是否仍在。
+**其他服务**（OpenRouter、Ollama、自建网关等）：点“自定义”，选择协议后填写地址。软件按协议补全请求路径：
+
+- OpenAI 兼容：请求 `{Base URL}/chat/completions`
+- Anthropic：请求 `{Base URL}/messages`
+- Gemini：请求 `{Base URL}/models/{模型}:generateContent`
+
+如果你粘贴的已经是完整端点，软件会直接使用，不重复添加后缀。
+
+**关于密钥：**
+
+- 密钥存入 Windows 凭据管理器或 macOS 钥匙串，不写入数据库、导出文件或日志。
+- 同一服务商下留空密钥表示保留已保存的密钥。**切换到另一个服务商或协议时，必须填写新服务商的密钥**，否则保存会被拒绝，避免把旧密钥发给新服务商。
+- 网页聊天订阅不等于 API 额度。首次请求前建议在服务商控制台设置较小预算。
+
+**先点“测试连接”**。“设置已保存”只代表配置写入成功，不代表密钥可用。
+
+配置成功后再查一次 `significant`：浮窗显示“语境释义 · AI”徽标，给出这个词在原句里的意思；如果与词典义不同，下方会附一行“基础词典义”作对照。云端请求失败时，词典义仍然保留，并提供重试。
+
+## 4. 遇见史：同一个词，在哪些论文里见过
+
+同一个词再次取词时，浮窗会显示“第 N 次遇见 · 来自 M 篇论文”，并列出最近几次的来源标题和原句。
+
+**原句能否获取取决于平台和阅读器：**
+
+- **macOS**：通过辅助功能读取选区所在的句子，多数原生阅读器可用，部分阅读器取不到。
+- **Windows**：当前通过剪贴板取词，**不读取原句**，遇见史只显示次数和来源。需要原句时，可以在主窗口手动收词时把句子填进“原句（可选）”。
+
+取不到原句时，浮窗会安静地只显示释义，不会提示失败。
+
+在“收词汇总”里：
+
+- 顶部切换“全部词条 / 按论文来源”，按最近一次遇见的论文分组；没有来源的词归入“未标注来源”。
+- 点击词条下方的来源，展开完整遇见时间线：每次遇见的日期、论文、原句和当时的语境义。
+
+## 5. 导出到 Obsidian 和 Anki
+
+“设置 → 备份与迁移”：
+
+- **导出 Obsidian Markdown**：生成 `papervocab-glossary-YYYYMMDD.md`，按论文分组，可直接放进 Obsidian 库。同一词本重复导出内容一致。
+- **导出 Anki 牌组**：生成 `papervocab-anki-YYYYMMDD.apkg`，在 Anki 中“文件 → 导入”。正面是单词，背面是释义和可获取的原句。重复导入时 Anki 能识别已有词条。
+- **JSON 备份**：完整备份和合并导入，不包含 API 密钥。
+
+## 6. 复习
+
+“到期复习”先显示英文，按空格或回车查看释义，再按 `1` 不认识 / `2` 有点印象 / `3` 认识。间隔分别为 1 / 3 / 7 天。重复遇见不等于完成复习。
+
+关闭主窗口后应用继续在托盘或菜单栏运行；从图标菜单选择退出才完全结束。
 
 ## 遇到问题
 
 | 现象 | 下一步 |
 | --- | --- |
-| 没有新的可复制文本 | 先检查阅读器能否手动复制选区；使用设置中实际注册的快捷键。扫描文本需要阅读器自己的 OCR，PaperVocab 没有 OCR |
-| 快捷键注册失败 | 更换未占用的组合键，保存后确认错误消失；不要把手动输入成功当作快捷键正常 |
-| 401 / 403 | 检查密钥、权限和服务商要求；不要公开密钥来求助 |
-| 404 / 响应是 HTML 或非 JSON | Base URL 可能填了网页地址、接口路径错误或协议不兼容；核对服务商 API 文档 |
-| 429 | 查看服务商的限流/额度说明；等待后有限重试，不连续刷请求 |
-| 网络超时 / 5xx | 检查网络、地址和服务状态；稍后重试，已保存原词保留 |
-| 有旧语言释义 | 修改目标语言后在词表选择重新翻译；当前每个词只保留最近一种释义 |
-| 关闭后软件仍在 | 这是托盘常驻行为；通过托盘/菜单栏菜单退出 |
+| 按快捷键没反应或提示没有可复制文本 | 先确认阅读器能手动复制这段文字；扫描 PDF 和禁止复制的 PDF 无法取词，PaperVocab 没有 OCR |
+| 快捷键注册失败 | 换一个未被占用的组合键，保存后确认错误提示消失 |
+| Mac 覆盖安装新版后，辅助功能反复勾选仍无效 | 见下方“Mac 辅助功能重置” |
+| 离线有释义，配置 API 后没有语境义 | 点“测试连接”看具体错误；云端失败不影响离线义 |
+| 保存时提示需要重新填写密钥 | 你切换了服务商或协议，请填写新服务商的密钥 |
+| 401 / 403 | 密钥错误、权限不足或协议选错（例如把 Claude 密钥用在 OpenAI 兼容协议上） |
+| 404 / 响应是 HTML | Base URL 填成了网页地址或路径错误，或协议与服务商不匹配 |
+| 429 | 服务商限流或额度用尽；稍后有限重试 |
+| 网络超时 / 5xx | 检查网络和服务状态，稍后重试；原词和离线义保留 |
+| 切换目标语言后释义还是旧语言 | 在词本中点击重新翻译；每个词只保留最近一种目标语言 |
 
-仍无法使用？[报告问题](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml)，或[提交首次使用体验](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml)。只提供版本、系统、阅读器、脱敏错误和复现步骤，不公开密钥、数据库或论文全文。数据流见[隐私政策](../PRIVACY.md)。
+### Mac 辅助功能重置
+
+覆盖安装新版后，macOS 可能还记着旧版应用的签名，导致在系统设置里取消、重新勾选 PaperVocab 都无效。这时：
+
+1. 完全退出 PaperVocab（菜单栏图标 → 退出）。
+2. 打开“终端”，执行：
+
+   ```bash
+   tccutil reset Accessibility com.papervocab.app
+   ```
+
+3. 重新打开 PaperVocab，在“设置 → 取词”中点“请求授权”，到系统设置里重新开启。
+
+这条命令只重置 PaperVocab 自己的辅助功能授权，不影响其他应用。软件在未授权时也会在设置页显示这条命令。
+
+仍无法使用？[报告问题](https://github.com/DilzatAzat/PaperVocab/issues/new?template=bug_report.yml)，或[提交首次使用体验](https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml)。只提供版本、系统、阅读器、脱敏后的错误和复现步骤，不要公开密钥、数据库或论文全文。数据流见[隐私政策](../PRIVACY.md)。

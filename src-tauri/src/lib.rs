@@ -1227,7 +1227,7 @@ mod tests {
     #[test]
     fn startup_recovers_only_interrupted_jobs() {
         let db = database();
-        let pending = upsert_word(&db, "pending", None, "中文").unwrap();
+        let pending = upsert_word(&db, "unlistedpendingterm", None, "中文").unwrap();
         let ready = upsert_word(&db, "ready", None, "中文").unwrap();
         db.execute(
             "UPDATE words SET translation_status='translated' WHERE id=?1",

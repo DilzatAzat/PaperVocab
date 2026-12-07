@@ -11,8 +11,9 @@
 - [x] Phase 2 核心落地（`phase2-encounter-moat`）：内置原创 MIT 离线学术词典、双层释义流、macOS AX 原句提取与 Windows 来源/文件剪贴板保护、浮窗遇见史卡片、按论文分组词本、学术纸感视觉统一、Obsidian Markdown & Anki `.apkg` 导出，及本机 mock HTTP 端到端测试（69 前端/站点 + 33 Rust 全绿，Windows x64 + macOS arm64/x64 双平台 CI 全部通过）
 - [x] Phase 2 门面与互动体验：英文优先 `README.md` + `README.zh.md` + `README.en.md` 兼容跳转，官网 `site/` 可交互「遇见史 + 双层释义」预览（Playwright 1280/390/320px 双语全态无溢出）
 - [x] Phase 2 多原生协议与主流预设：接入 OpenAI 兼容 + Anthropic Messages (Claude) + Google Gemini 原生协议（Header 传 Key、跨 origin 隔离与防重定向泄漏），设置页升级为 DeepSeek / OpenAI / Claude / Gemini / 通义千问 / Kimi / 智谱 GLM / 自定义（81 前端 + 41 Rust 全绿）
-- [ ] Phase 2 实机验收与发布：真实 PDF 连续取词与真实 API 验收、录制 15 秒实拍 GIF、合并 `master` 并发布新版双平台 Release（同步推进 SignPath / Developer ID 签名）
-- [ ] Phase 3：离线词库扩充至 3,000–5,000 词、FSRS 间隔重复算法、Homebrew Cask / winget 与 Zotero / 浏览器扩展
+- [x] `v0.2.0` 统一双平台发布准备：原创 MIT 离线学术词典扩充至 2,817 词，统一 `.github/workflows/release.yml` 三平台构建与共享 `SHA256SUMS.txt`，升级 `site/app.js` 稳定版解析与双语上手/推广指南（89 前端/站点 + 41 Rust 全绿）
+- [ ] Phase 2 实机验收与发布：合并 `master` 并发布 `v0.2.0` 统一双平台 Release、真实下载核对三安装包 SHA-256 并钉牢官网/README 链接、录制 15 秒实拍 GIF 并推进 SignPath / Developer ID 签名
+- [ ] Phase 3：Windows UIA 原句捕获、离线词库继续扩充至 5,000 词、FSRS 间隔重复算法、Homebrew Cask / winget 与 Zotero / 浏览器扩展
 
 ## README 与宣传主页更新
 

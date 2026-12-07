@@ -483,3 +483,15 @@ test("protocol copy is bilingual and no longer says other protocols are unsuppor
   assert.ok(!messages.messageKeys.includes("settings.presetLocal"));
   assert.ok(!messages.messageKeys.includes("settings.apiKeyLocal"));
 });
+
+test("keyHint compares origins like the backend's same_provider", () => {
+  const saved = { has_api_key: true, api_base_url: "https://api.openai.com/v1", api_protocol: "openai" };
+  // Same host, different scheme or port: the backend refuses a blank key, so the hint must not promise reuse.
+  assert.equal(presets.keyHint(saved, "http://api.openai.com/v1", "openai").kind, "replace");
+  assert.equal(presets.keyHint(saved, "https://api.openai.com:8443/v1", "openai").kind, "replace");
+  // Path differences under the same origin still count as the same service.
+  assert.equal(presets.keyHint(saved, "https://API.openai.com/v1/", "openai").kind, "saved");
+  // An unparseable URL is never treated as the saved service.
+  assert.equal(presets.keyHint(saved, "not a url", "openai").kind, "replace");
+  assert.equal(presets.keyHint({ ...saved, api_base_url: "garbage" }, "https://api.openai.com/v1", "openai").kind, "replace");
+});

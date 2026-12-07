@@ -1,6 +1,6 @@
 [package]
 name = "papervocab"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local-first vocabulary companion for reading papers"
 authors = ["PaperVocab"]
 edition = "2021"

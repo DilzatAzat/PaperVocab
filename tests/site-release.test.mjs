@@ -26,6 +26,8 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
   const macApple = { href: "", innerHTML: "" };
   const macIntel = { href: "", innerHTML: "" };
   const macNotes = { href: "" };
+  const macBadge = { textContent: "" };
+  const macChecksum = { href: "", innerHTML: "", hidden: true };
   const releaseNotes = { href: "" };
   const trustStatus = { textContent: "" };
   const fileMetadata = { textContent: "", hidden: true };
@@ -70,6 +72,7 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
     ['[data-mac-installer-link="aarch64"]', macApple],
     ['[data-mac-installer-link="x64"]', macIntel],
     ["[data-mac-release-page-link]", macNotes],
+    ["[data-mac-channel-badge]", macBadge], ["[data-mac-checksum-link]", macChecksum],
     ["[data-windows-trust-status]", trustStatus],
     ["[data-windows-file-meta]", fileMetadata],
     ["[data-windows-checksum-row]", checksumRow],
@@ -117,7 +120,7 @@ async function loadWithRelease(response, fallback, macFallback, repoUrl = reposi
   runInNewContext(source, context);
   const immediately = { href: installer.href, heroHref: heroInstaller.href, status: status.textContent, macHref: macApple.href, sha256: checksumText.textContent, trust: trustStatus.textContent };
   await new Promise(setImmediate);
-  return { status, version, installer, heroInstaller, toggle, immediately, macStatus, macVersion, macApple, macIntel, macNotes, releaseNotes, trustStatus, fileMetadata, checksumRow, checksumText, checksumLink, helpTitle, trustAdvice, guide, feedback,
+  return { status, version, installer, heroInstaller, toggle, immediately, macStatus, macVersion, macApple, macIntel, macNotes, macBadge, macChecksum, releaseNotes, trustStatus, fileMetadata, checksumRow, checksumText, checksumLink, helpTitle, trustAdvice, guide, feedback,
     demo: { visual, card, lookup, review, answer, reveal, reset, close, steps, status: demoStatus,
       words, badge, pos, meaning, reviewMeaning, base, hint, paper, history, historyTitle, historyRows, wordChoices, modes },
     translations: runInNewContext("({ zh: Object.keys(copy.zh), en: Object.keys(copy.en) })", context),
@@ -593,4 +596,127 @@ test("README.en.md stays as a working redirect for old links", () => {
   const legacy = readme("README.en.md");
   assert.match(legacy, /\(README\.md\)/);
   assert.match(legacy, /\(README\.zh\.md\)/);
+});
+
+// ---------- Unified v*.*.* release: one tag, three installers, one SHA256SUMS ----------
+
+function unifiedReleaseFor(version = "0.2.0", { mac = ["aarch64", "x64"], checksums = true } = {}) {
+  const tag = `v${version}`;
+  const asset = (name) => ({ name, browser_download_url: `${repository}/releases/download/${tag}/${name}` });
+  return {
+    tag_name: tag, prerelease: false, draft: false,
+    assets: [
+      asset(`PaperVocab_${version}_x64-setup.exe`),
+      ...mac.map((architecture) => asset(`PaperVocab_${version}_${architecture}.dmg`)),
+      ...(checksums ? [asset("SHA256SUMS.txt")] : []),
+    ],
+  };
+}
+
+const respondWith = (latest, list) => (url) => ({ status: 200, ok: true, json: async () => (url.endsWith("/latest") ? latest : list) });
+
+test("one v0.2.0 release drives Windows, Apple Silicon and Intel downloads with one checksum file", async () => {
+  const release = unifiedReleaseFor();
+  const base = `${repository}/releases/download/v0.2.0`;
+  const state = await loadWithRelease(respondWith(release, [release]), verifiedWindowsRelease(), macReleaseFor());
+  assert.equal(state.installer.href, `${base}/PaperVocab_0.2.0_x64-setup.exe`);
+  assert.equal(state.heroInstaller.href, state.installer.href);
+  assert.equal(state.macApple.href, `${base}/PaperVocab_0.2.0_aarch64.dmg`);
+  assert.equal(state.macIntel.href, `${base}/PaperVocab_0.2.0_x64.dmg`);
+  assert.equal(state.macVersion.textContent, "v0.2.0");
+  assert.equal(state.macStatus.textContent, "Mac 正式版已发布");
+  assert.equal(state.macBadge.textContent, "正式版");
+  assert.equal(state.macNotes.href, `${repository}/releases/tag/v0.2.0`);
+  // Both platforms point at the same exact SHA256SUMS asset.
+  assert.equal(state.checksumLink.href, `${base}/SHA256SUMS.txt`);
+  assert.equal(state.macChecksum.href, `${base}/SHA256SUMS.txt`);
+  assert.equal(state.macChecksum.hidden, false);
+  // A new version never inherits the pinned v0.1.0 hash.
+  assert.equal(state.checksumText.textContent, "");
+  state.toggle.click();
+  assert.equal(state.macStatus.textContent, "Mac stable release available");
+  assert.equal(state.macBadge.textContent, "Stable");
+  assert.match(state.macChecksum.innerHTML, /SHA256SUMS\.txt/);
+  assert.equal(state.macApple.href, `${base}/PaperVocab_0.2.0_aarch64.dmg`);
+});
+
+test("a stable release replaces the Mac preview, and a later preview cannot take it back", async () => {
+  const stable = unifiedReleaseFor();
+  // Listed newest-first, a preview with a higher version still must not win over stable.
+  const preview = macReleaseFor("0.3.0", 1);
+  const state = await loadWithRelease(respondWith(stable, [preview, stable, macReleaseFor()]), verifiedWindowsRelease(), macReleaseFor());
+  assert.equal(state.macVersion.textContent, "v0.2.0");
+  assert.equal(state.macBadge.textContent, "正式版");
+});
+
+test("old macos-v*-beta previews keep resolving when no unified release exists", async () => {
+  const preview = macReleaseFor("0.1.0", 1);
+  const state = await loadWithRelease(respondWith(releaseFor("0.1.0"), [preview]), verifiedWindowsRelease(), undefined);
+  assert.equal(state.macVersion.textContent, "macos-v0.1.0-beta.1");
+  assert.equal(state.macBadge.textContent, "测试版");
+  assert.equal(state.macStatus.textContent, "Mac 测试版已发布");
+  assert.equal(state.macChecksum.hidden, true, "a preview without SHA256SUMS must not show a checksum link");
+});
+
+test("a unified release missing either DMG never becomes a Mac download", async () => {
+  for (const mac of [[], ["aarch64"], ["x64"]]) {
+    const partial = unifiedReleaseFor("0.2.0", { mac });
+    const state = await loadWithRelease(respondWith(partial, [partial]), verifiedWindowsRelease(), macReleaseFor());
+    // Windows still upgrades; the Mac panel keeps the verified preview instead of half a platform.
+    assert.equal(state.installer.href, `${repository}/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe`, mac.join());
+    assert.equal(state.macVersion.textContent, "macos-v0.1.0-beta.1", mac.join());
+  }
+  // The real published v0.1.0 has no DMGs, so it must not be mistaken for a Mac release.
+  const windowsOnly = releaseFor("0.1.0");
+  const state = await loadWithRelease(respondWith(windowsOnly, [windowsOnly]), verifiedWindowsRelease(), undefined);
+  assert.equal(state.macVersion.hidden, true);
+  assert.equal(state.macApple.href, `${repository}/releases`);
+});
+
+test("unified Mac assets keep the exact URL, tag and version checks", async () => {
+  const tampered = [
+    (r) => { r.assets[1].browser_download_url += "?redirect=evil"; },
+    (r) => { r.assets[2].browser_download_url = r.assets[2].browser_download_url.replace("github.com", "github.com.evil.example"); },
+    (r) => { r.assets[1].name = "PaperVocab_0.1.9_aarch64.dmg"; },
+    (r) => { r.assets[2].browser_download_url = r.assets[2].browser_download_url.replace("/v0.2.0/", "/v0.1.0/"); },
+    (r) => { r.tag_name = "v0.2"; },
+    (r) => { r.tag_name = "release-0.2.0"; },
+  ];
+  for (const mutate of tampered) {
+    const release = unifiedReleaseFor();
+    mutate(release);
+    const state = await loadWithRelease(respondWith(release, [release]), verifiedWindowsRelease(), undefined);
+    assert.equal(state.macApple.href, `${repository}/releases`, mutate.toString());
+    assert.equal(state.macIntel.href, `${repository}/releases`, mutate.toString());
+  }
+  // A noncanonical SHA256SUMS hides only the checksum link, never the verified DMGs.
+  const release = unifiedReleaseFor();
+  release.assets[3].browser_download_url += "?download=1";
+  const state = await loadWithRelease(respondWith(release, [release]), verifiedWindowsRelease(), undefined);
+  assert.equal(state.macVersion.textContent, "v0.2.0");
+  assert.equal(state.macChecksum.hidden, true);
+  assert.equal(state.macChecksum.href, "#mac-download");
+});
+
+test("when GitHub is unreachable, the pinned v0.1.0 Windows build and Mac preview stay downloadable", async () => {
+  const published = { window: {} };
+  runInNewContext(readFileSync(new URL("../site/release.js", import.meta.url), "utf8"), published);
+  const repoUrl = "https://github.com/DilzatAzat/PaperVocab";
+  for (const response of [() => { throw new Error("offline"); }, { status: 403, ok: false }, { status: 500, ok: false }]) {
+    const state = await loadWithRelease(response, published.window.PAPERVOCAB_RELEASE, published.window.PAPERVOCAB_MAC_RELEASE, repoUrl);
+    assert.equal(state.installer.href, `${repoUrl}/releases/download/v0.1.0/PaperVocab_0.1.0_x64-setup.exe`);
+    assert.equal(state.checksumText.textContent, knownSha256);
+    assert.equal(state.macApple.href, `${repoUrl}/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_aarch64.dmg`);
+    assert.equal(state.macIntel.href, `${repoUrl}/releases/download/macos-v0.1.0-beta.1/PaperVocab_0.1.0_x64.dmg`);
+    assert.equal(state.macBadge.textContent, "测试版");
+  }
+});
+
+test("release.js still pins only the verified v0.1.0 metadata", () => {
+  const published = { window: {} };
+  runInNewContext(readFileSync(new URL("../site/release.js", import.meta.url), "utf8"), published);
+  assert.equal(published.window.PAPERVOCAB_RELEASE.tag_name, "v0.1.0");
+  assert.equal(published.window.PAPERVOCAB_RELEASE.verification.sha256, knownSha256);
+  assert.equal(published.window.PAPERVOCAB_RELEASE.verification.signatureStatus, "unsigned");
+  assert.equal(published.window.PAPERVOCAB_MAC_RELEASE.tag_name, "macos-v0.1.0-beta.1");
 });

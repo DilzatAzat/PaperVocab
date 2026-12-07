@@ -2,7 +2,19 @@
 
 更新时间：2026-12-07
 
-## 最新检查点：Phase 2 核心落地（离线学术词典、原句遇见史、纸感统一与 Obsidian/Anki 导出）
+## 最新检查点：v0.2.0 统一三平台发布准备与全量门禁通过
+
+- 词库与前端细节增强：
+  - 原创 MIT 许可离线学术词典 `src-tauri/data/academic_lexicon.tsv` 从 878 条扩充至 **2,817** 条学术高频词头与短语（保留大小写缩写区分），同步更新 `tests/lexicon.test.mjs` 与 `src-tauri/src/lib.rs` 恢复测试用例。
+  - `src/presets.ts` 将 `keyHint` 对齐后端 `same_provider` 的 origin（scheme + host + port）比对逻辑，避免跨端口或协议误判可复用旧密钥。
+- 统一 `v0.2.0` 双平台 Release 管线与文档：
+  - `package.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock`、`src-tauri/tauri.conf.json` 版本号统一升至 `0.2.0`，新增双语发布说明 `docs/releases/v0.2.0.md`。
+  - `.github/workflows/release.yml` 升级为 `v*.*.*` 单标签并行构建 Windows x64 NSIS、macOS Apple Silicon (`aarch64`) DMG、macOS Intel (`x64`) DMG（含 `lipo` / `codesign` / `hdiutil` / 8 秒启动烟测），并在 `publish` 任务汇总 3 个安装包生成同一份 `SHA256SUMS.txt` 发布统一 Release。
+  - `site/app.js`、`site/index.html` 与 `tests/site-release.test.mjs` 支持同一 `v*.*.*` Release 同时驱动 Windows 与双架构 Mac 下载（稳定版优先于旧 `macos-v*-beta.*`，且保留 v0.1.0 离线兜底校验与旧版兼容）。
+  - 全面更新 `docs/GETTING_STARTED.md`、`docs/GETTING_STARTED.en.md` 与 `docs/LAUNCH.md` 以匹配 `v0.2.0` 零配置离线查词、7 主流预设 3 协议、遇见史、Obsidian/Anki 导出及 `tccutil reset` 排障。
+- 本轮验证：`node --check site/app.js && node --check site/release.js`、`node --test tests/*.test.mjs` **89/89 通过**、`tsc --noEmit`、`vite build`、`git diff --check`、`cargo fmt --check`、`cargo test --locked` **41/41 通过**、`cargo clippy --locked --all-targets -- -D warnings` 全部通过。
+
+## 历史检查点：Phase 2 核心落地（离线学术词典、原句遇见史、纸感统一与 Obsidian/Anki 导出）
 
 - 工作分支：`phase2-encounter-moat`（基于已通过 Windows x64 + macOS arm64/x64 全量 CI 的 Phase 1 提交 `bcc850e` 切出；Phase 1 远端 CI 运行：`Windows #47614197512` 10m29s 通过并产出 `PaperVocab-windows-x64`，`macOS #47614197532` 双架构通过并产出 `PaperVocab-macos-aarch64` / `PaperVocab-macos-x64`）。
 - 原创 MIT 许可离线学术词库：

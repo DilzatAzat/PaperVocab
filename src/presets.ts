@@ -53,8 +53,9 @@ export function matchPreset(baseUrl: string, protocol: ApiProtocol): ProviderPre
   return providerPresets.find((preset) => preset.protocol === protocol && normalizeBaseUrl(preset.baseUrl) === normalized) ?? null;
 }
 
-function hostOf(value: string): string {
-  try { return new URL(value.trim()).host.toLowerCase(); } catch { return ""; }
+/** Scheme + host + port, matching how the backend's `same_provider` compares origins. */
+function originOf(value: string): string {
+  try { return new URL(value.trim()).origin.toLowerCase(); } catch { return ""; }
 }
 
 export type KeyHint =
@@ -81,6 +82,6 @@ export function keyHint(
 ): KeyHint {
   const example = keyExample(protocol);
   if (!saved?.has_api_key) return { kind: "example", example };
-  const sameService = normalizeProtocol(saved.api_protocol) === protocol && hostOf(saved.api_base_url) !== "" && hostOf(saved.api_base_url) === hostOf(baseUrl);
+  const sameService = normalizeProtocol(saved.api_protocol) === protocol && originOf(saved.api_base_url) !== "" && originOf(saved.api_base_url) === originOf(baseUrl);
   return sameService ? { kind: "saved" } : { kind: "replace", example };
 }

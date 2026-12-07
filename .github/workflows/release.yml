@@ -1,15 +1,17 @@
-name: Release Windows installer
+name: Release Windows and macOS installers
 
 on:
   push:
-    tags:
-      - "v*.*.*"
+    tags: ['v*.*.*']
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  RELEASE_TAG: ${{ github.ref_name }}
 
 jobs:
-  release:
+  windows:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -19,44 +21,169 @@ jobs:
           version: 11.25.0
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: '24'
           cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri -> target
-      - name: Verify release versions
-        shell: pwsh
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Verify tag, package versions and release notes
+        id: version
+        shell: bash
         run: |
-          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $tauriVersion = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          $metadata = cargo metadata --no-deps --format-version 1 --manifest-path src-tauri/Cargo.toml | ConvertFrom-Json
-          $cargoVersion = ($metadata.packages | Where-Object { $_.name -eq 'papervocab' } | Select-Object -First 1).version
-          if ($env:RELEASE_TAG -ne "v$packageVersion" -or $tauriVersion -ne $packageVersion -or $cargoVersion -ne $packageVersion) {
-            throw "Version mismatch: tag=$env:RELEASE_TAG package=$packageVersion tauri=$tauriVersion cargo=$cargoVersion"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const tag = process.env.RELEASE_TAG;
+          const version = JSON.parse(fs.readFileSync('package.json')).version;
+          const tauri = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json')).version;
+          const metadata = execFileSync('cargo', ['metadata', '--locked', '--no-deps', '--format-version', '1', '--manifest-path', 'src-tauri/Cargo.toml']);
+          const rust = JSON.parse(metadata).packages.find(p => p.name === 'papervocab')?.version;
+          if (!/^v\d+\.\d+\.\d+$/.test(tag) || tag !== 'v' + version || version !== tauri || version !== rust) {
+            throw new Error(`Version mismatch: tag=${tag} package=${version} tauri=${tauri} cargo=${rust}`);
           }
-          if (-not (Test-Path "docs/releases/$env:RELEASE_TAG.md")) {
-            throw "Missing release notes for $env:RELEASE_TAG"
-          }
+          if (!fs.readFileSync(`docs/releases/${tag}.md`, 'utf8').trim()) throw new Error('Empty release notes');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);
+          JS
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm build
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
       - run: pnpm exec tauri build --bundles nsis
-      - name: Generate installer checksum
-        shell: pwsh
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows-x64
+          path: src-tauri/target/release/bundle/nsis/PaperVocab_${{ steps.version.outputs.version }}_x64-setup.exe
+          if-no-files-found: error
+
+  macos:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: aarch64
+            binary_arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+            binary_arch: x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Verify tag, package versions and release notes
+        id: version
+        shell: bash
         run: |
-          $version = $env:RELEASE_TAG.Substring(1)
-          $installer = Get-Item "src-tauri/target/release/bundle/nsis/PaperVocab_${version}_x64-setup.exe"
-          $hash = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  $($installer.Name)" | Set-Content SHA256SUMS.txt -Encoding utf8
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const tag = process.env.RELEASE_TAG;
+          const version = JSON.parse(fs.readFileSync('package.json')).version;
+          const tauri = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json')).version;
+          const metadata = execFileSync('cargo', ['metadata', '--locked', '--no-deps', '--format-version', '1', '--manifest-path', 'src-tauri/Cargo.toml']);
+          const rust = JSON.parse(metadata).packages.find(p => p.name === 'papervocab')?.version;
+          if (!/^v\d+\.\d+\.\d+$/.test(tag) || tag !== 'v' + version || version !== tauri || version !== rust) {
+            throw new Error(`Version mismatch: tag=${tag} package=${version} tauri=${tauri} cargo=${rust}`);
+          }
+          if (!fs.readFileSync(`docs/releases/${tag}.md`, 'utf8').trim()) throw new Error('Empty release notes');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);
+          JS
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - run: pnpm exec tauri build --bundles app,dmg
+      - name: Verify architecture, app signature, DMG integrity and eight-second startup
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+          BINARY_ARCH: ${{ matrix.binary_arch }}
+        run: |
+          set -euo pipefail
+          bundle=src-tauri/target/release/bundle
+          app="$bundle/macos/PaperVocab.app"
+          binary="$app/Contents/MacOS/papervocab"
+          test "$(lipo -archs "$binary")" = "$BINARY_ARCH"
+          codesign --verify --deep --strict "$app"
+          hdiutil verify "$bundle/dmg/PaperVocab_${RELEASE_TAG#v}_${ARCH}.dmg"
+          log="$RUNNER_TEMP/papervocab-startup.log"
+          "$binary" >"$log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 8
+          if ! kill -0 "$pid" 2>/dev/null || grep -Eq "panicked at|fatal runtime error:" "$log"; then
+            cat "$log"
+            exit 1
+          fi
+          kill "$pid"
+          wait "$pid" || test "$?" -eq 143
+          trap - EXIT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-macos-${{ matrix.arch }}
+          path: src-tauri/target/release/bundle/dmg/PaperVocab_${{ steps.version.outputs.version }}_${{ matrix.arch }}.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          path: installers
+      - name: Verify the three installers and generate shared checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix="PaperVocab_${RELEASE_TAG#v}"
+          expected=(
+            "installers/installer-windows-x64/${prefix}_x64-setup.exe"
+            "installers/installer-macos-aarch64/${prefix}_aarch64.dmg"
+            "installers/installer-macos-x64/${prefix}_x64.dmg"
+          )
+          test "$(find installers -type f | wc -l)" -eq "${#expected[@]}"
+          mkdir release-assets
+          for path in "${expected[@]}"; do
+            test -s "$path"
+            cp "$path" release-assets/
+          done
+          cd release-assets
+          sha256sum *.exe *.dmg > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
-          name: PaperVocab ${{ github.ref_name }}
-          body_path: docs/releases/${{ github.ref_name }}.md
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: PaperVocab ${{ env.RELEASE_TAG }}
+          body_path: docs/releases/${{ env.RELEASE_TAG }}.md
+          draft: false
+          prerelease: false
           fail_on_unmatched_files: true
           files: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            SHA256SUMS.txt
+            release-assets/*.exe
+            release-assets/*.dmg
+            release-assets/SHA256SUMS.txt

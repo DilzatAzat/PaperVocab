@@ -6,6 +6,7 @@ import { acceptCaptureEvent } from "../capture-filter";
 import { encounterHistory, meaningLayer } from "../encounters";
 import { useTauriEvent } from "../hooks";
 import { useI18n } from "../i18n";
+import { popupHeaderOrder } from "../popup-layout";
 import { speak, speechAvailable } from "../speech";
 import { BrandMark } from "./BrandMark";
 import { EncounterHistoryCard, Sentence } from "./EncounterHistory";
@@ -94,11 +95,21 @@ export function CapturePopup({ os }: { os: PlatformOs }) {
     await api.retry(wordId);
   });
 
+  const closeLabel = t("popup.close");
+  const headerParts = {
+    // Both variants act on mousedown, so the first click on the non-activating macOS panel counts.
+    close: os === "macos"
+      ? <button key="close" type="button" className="popup-close-mac" aria-label={closeLabel} title={`${closeLabel} (Esc)`} onMouseDown={onDismissMouseDown} onClick={dismiss}>
+          <span className="mac-close-dot" aria-hidden="true"><X size={8} strokeWidth={3} /></span>
+        </button>
+      : <button key="close" type="button" className="popup-close-icon" aria-label={closeLabel} title={`${closeLabel} (Esc)`} onMouseDown={onDismissMouseDown} onClick={dismiss}><X size={15} /></button>,
+    brand: <div key="brand" className="popup-brand"><BrandMark small /><span>PaperVocab</span></div>,
+    source: source ? <span key="source" className="popup-source" title={source}>{source}</span> : null,
+  };
+
   return <div className="popup-shell" data-platform={os}>
     <div className="popup-top" onMouseDown={drag}>
-      <div className="popup-brand"><BrandMark small /><span>PaperVocab</span></div>
-      {source && <span className="popup-source" title={source}>{source}</span>}
-      <button type="button" className="popup-close-icon" aria-label={t("popup.close")} title={`${t("popup.close")} (Esc)`} onMouseDown={onDismissMouseDown} onClick={dismiss}><X size={15} /></button>
+      {popupHeaderOrder(os).map((part) => headerParts[part])}
     </div>
 
     <div className="popup-body">

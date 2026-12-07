@@ -18,20 +18,21 @@ tauri-plugin-global-shortcut = "2.3"
 tauri-plugin-single-instance = "2.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.32", features = ["bundled","serialize"] }
+rusqlite = { version = "0.32", features = ["bundled", "serialize"] }
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
 chrono = { version = "0.4", features = ["clock"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 arboard = "3.4"
 keyring = { version = "3", features = ["windows-native"] }
-windows = { version = "0.60", features = ["Win32_Foundation", "Win32_System_DataExchange","Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.60", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 keyring = { version = "3", features = ["apple-native"] }
+security-framework = "3"
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray"] }
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSPasteboardItem", "NSWindow", "NSResponder", "NSView", "NSGraphics", "NSEvent", "NSScreen", "NSPanel", "NSColor", "NSApplication"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSPasteboardItem", "NSWindow", "NSResponder", "NSView", "NSGraphics", "NSEvent", "NSScreen", "objc2-quartz-core", "NSPanel", "NSColor", "NSApplication"] }
 core-foundation = "0.10"
 core-graphics = { version = "0.25", features = ["elcapitan"] }
 

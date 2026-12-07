@@ -24,6 +24,7 @@ fn state(listener: &TcpListener, key: Option<&str>) -> AppState {
             .timeout(Duration::from_secs(3))
             .build()
             .unwrap(),
+        credentials: Box::new(SystemCredentials),
         api_key_cache: Mutex::new(Some(key.map(str::to_owned))),
         settings_change: Mutex::new(()),
     }

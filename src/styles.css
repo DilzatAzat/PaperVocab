@@ -316,6 +316,8 @@ h1 { margin: 0; color: var(--text); font-family: var(--font-display); font-size:
 .permission-panel > strong { display: flex; align-items: center; gap: 7px; }
 .permission-panel p { margin: 7px 0 0; color: var(--text-3); line-height: 1.65; }
 .permission-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.permission-reset { margin: 10px 0 0; color: var(--text-4); font-size: 11.5px; line-height: 1.7; }
+.permission-reset code { padding: 1px 6px; color: var(--text-2); background: var(--surface-strong); border: 1px solid var(--line); border-radius: 5px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .shortcut-recorder { min-width: 0; }
 .shortcut-row { display: flex; align-items: center; gap: 8px; }
 .shortcut-capture { display: inline-flex; align-items: center; gap: 10px; min-width: 220px; padding: 7px 12px; color: var(--text-3); background: var(--surface-strong); border: 1px solid var(--line-strong); border-radius: 9px; text-align: left; }
@@ -336,6 +338,21 @@ h1 { margin: 0; color: var(--text); font-family: var(--font-display); font-size:
 .popup-source { min-width: 0; padding: 2px 8px; overflow: hidden; color: var(--text-3); background: var(--surface-sunken); border-radius: 999px; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
 .popup-close-icon { width: 28px; height: 28px; display: grid; place-items: center; flex: 0 0 auto; margin-left: auto; padding: 0; color: var(--text-3); background: transparent; border: 0; border-radius: 50%; }
 .popup-close-icon:hover { color: var(--danger); background: var(--danger-soft); }
+/* macOS: a native-feeling HUD. Close sits on the leading edge, source pill trails. */
+.popup-shell[data-platform="macos"] { border: .5px solid var(--line-strong); border-radius: 14px; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .35); }
+:root[data-theme="dark"] .popup-shell[data-platform="macos"] { box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .popup-shell[data-platform="macos"] { box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .08); } }
+.popup-shell[data-platform="macos"] .popup-top { flex-basis: 38px; gap: 8px; padding: 0 10px 0 8px; font-size: 11.5px; }
+.popup-shell[data-platform="macos"] .popup-brand { gap: 6px; }
+.popup-shell[data-platform="macos"] .popup-brand .brand-mark.small { width: 16px; height: 16px; }
+.popup-shell[data-platform="macos"] .popup-source { margin-left: auto; font-size: 10.5px; }
+/* 24×24 hit area around a 12px traffic-light dot. */
+.popup-close-mac { width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto; padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: default; }
+.mac-close-dot { width: 12px; height: 12px; display: grid; place-items: center; color: transparent; background: #ff5f57; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .22); transition: color .12s ease; }
+.mac-close-dot svg { display: block; }
+.popup-close-mac:hover .mac-close-dot, .popup-close-mac:focus-visible .mac-close-dot { color: rgba(77, 0, 0, .75); }
+.popup-close-mac:active .mac-close-dot { background: #e0443e; }
+.popup-close-mac:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
 .popup-body { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 4px 18px 10px; scrollbar-width: thin; }
 .popup-headline { display: flex; align-items: center; gap: 6px; margin: 12px 0 10px; }
 .popup-word { min-width: 0; font-family: var(--font-serif); font-size: 26px; font-weight: 600; letter-spacing: -.005em; overflow-wrap: anywhere; }

@@ -199,6 +199,12 @@ mod macos {
             }
             host.setContentView(None);
             panel.setContentView(Some(&content));
+            content.setWantsLayer(true);
+            if let Some(layer) = content.layer() {
+                layer.setCornerRadius(16.0);
+                layer.setMasksToBounds(true);
+            }
+            panel.invalidateShadow();
             slot.set(panel.clone()).map_err(|_| "取词浮窗重复初始化")?;
             Ok(panel)
         })
@@ -267,6 +273,7 @@ mod macos {
         );
         native.setLevel(NSFloatingWindowLevel);
         native.orderFrontRegardless();
+        native.invalidateShadow();
         Ok(())
     }
 }

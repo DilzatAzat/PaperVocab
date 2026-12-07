@@ -8,6 +8,8 @@ import type { ThemeMode } from "../preferences";
 import { matchPreset, providerPresets } from "../presets";
 
 const TARGET_LANGUAGES = ["中文", "English", "Deutsch", "Français", "日本語"];
+/** Must match `identifier` in src-tauri/tauri.conf.json, or the reset silently targets nothing. */
+const TCC_RESET_COMMAND = "tccutil reset Accessibility com.papervocab.app";
 
 type Props = {
   settings: Settings | null;
@@ -216,6 +218,9 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
           <button type="button" className="ghost-button" disabled={permissionBusy} onClick={() => void permissionAction("refresh")}>{t("settings.permissionRefresh")}</button>
         </div>
         {permissionMessage && <span className="field-hint">{permissionMessage}</span>}
+        {platform.os === "macos" && !platform.accessibility_granted && <p className="permission-reset">
+          {t("settings.permissionResetHint")} <code>{TCC_RESET_COMMAND}</code>
+        </p>}
       </div>}
       {settings?.shortcut_error && <div className="error-banner settings-error"><CircleAlert size={16} />{settings.shortcut_error}</div>}
       <div className="field"><span className="field-label">{t("settings.shortcut")}</span><ShortcutRecorder value={shortcut} defaultValue={platform.default_shortcut} os={platform.os} onChange={setShortcut} /></div>

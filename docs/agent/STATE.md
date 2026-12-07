@@ -16,6 +16,11 @@
 - 前端学术纸感统一与交互升级（`src/`、`index.html`、`tests/frontend.test.mjs`）：
   - 统一为暖纸色 + 深森林绿 + 英文衬线词头视觉系统，移除玻璃模糊割裂感。
   - 新增 `src/components/EncounterHistory.tsx` 与 `src/encounters.ts`：浮窗展示双层来源徽标与「第 N 次遇见 · 来自 M 篇论文」遇见史卡片（高亮原句目标词，无原句安静降级）；词本支持按论文分组与按需展开完整遇见时间线；设置页接通 Obsidian `.md` 与 Anki `.apkg` 一键导出；首次引导不再把 API Key 设为使用前提。
+- 2026-12-07 macOS 真机首测修复（3 项）：
+  - 启动零钥匙串密码弹窗：`get_settings` 优先内存缓存，冷启动仅读 SQLite 非敏感布尔标记 `has_api_key`（不触碰 Keychain、不存密钥原文）；macOS 覆盖写入改走 `Security.framework` 直接新增/更新，避免 `keyring::set_password` 内部先查旧密钥触发弹窗。
+  - 原生 macOS 浮窗适配：`src/components/CapturePopup.tsx` 在 macOS 下将关闭键移至左上角（`12px` 珊瑚红点 + 悬停现 `×` + `24px` 非激活首击热区，Windows 保持右上角 `×`）、收紧 `38px` 顶栏与 `0.5px` 细边框；`src-tauri/src/popup.rs` 启用圆角裁切与 `invalidateShadow()`，浮窗默认高度增至 `340px`。
+  - 辅助功能重置引导：设置页在 macOS 未授权时展示可一键全选复制的 `tccutil reset Accessibility com.papervocab.app` 提示（单测与 `tauri.conf.json` identifier 联动核对）。
+  - 本轮验证：`node --test tests/*.test.mjs` **73/73 通过**、`tsc` / `vite build` / `git diff --check` 通过；`cargo fmt --check`、`cargo test --locked` **37/37 通过**（含 4 项可计数凭据冷启动单测）、`cargo clippy -D warnings` 通过；重编 `PaperVocab.app`（17.27 MiB，`codesign --verify --deep --strict` 通过）已安装至 `/Applications/PaperVocab.app` 并执行 `tccutil reset Accessibility com.papervocab.app`。
 - 本轮实际本地与远端 CI 验证：
   - `node --test tests/*.test.mjs` **69/69 通过**（含词库校验、遇见史/双层释义/导出单测、英文优先 README 及官网可交互遇见史预览单测）；`node --check site/app.js && node --check site/release.js`、`./node_modules/.bin/tsc --noEmit`、`./node_modules/.bin/vite build`、`git diff --check` 全部通过。
   - `cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check`、`cargo test --locked`（**33/33 通过**，含本机 `127.0.0.1` mock HTTP 端到端测试、断网 0 请求断言与 `.apkg` SQLite 反向读取校验）、`cargo clippy --locked --all-targets -- -D warnings` 全部通过。

@@ -29,6 +29,7 @@ struct AppState {
     capture_busy: AtomicBool,
     popup: Mutex<PopupState>,
     client: Client,
+    credentials: Box<dyn CredentialStore>,
     api_key_cache: Mutex<Option<Option<String>>>,
     settings_change: Mutex<()>,
 }
@@ -321,34 +322,55 @@ fn credential_entry() -> Result<Entry, String> {
     Entry::new(KEYRING_SERVICE, KEYRING_USER).map_err(|e| format!("无法打开系统凭据库：{e}"))
 }
 
+trait CredentialStore: Send + Sync {
+    fn read(&self) -> Result<Option<String>, String>;
+    fn write(&self, value: &str) -> Result<(), String>;
+}
+
+struct SystemCredentials;
+
+impl CredentialStore for SystemCredentials {
+    fn read(&self) -> Result<Option<String>, String> {
+        match credential_entry()?.get_password() {
+            Ok(value) => Ok(Some(value)),
+            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(error) => Err(format!("系统凭据库读取失败，请解锁或授权后重试：{error}")),
+        }
+    }
+
+    fn write(&self, value: &str) -> Result<(), String> {
+        // keyring's macOS setter fetches the old password before updating.
+        // SecItemAdd / SecItemUpdate replaces it without requesting its contents.
+        #[cfg(target_os = "macos")]
+        let result = security_framework::passwords::set_generic_password(
+            KEYRING_SERVICE,
+            KEYRING_USER,
+            value.as_bytes(),
+        );
+        #[cfg(target_os = "windows")]
+        let result = credential_entry()?.set_password(value);
+        result.map_err(|e| format!("系统凭据库写入失败：{e}"))
+    }
+}
+
+fn store_key_presence(db: &Connection, present: bool) -> Result<(), String> {
+    db.execute(
+        "INSERT INTO settings(key,value) VALUES ('has_api_key',?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+        [if present { "1" } else { "0" }],
+    ).map(|_| ()).map_err(|e| e.to_string())
+}
+
 impl AppState {
     fn api_key(&self) -> Result<Option<String>, String> {
         let mut cache = self.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
         if let Some(value) = cache.as_ref() {
             return Ok(value.clone());
         }
-        let value = match credential_entry()?.get_password() {
-            Ok(value) => Some(value),
-            Err(keyring::Error::NoEntry) => None,
-            Err(error) => return Err(format!("系统凭据库读取失败，请解锁或授权后重试：{error}")),
-        };
+        let value = self.credentials.read()?;
+        let db = self.db.lock().map_err(|_| "数据库锁定失败")?;
+        store_key_presence(&db, value.is_some())?;
         *cache = Some(value.clone());
         Ok(value)
-    }
-
-    fn write_key(&self, key: Option<&str>) -> Result<(), String> {
-        let mut cache = self.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
-        let entry = credential_entry()?;
-        match key {
-            Some(value) => entry.set_password(value),
-            None => match entry.delete_credential() {
-                Err(keyring::Error::NoEntry) => Ok(()),
-                result => result,
-            },
-        }
-        .map_err(|e| format!("系统凭据库写入失败：{e}"))?;
-        *cache = Some(key.map(str::to_owned));
-        Ok(())
     }
 }
 
@@ -779,14 +801,18 @@ fn save_review(state: State<'_, AppState>, word_id: i64, rating: String) -> Resu
     })
 }
 
-fn settings_snapshot(state: &AppState, has_api_key: bool) -> Result<Settings, String> {
+fn settings_snapshot(state: &AppState) -> Result<Settings, String> {
+    let cache = state.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
     Ok(Settings {
         api_base_url: get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
         model: get_setting(&db, "model", "gpt-4o-mini"),
         target_language: get_target_language(&db),
         shortcut: get_setting(&db, "shortcut", DEFAULT_SHORTCUT),
-        has_api_key,
+        has_api_key: cache
+            .as_ref()
+            .map(Option::is_some)
+            .unwrap_or_else(|| get_setting(&db, "has_api_key", "0") == "1"),
         shortcut_error: Some(get_setting(&db, "shortcut_error", "")).filter(|s| !s.is_empty()),
     })
 }
@@ -796,14 +822,13 @@ async fn get_settings(app: tauri::AppHandle) -> Result<Settings, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app.state::<AppState>();
         let _change = state.settings_change.lock().map_err(|_| "设置状态不可用")?;
-        settings_snapshot(&state, state.api_key()?.is_some())
+        settings_snapshot(&state)
     })
     .await
     .map_err(|e| e.to_string())?
 }
 
-fn store_settings(db: &Connection, settings: &Settings) -> Result<(), String> {
-    let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
+fn store_settings(tx: &rusqlite::Transaction<'_>, settings: &Settings) -> Result<(), String> {
     for (key, value) in [
         ("api_base_url", &settings.api_base_url),
         ("model", &settings.model),
@@ -812,14 +837,49 @@ fn store_settings(db: &Connection, settings: &Settings) -> Result<(), String> {
     ] {
         tx.execute("INSERT INTO settings(key,value) VALUES (?1,?2) ON CONFLICT(key) DO UPDATE SET value=?2",params![key,value]).map_err(|e|e.to_string())?;
     }
-    set_shortcut_error(&tx, settings.shortcut_error.as_deref())?;
-    tx.commit().map_err(|e| e.to_string())
+    set_shortcut_error(tx, settings.shortcut_error.as_deref())
 }
 
 impl AppState {
-    fn persist_settings(&self, settings: &Settings) -> Result<(), String> {
+    fn persist_settings(
+        &self,
+        old: &Settings,
+        next: &mut Settings,
+        key: Option<&str>,
+    ) -> Result<(), String> {
+        if key.is_none() {
+            let needs_confirmation = {
+                let db = self.db.lock().map_err(|_| "数据库锁定失败")?;
+                get_setting(&db, "has_api_key", "").is_empty()
+            };
+            if needs_confirmation {
+                // Older databases have no presence marker. Confirm on explicit save.
+                self.api_key()?;
+            }
+        }
+        let mut cache = self.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
         let db = self.db.lock().map_err(|_| "数据库锁定失败")?;
-        store_settings(&db, settings)
+        let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
+        store_settings(&tx, next)?;
+        if old.target_language != next.target_language {
+            mark_stale_for_language(&tx, &next.target_language)?;
+        }
+
+        if let Some(value) = key {
+            // Finish all other fallible edits before replacing the credential.
+            store_key_presence(&tx, true)?;
+            self.credentials.write(value)?;
+            *cache = Some(Some(value.to_owned()));
+            next.has_api_key = true;
+        } else if let Some(value) = cache.as_ref() {
+            next.has_api_key = value.is_some();
+        }
+        if let Err(error) = tx.commit() {
+            // A credential write may already have succeeded. Reconcile on next use.
+            *cache = None;
+            return Err(error.to_string());
+        }
+        Ok(())
     }
 }
 
@@ -841,30 +901,23 @@ async fn save_settings(
     tauri::async_runtime::spawn_blocking(move || {
         let state = app.state::<AppState>();
         let _change = state.settings_change.lock().map_err(|_| "设置状态不可用")?;
-        let old_key = state.api_key()?;
-        let old = settings_snapshot(&state, old_key.is_some())?;
+        let old = settings_snapshot(&state)?;
         let key = api_key_value
             .as_deref()
             .map(str::trim)
-            .filter(|s| !s.is_empty() && Some(*s) != old_key.as_deref());
-        let next = Settings {
+            .filter(|s| !s.is_empty());
+        let mut next = Settings {
             api_base_url: base_url.trim().into(),
             model: model.trim().into(),
             target_language: language,
             shortcut,
-            has_api_key: key.is_some() || old.has_api_key,
+            has_api_key: old.has_api_key,
             shortcut_error: None,
         };
         let manager = app.global_shortcut();
-        let mut wrote_key = false;
         let mut registered = false;
         let mut unregistered = false;
-        state.persist_settings(&next)?;
         let result = (|| -> Result<(), String> {
-            if let Some(value) = key {
-                state.write_key(Some(value))?;
-                wrote_key = true;
-            }
             if old.shortcut != next.shortcut || old.shortcut_error.is_some() {
                 manager
                     .register(next.shortcut.as_str())
@@ -877,11 +930,7 @@ async fn save_settings(
                     .map_err(|e| format!("旧快捷键注销失败：{e}"))?;
                 unregistered = true;
             }
-            if old.target_language != next.target_language {
-                let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-                mark_stale_for_language(&db, &next.target_language)?;
-            }
-            Ok(())
+            state.persist_settings(&old, &mut next, key)
         })();
         if let Err(error) = result {
             let mut failures = vec![error];
@@ -894,14 +943,6 @@ async fn save_settings(
                 if let Err(e) = manager.register(old.shortcut.as_str()) {
                     failures.push(format!("恢复旧快捷键失败：{e}"));
                 }
-            }
-            if wrote_key {
-                if let Err(e) = state.write_key(old_key.as_deref()) {
-                    failures.push(format!("恢复旧密钥失败：{e}"));
-                }
-            }
-            if let Err(e) = state.persist_settings(&old) {
-                failures.push(format!("恢复旧设置失败：{e}"));
             }
             return Err(failures.join("；"));
         }
@@ -1066,6 +1107,7 @@ pub fn run() {
                 db: Mutex::new(connection),
                 popup: Mutex::default(),
                 client: Client::builder().timeout(Duration::from_secs(20)).build()?,
+                credentials: Box::new(SystemCredentials),
                 api_key_cache: Mutex::new(None),
                 settings_change: Mutex::new(()),
                 capture_busy: AtomicBool::new(false),
@@ -1238,7 +1280,10 @@ mod tests {
             has_api_key: false,
             shortcut_error: None,
         };
-        assert!(store_settings(&db, &next).is_err());
+        {
+            let tx = db.unchecked_transaction().unwrap();
+            assert!(store_settings(&tx, &next).is_err());
+        }
         assert_eq!(get_setting(&db, "api_base_url", "unset"), "unset");
         assert_eq!(get_target_language(&db), "中文");
     }
@@ -1334,5 +1379,7 @@ mod tests {
     }
 }
 
+#[cfg(test)]
+mod settings_tests;
 #[cfg(test)]
 mod translation_tests;

@@ -343,3 +343,42 @@ test("the paper look is carried by tokens, not glass", () => {
     assert.match(css, rule);
   }
 });
+
+// ---------- macOS popup chrome and Accessibility reset ----------
+
+const popupLayout = await load("popup-layout.ts");
+
+test("macOS puts the close button first, Windows keeps it last", () => {
+  assert.deepEqual(popupLayout.popupHeaderOrder("macos"), ["close", "brand", "source"]);
+  assert.deepEqual(popupLayout.popupHeaderOrder("windows"), ["brand", "source", "close"]);
+});
+
+test("both close variants dismiss on mousedown, and Windows keeps its × button", () => {
+  const popup = read("components/CapturePopup.tsx");
+  assert.match(popup, /popupHeaderOrder\(os\)/);
+  assert.match(popup, /className="popup-close-mac"[^>]*onMouseDown=\{onDismissMouseDown\}/);
+  assert.match(popup, /className="popup-close-icon"[^>]*onMouseDown=\{onDismissMouseDown\}/);
+  assert.match(popup, /os === "macos"\s*\?\s*<button key="close" type="button" className="popup-close-mac"/);
+});
+
+test("the macOS close dot is a 12px coral circle inside a 24px hit area", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.popup-close-mac \{[^}]*width: 24px; height: 24px;/);
+  assert.match(css, /\.mac-close-dot \{[^}]*width: 12px; height: 12px;[^}]*background: #ff5f57;[^}]*border-radius: 50%/);
+  // The × stays invisible until hover or keyboard focus.
+  assert.match(css, /\.mac-close-dot \{[^}]*color: transparent/);
+  assert.match(css, /\.popup-close-mac:hover \.mac-close-dot, \.popup-close-mac:focus-visible \.mac-close-dot \{ color:/);
+  assert.match(css, /\.popup-shell\[data-platform="macos"\] \{[^}]*border-radius: 14px/);
+  assert.match(css, /\.popup-shell\[data-platform="macos"\] \.popup-top \{[^}]*flex-basis: 38px/);
+  // Windows rule is untouched.
+  assert.match(css, /\.popup-close-icon \{[^}]*margin-left: auto/);
+});
+
+test("the Accessibility reset hint shows only on macOS without permission, with the real bundle id", () => {
+  const settings = read("pages/SettingsPage.tsx");
+  assert.match(settings, /platform\.os === "macos" && !platform\.accessibility_granted && <p className="permission-reset">/);
+  const config = JSON.parse(readFileSync(new URL("../src-tauri/tauri.conf.json", import.meta.url), "utf8"));
+  assert.match(settings, new RegExp(`tccutil reset Accessibility ${config.identifier.replace(/\./g, "\\.")}"`));
+  assert.ok(messages.translate("zh", "settings.permissionResetHint").includes("重置"));
+  assert.ok(messages.translate("en", "settings.permissionResetHint").includes("Reset"));
+});

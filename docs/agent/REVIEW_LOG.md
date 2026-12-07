@@ -1,5 +1,13 @@
 # 审查记录
 
+## 2026-12-07：macOS 真机首测 3 项体验缺陷修复复核
+
+- 根因与修复：
+  1. 消除每次启动弹 macOS 登录密码框：`get_settings` 冷启动仅读 SQLite 非敏感 `has_api_key` 布尔标记而不调用 Keychain；覆盖写新密钥在 macOS 上绕过 `keyring::set_password` 的内部预读取，直接通过 `Security.framework` 写入，密钥本身仍严格仅入系统钥匙串。新增 4 项可计数凭据单测验证冷启动 0 次读取。
+  2. 原生 macOS 浮窗外观：`src/popup-layout.ts` + `CapturePopup.tsx` 将 macOS 关闭键移至左上角圆形红点（24×24 非激活首击热区，Windows 保留右上角 `×`），`popup.rs` 增加圆角层裁切与 `invalidateShadow()`，窗口高度调整为 `340px`。
+  3. 辅助功能卡死重置提示：`SettingsPage.tsx` 针对 macOS 未授权态补充 `tccutil reset Accessibility com.papervocab.app` 可复制命令，单测校验与 `tauri.conf.json` identifier 一致。
+- 门禁验证：`node --test tests/*.test.mjs` 73/73、`tsc --noEmit`、`vite build`、`cargo fmt --check`、`cargo test --locked` 37/37、`cargo clippy --locked --all-targets -- -D warnings`、`pnpm exec tauri build --bundles app`（17.27 MiB，`codesign` 通过）全部通过。macOS 红点观感、首击关闭、不弹密码框及重新授权后的真实 PDF 取词待用户现场确认。
+
 ## 2026-12-07：Phase 2 离线学术词典、原句遇见史与 Obsidian/Anki 导出复核
 
 - 离线词库与许可合规（Antigravity）：新增原创 MIT 许可词库 `src-tauri/data/academic_lexicon.tsv`（700+ 条学术/科研高频词与短语，保留 `mAP`/`MAP` 大小写区分），未混入来源不清的外部抓取词表；`tests/lexicon.test.mjs` 校验格式、去重与 5 MiB 预算通过。

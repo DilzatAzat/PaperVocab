@@ -1,6 +1,6 @@
 # macOS 验收与构建
 
-macOS 版共用 Windows 的工作台、SQLite、翻译协议、目标语言、重试和复习逻辑。系统取词、密钥存储、菜单与浮窗使用 macOS 实现。`codex/windows` 保留 Windows 版，`codex/macos` 维护 Mac 版；`master` 继续托管公开主页。
+macOS 版与 Windows 版共用统一 `master` 主干的工作台、SQLite、离线词典、翻译协议、遇见史、导出和复习逻辑；系统取词、密钥存储、菜单与非激活浮窗使用 macOS 实现。
 
 ## 构建
 

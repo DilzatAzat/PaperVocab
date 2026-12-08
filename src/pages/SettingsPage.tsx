@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleAlert, CircleCheck, Download, FileText, Layers, Plug, ShieldCheck, Upload } from "lucide-react";
+import { CircleAlert, CircleCheck, Download, FileText, FolderSync, Layers, Plug, ShieldCheck, Upload } from "lucide-react";
 import { api, tauriAvailable, type ApiProtocol, type ApiTestResult, type PlatformInfo, type Settings } from "../api";
 import { ShortcutRecorder } from "../components/ShortcutRecorder";
 import { ankiFileName, glossaryFileName } from "../encounters";
@@ -60,6 +60,7 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
   const [permissionMessage, setPermissionMessage] = useState("");
   const [permissionBusy, setPermissionBusy] = useState(false);
   const [dataNotice, setDataNotice] = useState<Notice>(null);
+  const [vaultDir, setVaultDir] = useState(settings?.obsidian_vault_dir || "");
   const [dataBusy, setDataBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -68,6 +69,7 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     setBaseUrl(settings.api_base_url);
     setModel(settings.model);
     setProtocol(normalizeProtocol(settings.api_protocol));
+    setVaultDir(settings.obsidian_vault_dir || "");
     setTargetLanguage(settings.target_language);
     setShortcut(settings.shortcut);
   }, [settings]);
@@ -159,6 +161,18 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
       saveBlob(new Blob([markdown], { type: "text/markdown" }), name);
       setDataNotice({ kind: "ok", text: t("settings.exportedMarkdown", { file: name }) });
     } catch (error) { setDataNotice({ kind: "error", text: t("settings.exportFailed", { error: String(error) }) }); }
+    finally { setDataBusy(false); }
+  };
+
+  const syncVault = async () => {
+    const dir = vaultDir.trim();
+    if (!tauriAvailable || dataBusy || !dir) return;
+    setDataBusy(true);
+    setDataNotice(null);
+    try {
+      const result = await api.syncObsidianVault(dir);
+      setDataNotice({ kind: "ok", text: t("settings.vaultSynced", { file: result.file_path, words: result.word_count, papers: result.paper_count }) });
+    } catch (error) { setDataNotice({ kind: "error", text: t("settings.vaultFailed", { error: String(error) }) }); }
     finally { setDataBusy(false); }
   };
 
@@ -284,6 +298,12 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
           <div className="export-card-head"><FileText size={15} />{t("settings.exportMarkdown")}</div>
           <p>{t("settings.exportMarkdownHint")}</p>
           <button type="button" className="secondary-button" disabled={dataBusy || !tauriAvailable} onClick={() => void exportMarkdown()}><Download size={14} />{t("settings.exportMarkdown")}</button>
+        </div>
+        <div className="export-card">
+          <div className="export-card-head"><FolderSync size={15} />{t("settings.vaultTitle")}</div>
+          <p>{t("settings.vaultHint")}</p>
+          <input value={vaultDir} onChange={(event) => setVaultDir(event.target.value)} placeholder={t("settings.vaultPlaceholder")} aria-label={t("settings.vaultTitle")} spellCheck={false} />
+          <button type="button" className="secondary-button" disabled={dataBusy || !tauriAvailable || !vaultDir.trim()} onClick={() => void syncVault()}><FolderSync size={14} />{t("settings.vaultSync")}</button>
         </div>
         <div className="export-card">
           <div className="export-card-head"><Layers size={15} />{t("settings.exportAnki")}</div>

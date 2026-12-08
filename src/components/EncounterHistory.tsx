@@ -22,7 +22,10 @@ export function EncounterHistoryCard({ history, word }: { history: History; word
     {history.rows.length > 0 && <ol className="encounter-rows">
       {history.rows.map((encounter) => <li key={encounter.id}>
         {encounter.source_sentence && <q><Sentence sentence={encounter.source_sentence} word={word} /></q>}
-        {encounter.source_title && <cite>{encounter.source_title}</cite>}
+        {(encounter.source_title || encounter.source_page) && <div className="encounter-source">
+          {encounter.source_title && <cite>{encounter.source_title}</cite>}
+          {encounter.source_page ? <span className="page-badge">{t("paper.page", { page: encounter.source_page })}</span> : null}
+        </div>}
       </li>)}
     </ol>}
   </section>;

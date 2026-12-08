@@ -1,6 +1,7 @@
 // Pure helpers for the encounter-history card, the by-paper grouping and the two-layer
 // meaning state. No runtime imports, so Node tests can load this file directly.
 
+import type { Locale } from "./messages";
 import type { CaptureEvent, Encounter, Word } from "./types";
 
 /** How many past encounters the popup shows; more than this stops being glanceable. */
@@ -34,6 +35,63 @@ export function highlightSegments(sentence: string, word: string): Segment[] {
   }
   if (last < sentence.length) segments.push({ text: sentence.slice(last), match: false });
   return segments.length ? segments : [{ text: sentence, match: false }];
+}
+
+/**
+ * Splits a sentence so the caller can render the target word as a blank. Matches the word
+ * case-insensitively, together with the common inflections a paper would use (plural,
+ * past tense, gerund, comparative), and only on whole-word boundaries so "power" never
+ * blanks out part of "powerful". Returns segments rather than HTML, so the renderer stays
+ * free of `dangerouslySetInnerHTML`.
+ */
+export function maskWordInSentence(sentence: string, word: string): Segment[] {
+  const needle = word.trim();
+  if (!sentence) return [];
+  if (!needle) return [{ text: sentence, match: false }];
+
+  const stem = escapeRegExp(needle);
+  // `(?:e?s|e?d|ing|ies|ied|er|est)?` covers run/runs/ran-style regular endings only;
+  // irregular forms simply stay unmasked rather than mangling the sentence.
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${stem}(?:e?s|e?d|ing|ies|ied|er|est)?(?![\\p{L}\\p{N}])`, "giu");
+  const segments: Segment[] = [];
+  let last = 0;
+  for (let found = pattern.exec(sentence); found; found = pattern.exec(sentence)) {
+    if (found[0].length === 0) break;
+    if (found.index > last) segments.push({ text: sentence.slice(last, found.index), match: false });
+    segments.push({ text: found[0], match: true });
+    last = found.index + found[0].length;
+  }
+  if (last < sentence.length) segments.push({ text: sentence.slice(last), match: false });
+  return segments.length ? segments : [{ text: sentence, match: false }];
+}
+
+/** True when the sentence actually contains the word, so cloze mode has something to hide. */
+export function canCloze(sentence: string | null | undefined, word: string): boolean {
+  return Boolean(sentence?.trim()) && maskWordInSentence(sentence as string, word).some((segment) => segment.match);
+}
+
+const MINUTES_IN = { day: 1440, month: 43_200 };
+
+/**
+ * Renders a backend interval in minutes as a short, natural label. Rounds to the nearest
+ * whole unit, so a button reads "4d" rather than "3.8 days".
+ */
+export function formatInterval(minutes: number, locale: Locale): string {
+  const zh = locale === "zh";
+  if (!Number.isFinite(minutes) || minutes <= 0) return zh ? "现在" : "now";
+  if (minutes < 60) return zh ? `${Math.round(minutes)} 分钟` : `${Math.round(minutes)}m`;
+  if (minutes < MINUTES_IN.day) {
+    const hours = Math.round(minutes / 60);
+    return zh ? `${hours} 小时` : `${hours}h`;
+  }
+  if (minutes < MINUTES_IN.month) {
+    const days = Math.round(minutes / MINUTES_IN.day);
+    return zh ? `${days} 天` : `${days}d`;
+  }
+  const months = Math.round(minutes / MINUTES_IN.month);
+  if (months < 12) return zh ? `${months} 个月` : `${months}mo`;
+  const years = Math.round(months / 12);
+  return zh ? `${years} 年` : `${years}y`;
 }
 
 /** An encounter earns a row only when it carries context: a sentence or a source title. */

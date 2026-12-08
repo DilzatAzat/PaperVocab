@@ -111,6 +111,65 @@ fn restore(snapshot: ClipboardSnapshot, expected_sequence: u32) {
     }
 }
 
+fn uia_selection(hwnd: HWND) -> Option<(String, Option<String>)> {
+    use windows::Win32::{
+        System::Com::{
+            CoCreateInstance, CoInitializeEx, CoUninitialize, CLSCTX_INPROC_SERVER,
+            COINIT_MULTITHREADED,
+        },
+        UI::Accessibility::*,
+    };
+    struct Apartment;
+    impl Drop for Apartment {
+        fn drop(&mut self) {
+            unsafe { CoUninitialize() }
+        }
+    }
+    unsafe {
+        CoInitializeEx(None, COINIT_MULTITHREADED).ok().ok()?;
+        let _apartment = Apartment;
+        let automation: IUIAutomation2 =
+            CoCreateInstance(&CUIAutomation8, None, CLSCTX_INPROC_SERVER).ok()?;
+        automation.SetConnectionTimeout(250).ok()?;
+        automation.SetTransactionTimeout(250).ok()?;
+        let focus = automation.GetFocusedElement().ok()?;
+        let mut pid = 0;
+        GetWindowThreadProcessId(hwnd, Some(&mut pid));
+        if focus.CurrentProcessId().ok()? as u32 != pid {
+            return None;
+        }
+        let pattern: IUIAutomationTextPattern =
+            focus.GetCurrentPatternAs(UIA_TextPatternId).ok()?;
+        let ranges = pattern.GetSelection().ok()?;
+        if ranges.Length().ok()? != 1 {
+            return None;
+        }
+        let selected = ranges.GetElement(0).ok()?;
+        let text = selected.GetText(4097).ok()?.to_string();
+        if text.trim().is_empty() || text.len() > 4096 {
+            return None;
+        }
+        let sentence = (|| {
+            let start = TextPatternRangeEndpoint_Start;
+            let end = TextPatternRangeEndpoint_End;
+            let left = selected.Clone().ok()?;
+            left.MoveEndpointByRange(end, &selected, start).ok()?;
+            let n = left
+                .MoveEndpointByUnit(start, TextUnit_Character, -280)
+                .ok()?;
+            let right = selected.Clone().ok()?;
+            right.MoveEndpointByRange(start, &selected, end).ok()?;
+            let m = right
+                .MoveEndpointByUnit(end, TextUnit_Character, 280)
+                .ok()?;
+            let before = left.GetText(-1).ok()?.to_string();
+            let after = right.GetText(-1).ok()?.to_string();
+            super::sentence_at(&before, &text, &after, n > -280, m < 280)
+        })();
+        Some((super::clean_pdf_text(&text), sentence))
+    }
+}
+
 pub fn selection(source: HWND) -> Result<super::Selection, String> {
     let deadline = Instant::now() + Duration::from_secs(2);
     // Never synthesize Ctrl+C while physical shortcut modifiers are held.
@@ -127,6 +186,23 @@ pub fn selection(source: HWND) -> Result<super::Selection, String> {
         return Err("阅读器焦点已改变，请重新选择后取词".into());
     }
     let (source_app, source_title) = source_metadata(source);
+    if let Some((text, source_sentence)) = uia_selection(source) {
+        if current_foreground() != source {
+            return Err("取词期间阅读器焦点已改变".into());
+        }
+        return Ok(super::Selection {
+            text,
+            source_sentence,
+            source_app,
+            source_title,
+            source_path: None,
+            source_page: None,
+            capture_method: "uia",
+        });
+    }
+    if current_foreground() != source {
+        return Err("取词期间阅读器焦点已改变".into());
+    }
     let before = unsafe { GetClipboardSequenceNumber() };
     if has_files() {
         return Err("剪贴板含文件，请使用手动收词".into());
@@ -175,7 +251,9 @@ pub fn selection(source: HWND) -> Result<super::Selection, String> {
                 }
                 restore(previous, after);
                 return Ok(super::Selection {
-                    text,
+                    text: super::clean_pdf_text(&text),
+                    source_path: None,
+                    source_page: None,
                     source_app,
                     source_title,
                     source_sentence: None,

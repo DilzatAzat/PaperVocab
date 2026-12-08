@@ -2,7 +2,7 @@
 
 [中文](GETTING_STARTED.md) · [English](GETTING_STARTED.en.md) · [Back to README](../README.md)
 
-This guide covers **v0.2.0**. `v0.1.0` has no offline dictionary, encounter history or export, and needs an API before it can explain anything. If you installed the older build, upgrade first.
+This guide covers **v0.3.0**. `v0.1.0` has no offline dictionary, encounter history or export; if you installed an older build, upgrade first.
 
 PaperVocab is free and needs no account. A bundled academic dictionary answers without any API setup. Add your own API key to also get the sense a word carries in the paper you are reading. Switch the desktop interface between 中文 and English under Settings → Appearance → Interface language.
 
@@ -12,9 +12,9 @@ Download from the [product site](https://dilzat.com/PaperVocab/#download) or the
 
 | Platform | Installer |
 | --- | --- |
-| Windows 10/11 x64 | `PaperVocab_0.2.0_x64-setup.exe` |
-| Mac · M series | `PaperVocab_0.2.0_aarch64.dmg` |
-| Mac · Intel | `PaperVocab_0.2.0_x64.dmg` |
+| Windows 10/11 x64 | `PaperVocab_0.3.0_x64-setup.exe` |
+| Mac · M series | `PaperVocab_0.3.0_aarch64.dmg` |
+| Mac · Intel | `PaperVocab_0.3.0_x64.dmg` |
 
 The SHA-256 of all three installers is listed in one `SHA256SUMS.txt` in the same release. Check your download against the line for its exact filename. The Windows installer is unsigned and may trigger SmartScreen or an uncommon-download warning. The Mac app is ad-hoc signed only and not notarized by Apple. The [download notes](DOWNLOAD_TRUST.md) explain the current status; you do not need to turn off system security for this.
 
@@ -70,27 +70,28 @@ When you capture the same word again, the popup shows "Encounter N · from M pap
 
 **Whether a sentence is available depends on platform and reader:**
 
-- **macOS**: reads the sentence around the selection through Accessibility. Most native readers work; some expose no text.
-- **Windows**: captures through the clipboard and **does not read the sentence**. The history shows counts and sources only. To keep a sentence, type it into "Sentence (optional)" when adding a word manually.
+- **macOS**: reads the sentence through Accessibility first; when a local PDF reader (such as Preview) does not expose text ranges, PaperVocab reads the window’s local `AXDocument` PDF and page number via native `PDFKit` (extracting the verbatim sentence when the word appears unambiguously on that page) and saves the PDF path and page.
+- **Windows**: attempts UI Automation `TextPattern` sentence extraction where supported, falling back smoothly to clipboard capture. You can also type a sentence into "Sentence (optional)" when adding a word manually.
 
 When no sentence is available, the popup quietly shows the meaning only and does not report a failure.
 
 In the library:
 
 - Switch between All words and By paper at the top. Words are grouped by the paper of their latest encounter; words without a source go under Unfiled.
-- Click the source under a word to expand its full timeline: date, paper, sentence and contextual sense of every encounter.
+- Click the source under a word to expand its full timeline: date, paper, page, sentence and contextual sense of every encounter. Encounters captured from a local PDF include an **Open paper ↗** button to jump back to the file.
 
 ## 5. Export to Obsidian and Anki
 
 Settings → Backup & migration:
 
-- **Export Obsidian Markdown** writes `papervocab-glossary-YYYYMMDD.md`, grouped by paper, ready for an Obsidian vault. Exporting the same library again produces the same content.
+- **Sync to Obsidian Vault** lets you choose a local Obsidian vault directory and idempotently writes/updates `PaperVocab Glossary.md` in place while preserving your handwritten notes.
+- **Export Obsidian Markdown** downloads `papervocab-glossary-YYYYMMDD.md`, grouped by paper.
 - **Export Anki deck** writes `papervocab-anki-YYYYMMDD.apkg`; import it in Anki with File → Import. The front shows the word; the back shows the meaning and any available sentence. Reimporting lets Anki recognize existing notes.
 - **JSON backup** is a full backup with merge import. It never contains your API key.
 
-## 6. Review
+## 6. FSRS-5 review & paper-context cloze
 
-Due reviews show the English first. Press Space or Enter to reveal the meaning, then press `1` Unknown / `2` Somewhat familiar / `3` Known. The intervals are 1 / 3 / 7 days. Meeting a word again does not count as a review.
+Due reviews use the **FSRS-5** spaced-repetition scheduler. When a word has a captured sentence containing it, the card opens in cloze mode showing the real sentence from your paper with the word masked (`[ ______ ]`), with a toggle back to word-only mode. Press Space or Enter to reveal the meaning, then press `1` Again / `2` Hard / `3` Good / `4` Easy (each button previews its live next interval). Meeting a word again does not count as a review.
 
 Closing the main window keeps the app in the tray or menu bar. Choose Quit from its icon menu to exit completely.
 

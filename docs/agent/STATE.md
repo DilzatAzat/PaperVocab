@@ -2,7 +2,23 @@
 
 更新时间：2026-12-07
 
-## 最新检查点：v0.2.0 统一双平台正式发布、公开包 SHA-256 核验与官网/README 同步
+## 最新检查点：v0.3.0 旗舰升级（真原句捕获、FSRS-5 原句挖空复习、跳回原页与 Obsidian Vault 同步）
+
+- 工作分支：`v0.3.0-flagship`（版本号已在 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock`、`src-tauri/tauri.conf.json` 升级至 `0.3.0`，双语发布说明 `docs/releases/v0.3.0.md` 与 `docs/GETTING_STARTED*.md` 已同步）。
+- Rust 后端核心升级（`src-tauri/`）：
+  - `capture.rs`：新增 `clean_pdf_text` 自动修复 PDF 跨行断词连字符（`repre-\nsentation`）与连字字符（`ﬁ`/`ﬂ`/`ﬀ`/`ﬃ`/`ﬄ`）。
+  - `capture/macos.rs`：新增 `AXDocument` 本地 PDF 路径解码 + 窗口标题页码解析 + 原生 `PDFKit` 单页无歧义完整原句提取（零剪贴板、零新增 crate），并记录 `source_path` 与 `source_page`。
+  - `capture/windows.rs`：接入 Windows UI Automation `TextPattern` 尝试读取周围原句，不支持的阅读器平滑降级到剪贴板。
+  - `fsrs.rs` & `lib.rs`：纯 Rust 实现标准 FSRS-5 引擎（4 档评分 `again`/`hard`/`good`/`easy` + 旧评分向后兼容），数据库增量迁移 `source_path`/`source_page` 与 FSRS 字段（兼容既有 v0.2.0 SQLite 与 JSON 备份），`list_due_reviews` 返回实时 `review_intervals` 分钟数；明确无 API Key（`has_api_key = 0`）的离线取词直接跳过钥匙串读取（含可计数凭据单测）。
+  - `sources.rs` & `exports/markdown.rs`：新增安全校验的 `open_encounter_source`（校验存在且为 `.pdf` 后打开，macOS Preview 支持跳页、Windows `ShellExecuteW`）与 `sync_obsidian_vault`（校验目录、写入设置并幂等更新 `PaperVocab Glossary.md` 保留手写笔记）。
+  - `lexicon.rs` & `data/academic_lexicon.tsv`：原创 MIT 双语学术词典扩充至 **3,272 条**（290 KB），新增拉丁/希腊学术复数、不规则动词、英美拼写与连字符词回退匹配，实测 80 词论文基准集命中率达 100%。
+- 前端升级（`src/`、`tests/frontend.test.mjs`）：
+  - `ReviewPage.tsx`、`encounters.ts`、`review-keys.ts`：上线 **FSRS-5 论文原句挖空复习**（`maskWordInSentence`、`canCloze` 防未匹配泄密降级、`formatInterval` 支持分/时/天/月/年、`1`/`2`/`3`/`4` 快捷键）。
+  - `CapturePopup.tsx` & `EncounterHistory.tsx`：每次新取词自动 `scrollTop = 0` 回顶，来源展示页码标签。
+  - `LibraryPage.tsx` & `SettingsPage.tsx`：展开遇见时间线支持点击「打开原论文 · 第 N 页 ↗」；设置页支持 Obsidian Vault 目录一键同步。
+- 本轮本地验证：`node --check site/app.js && node --check site/release.js`、`node --test tests/*.test.mjs` **101/101 通过**、`tsc --noEmit`、`vite build`、`git diff --check`、`cargo fmt --check`、`cargo clippy --locked --all-targets -- -D warnings`、`cargo test --locked` **45/45 通过**。待远端 `windows-latest` + `macos-15`/`macos-15-intel` CI 全绿后合并 `master` 并发布 `v0.3.0`。
+
+## 历史检查点：v0.2.0 统一双平台正式发布、公开包 SHA-256 核验与官网/README 同步
 
 - 公开 Release 发布：`master` 已快进合并至 `f3dc519` 并打标签 `v0.2.0`，GitHub Actions 统一发布工作流 [`Release Windows and macOS installers #47794643359`](https://github.com/DilzatAzat/PaperVocab/actions/runs/47794643359) 全部通过（`windows` 3m54s、`macOS aarch64` 9m19s、`macOS x64` 13m1s、`publish` 14s），公开页面为 `https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0`。
 - 公开资产真实下载与 SHA-256 复核（下载至 `/tmp/papervocab-v020-verify/`，`shasum -a 256 -c SHA256SUMS.txt` 3/3 `OK`）：

@@ -147,3 +147,12 @@ fn legacy_key_isolated_on_switch_and_same_origin_edits_reuse_it() {
     }
     assert_eq!(state.api_key().unwrap().as_deref(), Some("replacement"));
 }
+
+#[test]
+fn offline_capture_with_explicit_absent_key_never_reads_credentials() {
+    let credentials = MockCredentials::default();
+    let state = state(&credentials);
+    store_key_presence(&state.db.lock().unwrap(), false).unwrap();
+    assert!(cloud_settings(&state).unwrap().is_none());
+    assert_eq!(credentials.reads.load(Ordering::SeqCst), 0);
+}

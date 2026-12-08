@@ -25,6 +25,7 @@ accurate	adj.	准确的；与真值高度接近的	close to the true or expected
 achieve	v.	达到；实现（指标或目标）	successfully reach a target result or performance
 acknowledge	v.	承认（局限）；致谢	recognize a fact or limitation, or express gratitude
 acoustic	adj.	声学的；与声音信号相关的	relating to sound waves or audio signals
+acquire	v.	获取；习得	obtain data, knowledge, or a skill
 acquisition	n.	采集；获取（数据或特征）	process of obtaining data, signals, or knowledge
 activate	v.	激活（神经元或生物通路）	trigger a neuron, pathway, or computational state
 activation	n.	激活值；激活函数	nonlinear output of a neural network unit
@@ -43,14 +44,18 @@ adjust	v.	调整；校正（变量、超参或混杂因素）	modify parameters 
 administer	v.	施用（药物或干预）；管理	apply a treatment or manage an experimental protocol
 adopt	v.	采用（方法、指标或标准）	choose to use a method, convention, or benchmark
 advance	n.	进展；突破；v. 推进	meaningful progress in a field; to move forward
+advantage	n.	优势；优点	favorable property giving superior performance
 advantageous	adj.	有利的；具有性能优势的	providing a clear benefit or edge
 adversarial	adj.	对抗性的；用于挑战或欺骗模型的	designed to challenge, perturb, or fool a model
+adversary	n.	对抗者；攻击者	agent attempting to fool or compromise a system
 adverse	adj.	不利的；不良的（如不良反应）	harmful, unfavorable, or counterproductive
+advocate	v.	提倡；主张	publicly recommend or argue in favor of an approach
 aesthetic	adj.	美学的；视觉美感的	relating to visual elegance and design clarity
 affect	v.	影响；改变（结果变量）	have an influence on an outcome or behavior
 affine	adj.	仿射的（线性变换加平移）	preserving points, straight lines, and parallelism via linear map plus shift
 affinity	n.	亲和力；相似度（如亲和矩阵）	strength of attraction, binding, or pairwise similarity
 affirm	v.	肯定；证实（原假设或论断）	state or confirm positively
+affirmative	adj.	肯定的；正面的	confirming or expressing agreement
 afford	v.	提供；承担得起（计算开销）	provide a capability or bear a computational cost
 aforementioned	adj.	前述的；上文已提到的	previously mentioned earlier in the text
 aftermath	n.	余波；事件发生后的连锁后果	consequences following a major event or change
@@ -62,30 +67,43 @@ agile	adj.	敏捷的；快速迭代响应的	able to iterate and adapt rapidly
 agree	v.	吻合；与理论预测一致	be consistent with another measurement or prediction
 aid	v.	辅助；帮助提升	assist or facilitate a process
 aim	n.	目标；v. 旨在解决	primary objective or intent of a study
+akin	adj.	类似的；近似的	similar in nature or character
 albeit	conj.	尽管；虽然	although; even though
 alert	n.	告警；提醒	signal drawing attention to an anomaly or threshold breach
 algebraic	adj.	代数的；用符号代数表示的	relating to algebraic expressions and structures
 algorithm	n.	算法；确定性计算步骤	step-by-step procedure for solving a computational problem
+algorithmic	adj.	算法的；算法层面的	relating to step-by-step computational procedures
 align	v.	对齐；使分布、表示或目标保持一致	bring representations, sequences, or objectives into correspondence
 alignment	n.	对齐；模型行为与人类意图的对齐	matching across modalities or steering model behavior to human goals
+allege	v.	声称；断言（尚未证实）	claim without conclusive proof
 allele	n.	等位基因	variant form of a gene at a given locus
 alleviate	v.	缓解；减轻（过拟合、偏差等问题）	make a problem, bottleneck, or symptom less severe
 allocate	v.	分配（资源、预算或内存）	distribute resources, memory, or compute budget
+allocation	n.	分配；资源配置	distribution of limited resources across tasks
+allow	v.	允许；使能够	permit or enable an operation or inference
 allow for	phr.	考虑到；留出余地	make provision for or permit a possibility
+allude	v.	暗指；间接提及	refer indirectly to a concept or work
 alter	v.	改变；改动（结构或分布）	change or modify a property or configuration
 alternate	v.	交替进行（如交替优化）	switch back and forth between two steps
 alternative	n.	替代方案；备选假设	another available option or competing hypothesis
+alternative hypothesis	n.	备择假设	statistical claim asserting a real effect or difference
+amass	v.	积累；汇集	gather a large quantity of data or evidence
 ambient	adj.	环境的；周围背景的	relating to surrounding background conditions
 ambiguity	n.	歧义性；多种可能解释的不确定性	uncertainty caused by multiple possible interpretations
 ambiguous	adj.	有歧义的；含糊不清的	open to more than one interpretation
+ambitious	adj.	宏大的；有野心的	requiring substantial effort or pushing current boundaries
 ameliorate	v.	改善；缓解不良现象	make an unsatisfactory condition better
+amenable	adj.	易于……的；适合（某种分析或处理）的	well suited or responsive to a particular method or treatment
 amend	v.	修订；修正（方案或协议）	modify formally to correct or improve
 amortized	adj.	均摊的；按多次操作平均分摊成本的	averaged in cost over a sequence of operations
+ample	adj.	充足的；宽裕的	more than enough in size, amount, or capacity
 amplify	v.	放大（信号、噪声或偏差）	increase the magnitude of a signal, noise, or bias
 amplitude	n.	振幅；幅值	maximum extent of a vibration or signal wave
 analog	adj.	模拟的；连续信号的	continuous-signal representation as opposed to digital
 analogous	adj.	类似的；可类比的	comparable in structure or function to another case
 analogy	n.	类比；相似关系	comparison showing structural similarity between two domains
+analysis	n.	分析；解析	detailed examination of elements, data, or proofs
+analytic	adj.	解析的；分析的	expressible in closed mathematical form or using formal analysis
 analytical	adj.	解析的；分析性的	obtained via exact mathematical reasoning rather than numerical approximation
 analyze	v.	分析；拆解检验数据与机理	examine methodically to uncover patterns or causes
 anatomy	n.	解剖结构；内部构造剖析	internal structural makeup of an organism or system
@@ -99,6 +117,7 @@ annotation	n.	标注；数据标签	metadata or labels assigned to data samples
 annual	adj.	年度的；按年统计的	occurring or measured once per year
 anomalous	adj.	异常的；偏离正常规律的	deviating markedly from expected patterns
 anomaly	n.	异常；偏离正常分布的样本	observation that deviates markedly from expected behavior
+anonymous	adj.	匿名的	with identifying information removed or withheld
 ANOVA	abbr.	方差分析（Analysis of Variance）	statistical test comparing means across multiple groups
 antecedent	n.	前件；先行词；先决条件	preceding event, condition, or referenced noun
 anticipate	v.	预期；预见（潜在问题或趋势）	expect or foresee a future behavior or challenge
@@ -114,10 +133,12 @@ appendix	n.	附录；论文正文后的补充材料	supplementary section at the
 appertain	v.	属于；与……直接相关	relate directly or belong to a subject
 appliance	n.	器具；专用设备	device designed for a specific function
 applicable	adj.	适用的；可应用于某场景的	relevant and usable in a given context
+application	n.	应用；应用场景	practical use of a theory or system
 apply	v.	应用；适用于	put a method into use or hold true for a case
 apportion	v.	按比例分摊（误差或预算）	divide and assign proportionally
 appraise	v.	评定；审慎评估价值或质量	assess the worth, validity, or quality of something
 appreciable	adj.	可观的；明显可察觉的	large enough to be clearly noticed or measured
+appreciate	v.	理解；重视；增值	recognize the significance or subtlety of
 approach	n.	方法；途径；v. 逼近	method for solving a problem, or to move close to a limit
 appropriate	adj.	恰当的；合适的	suitable for a specific purpose or context
 approximate	v.	近似；逼近精确解	estimate closely when an exact value is hard to compute
@@ -132,13 +153,16 @@ archive	n.	归档库；文献库	long-term repository preserving records or pape
 arduous	adj.	艰巨的；耗费精力的	requiring sustained effort and difficulty
 arena	n.	评测擂台；研究领域	benchmark comparison space or domain of activity
 argue	v.	论证；主张某学术观点	present reasons and evidence supporting a thesis
+argument	n.	论点；论证；参数（函数自变量）	reasoned claim, or an input passed to a function
 arise	v.	产生；浮现（问题或现象）	emerge or occur as a result of conditions
 arithmetic	n.	算术运算	basic numerical operations such as addition and multiplication
+arrange	v.	排列；安排	place in a structured order or configuration
 array	n.	数组；阵列	ordered indexed collection of elements
 articulate	v.	清晰阐述；明确表达	express an idea or distinction clearly
 artifact	n.	伪影；人工产物；构建产物	unintended distortion in data/images or a produced build output
 artificial	adj.	人工的；非自然生成的	made by humans or synthesized algorithmically
 as opposed to	phr.	与……相对；而不是	in contrast with another option or phenomenon
+ascertain	v.	查明；确切了解	find out with certainty through investigation
 ascribe	v.	归因于	attribute an effect to a specific cause
 aspect	n.	方面；维度；特征角度	particular part, dimension, or feature of a subject
 assay	n.	测定；生物/化学检测试验	analytical procedure to measure the presence or activity of a substance
@@ -146,9 +170,12 @@ assemble	v.	组装；汇聚（数据集或系统）	bring components together in
 assert	v.	断言；主张（某结论成立）	state a claim or programmatic invariant with confidence
 assertion	n.	断言；明确声明的命题或校验	statement claimed true or runtime invariant check
 assess	v.	评估；评定性能或质量	evaluate the quality, accuracy, or impact of something
+assessment	n.	评估；评定	systematic evaluation of quality or performance
 asset	n.	资产；发布包产物	valuable resource or published release file
 assign	v.	分配；赋值；指派类别	allocate a value, label, or role to an item
+assignment	n.	分配；指派；赋值	mapping items to clusters, groups, or values
 assimilate	v.	同化；融合吸收新观测数据	incorporate new observations into a model or state
+assist	v.	协助；辅助	help carry out a task or calculation
 associate	v.	关联；与……相关联	connect conceptually or statistically
 assume	v.	假定；假设（前提条件）	take as given for analysis or derivation
 assumption	n.	假设；理论成立的前提条件	premise taken as true for analysis or modeling
@@ -166,14 +193,20 @@ atomic	adj.	原子的；不可分割执行的	indivisible operation that complet
 attach	v.	附加；附着（标签或元数据）	connect or append metadata to an entity
 attack	n.	攻击（如对抗攻击、安全攻击）	deliberate attempt to compromise or fool a system
 attain	v.	达到；取得（指标或上界）	achieve a specific level, bound, or performance metric
+attainable	adj.	可达到的；可实现的	possible to achieve under given constraints
 attempt	n.	尝试；v. 试图解决	effort to achieve a goal or solve a problem
 attend	v.	关注（注意力机制聚焦于某位置）	assign attention weight to specific tokens or regions
 attention	n.	注意力机制；按相关性加权聚合信息	neural mechanism weighting input elements by relevance
+attention mechanism	n.	注意力机制	weighting representations dynamically by learned relevance scores
+attentive	adj.	专注的；带注意力机制的	paying close focus or using attention weights
 attenuate	v.	衰减；减弱信号或梯度强度	reduce the strength, amplitude, or magnitude of a signal
+attenuation	n.	衰减；减弱	gradual reduction in signal intensity or effect size
 attest	v.	证明；印证某结论	provide clear evidence of truth
 attractor	n.	吸引子（动力系统趋向的稳定集合）	state set toward which a dynamical system evolves
+attributable	adj.	可归因于……的	capable of being explained as caused by a specific factor
 attribute	v.	归因于；n. 属性特征	ascribe an effect to a cause, or a property of an entity
 attrition	n.	样本流失；受试者退出	gradual loss of participants or samples over a study
+atypical	adj.	非典型的；反常的	not representative of a type or group
 AUC	abbr.	曲线下面积（Area Under Curve）	area under a performance curve such as ROC
 auditable	adj.	可审计的；过程可追溯核查的	verifiable through transparent logs and records
 augment	v.	增强；扩充（数据集或特征）	increase or enrich data or capability by adding variations
@@ -182,14 +215,17 @@ authentic	adj.	真实的；经核验非伪造的	genuine and verified rather tha
 authoritative	adj.	权威的；作为唯一真值来源的	serving as the trusted primary source of truth
 autocorrelation	n.	自相关；序列与其滞后项的相关性	correlation of a signal or series with a delayed copy of itself
 automate	v.	自动化；由程序自动执行	execute a workflow automatically without manual intervention
+automated	adj.	自动化的	operated by machines or software without manual intervention
 autonomous	adj.	自主的；独立决策运行的	operating independently without continuous human control
 autoregressive	adj.	自回归的；基于前序输出逐步预测下一项的	predicting each step conditioned on previously generated outputs
 auxiliary	adj.	辅助的（如辅助损失或辅助任务）	providing supplementary support to a primary task or objective
 avail	n.	效用（to no avail 徒劳无功）	use or benefit in achieving an aim
+availability	n.	可用性；可获得性	presence and accessibility of data, code, or service
 available	adj.	可用的；可获取的	accessible and ready for use
 avenue	n.	研究方向；可行路径	promising direction for future research or action
 average	n.	平均值；v. 求平均	arithmetic mean or typical value
 avert	v.	避免；防止（故障或退化）	prevent an undesirable event from occurring
+avoid	v.	避免；规避	keep away from or prevent from occurring
 aware	adj.	感知的（如上下文感知 context-aware）	explicitly incorporating information about a factor
 axiomatic	adj.	公理化的；基于基本公理推导的	founded on self-evident or assumed formal axioms
 axis	n.	坐标轴；维度（复数 axes）	reference line in a coordinate system or chart
@@ -200,6 +236,7 @@ backpropagation	n.	反向传播；利用链式法则计算梯度	algorithm compu
 backup	n.	备份；兜底方案	copy of data for recovery or fallback mechanism
 backward	adj.	反向的（如反向传播）	moving in reverse order from output to input
 balance	n.	平衡；均衡（如类别平衡）	even distribution or trade-off equilibrium
+balanced	adj.	均衡的；平衡的	having classes or factors in fair proportion
 band	n.	频带；置信带	contiguous range of frequencies or confidence bounds
 bandwidth	n.	带宽；数据传输速率上限或核宽度	maximum data transfer rate or smoothing scale of a kernel
 bar	n.	柱状图条；误差棒（error bar）	rectangular chart element or uncertainty interval marker
@@ -207,16 +244,24 @@ bare	adj.	裸的；未经修饰或包装的	minimal without additional layers or
 barrier	n.	壁垒；势垒；门槛	obstacle limiting adoption, entry, or physical transition
 base	n.	基底；基数；基础版本	foundational reference, logarithm base, or starting model
 baseline	n.	基线方法；用于对比的参照模型	reference method or score used to measure improvement
+basic	adj.	基本的；基础的	forming an essential starting point
 basis	n.	基（线性空间的一组基向量）；依据	linearly independent spanning set or foundational rationale
 batch	n.	批次；单次前向/更新处理的样本组	group of samples processed together in one training step
+batch normalization	n.	批归一化	normalizing activations across a mini-batch during training
 batching	n.	批处理；合并请求以提高吞吐	grouping multiple requests or samples for efficient execution
 bayesian	adj.	贝叶斯的；基于先验与似然更新后验的	updating probability beliefs using prior knowledge and observed data
+bear	v.	承受；具有；与……有关	carry, support, or have relevance to
 bearing	n.	关联性；影响（have a bearing on）	relevance or direct influence on a matter
+become	v.	变得；成为	begin to be or transition into a state
+begin	v.	开始；着手	initiate a process, proof, or stage
+behave	v.	表现；运行	act or respond in a particular way under conditions
 behavior	n.	行为；系统运行表现	observable response or dynamics of a system or model
+behavioral	adj.	行为的；行为学层面的	relating to observable actions or responses
 belief	n.	信念（贝叶斯概率状态）	probabilistic state representing degree of certainty
 bellwether	n.	风向标；先行指标	leading indicator predicting broader trends
 belong	v.	属于（某集合或类别）	be a member of a set or category
 benchmark	n.	基准测试；评测集	standardized dataset or test suite used to compare methods
+benchmarking	n.	基准评测	measuring and comparing systems against standardized tasks
 beneath	prep.	在……之下；深藏于表面之下	underneath or underlying a surface observation
 beneficial	adj.	有益的；带来正向提升的	producing a favorable or helpful effect
 benefit	n.	收益；优势；v. 受益于	advantage or measurable gain
@@ -233,20 +278,24 @@ bifurcation	n.	分岔；动力系统参数变化引起的定性突变	qualitativ
 bijective	adj.	双射的；一一对应的	mapping elements one-to-one and onto between two sets
 bilateral	adj.	双边的；双向对称的	involving two sides equally or acting on both sides
 billion	n.	十亿（常用于参数规模，如 7B）	one thousand million, commonly denoting parameter scale
+bimodal	adj.	双峰的；双模态的	having two modes or combining two modalities
 bin	n.	分箱；直方图区间	discrete interval used to group continuous values
 binary	adj.	二元的；二进制的；二分类的	having two states, classes, or values
 bind	v.	绑定；结合（分子结合或变量绑定）	attach chemically or associate a symbol with a value
 bioinformatics	n.	生物信息学	computational analysis of biological and genomic data
+biological	adj.	生物的；生物学的	relating to living organisms and life processes
 biomarker	n.	生物标志物	measurable biological indicator of a physiological state
 bipartite	adj.	二分的（如二分图）	graph whose vertices partition into two disjoint sets
 bit	n.	比特；二进制位	basic unit of digital information (0 or 1)
 black-box	adj.	黑盒的（仅可见输入输出、不可见内部）	observable only via inputs and outputs without internal access
+blank	adj.	空白的；未填充的	empty or lacking content
 blanket	adj.	一刀切的；笼统覆盖全部的	applying broadly without accounting for specific exceptions
 blend	v.	混合；融合（模型或视觉层）	combine smoothly into a unified output
 BLEU	abbr.	双语评估替补指标（机器翻译评测）	n-gram precision metric for evaluating machine translation
 blind	adj.	盲测的；遮蔽信息的	conducted without participants knowing group assignments
 block	n.	块；残差块；v. 阻塞	modular unit of layers/data, or to stall execution
 blur	n.	模糊；v. 淡化边界	loss of sharpness or indistinct boundary
+bold	adj.	粗体的；大胆的	formatted in heavy typeface, or taking a strong stance
 bolster	v.	加强；有力支撑（论点或性能）	strengthen or reinforce an argument or result
 bond	n.	化学键；绑定关系	force holding atoms together or strong link
 boolean	adj.	布尔型的（真/假二值）	taking only true or false values
@@ -267,12 +316,16 @@ brief	adj.	简短的；精炼的	concise and short in length
 brittle	adj.	脆弱的；稍有扰动即失效的	failing abruptly under small shifts or edge cases
 broad	adj.	宽泛的；广泛的	covering a wide range of cases or domains
 broadcast	v.	广播（张量维度扩展或事件群发）	expand array shapes automatically or send an event to all listeners
+broaden	v.	拓宽；扩展	widen the scope, applicability, or coverage of
 brute-force	adj.	暴力穷举的	solving a problem by exhaustively checking all candidates
+budget	n.	预算（算力/时间/标注成本）	fixed limit on compute, time, queries, or funding
 buffer	n.	缓冲区；缓冲空间	temporary memory area holding data during transfer
 bug	n.	程序缺陷；故障	flaw in code causing incorrect or unintended behavior
+build	v.	构建；建立	construct a system, model, or theoretical argument
 bulk	n.	主体；大部分	majority or large-volume portion
 bundle	n.	打包产物；随包附带	packaged distribution combining app binary and assets
 burden	n.	负担；额外开销	heavy computational, memory, or cognitive cost
+burgeoning	adj.	蓬勃发展的；迅速增长的	growing or expanding rapidly
 burst	n.	突发流量；集中出现	short period of intense activity or high rate
 by contradiction	phr.	用反证法	proving a claim by showing its negation leads to an impossibility
 by induction	phr.	用数学归纳法	proving a property for all integers via base case and inductive step
@@ -284,31 +337,39 @@ byproduct	n.	副产物；连带结果	secondary outcome produced alongside a mai
 byte	n.	字节（8 比特）	unit of digital storage consisting of 8 bits
 cache	n.	缓存；高速临时存储层	fast temporary store keeping frequently accessed results
 cadence	n.	节奏；发布或采样频率	regular rhythm or interval of releases or measurements
+calculate	v.	计算；推算	determine mathematically from given inputs
 calculus	n.	微积分；演算体系	mathematical study of continuous change or formal logic system
 calibrate	v.	校准；使预测概率与真实频率一致	adjust a model or instrument so outputs match true probabilities or scales
 calibration	n.	校准；置信度与准确率的匹配程度	alignment between predicted confidence and empirical accuracy
 call	n.	调用（API 调用或函数调用）	invocation of a function, system API, or remote endpoint
 calm	adj.	平稳的；无剧烈波动的	steady without erratic oscillations
+cancel	v.	抵消；取消	neutralize an opposite effect or terminate an operation
 cancer	n.	癌症；恶性肿瘤	disease characterized by uncontrolled cell proliferation
 candidate	n.	候选者；备选项	possible solution, token, or hypothesis under evaluation
 canonical	adj.	规范的；标准的；典范的	standard, accepted, or uniquely normalized form
 cap	n.	上限；v. 封顶限制	upper limit placed on a value, budget, or rate
 capability	n.	能力；权限清单	functional ability or explicit security permission grant
+capable	adj.	有能力的；胜任的	having the capacity to perform a given task
 capacity	n.	容量；模型表达复杂函数的能力	ability of a model to fit diverse functions or store information
 capture	v.	捕获；采集（选区文本、信号或特征）	record or extract text, signals, or patterns accurately
 carbon	n.	碳；碳排放	chemical element central to organic compounds and climate metrics
+cardinal	adj.	基数的；最主要的	denoting count size, or of foremost importance
 cardinality	n.	基数；集合中元素的数量	number of elements in a set
 careful	adj.	审慎的；严谨细致的	executed with precision and attention to edge cases
 carry	v.	携带；传递（信息或误差）	transport or preserve a property through stages
 cascade	n.	级联；多阶段串联处理流程	sequence of stages where each output feeds the next
 case study	phr.	案例研究；典型样本深度剖析	detailed qualitative examination of specific representative examples
+cast	v.	转化（问题表述）；类型转换	formulate a problem in a different framework or convert types
 catalysis	n.	催化作用	acceleration of a chemical reaction by a catalyst
 catalyst	n.	催化剂；促成变化的因素	substance or factor that speeds up a reaction or process
+catalyze	v.	催化；加速促成	accelerate a reaction or major shift in a field
 catastrophic	adj.	灾难性的（如灾难性遗忘）	causing severe, sudden loss of prior capability or stability
 categorical	adj.	分类的；离散类别的	taking values from a finite set of unordered categories
+categorize	v.	分类；归类	place items into well-defined classes
 category	n.	类别；范畴	class or division of items sharing common traits
 causal	adj.	因果的；只依赖过去而不依赖未来的	relating cause to effect, or depending only on past inputs
 causality	n.	因果关系	relationship where one event or variable directly influences another
+cause	v.	导致；引起	directly bring about an effect or outcome
 caution	n.	谨慎；警示	careful restraint to avoid overclaiming or errors
 cautious	adj.	审慎的；保守克制的	careful to avoid overstated claims or risky assumptions
 caveat	n.	注意事项；前提警示	warning or qualification limiting how a result should be interpreted
@@ -323,10 +384,13 @@ center	n.	中心；v. 中心化（减去均值）	middle point, or to shift data
 central	adj.	核心的；中心的（如中心极限定理）	of primary importance or located at the center
 centroid	n.	质心；簇中心	mean position of all points in a cluster or shape
 century	n.	世纪	period of one hundred years
+certain	adj.	确定的；某些	known without doubt, or referring to specific unspecified items
 certainty	n.	确定性；确信度	state of being completely free from doubt
 ceteris paribus	adv.	在其他条件不变的情况下	holding all other influencing variables constant
+cf.	abbr.	参见；对照比较	compare with; directing the reader to a related source
 chain	n.	链（如链式法则、思维链）	linked sequence of steps, rules, or dependencies
 challenge	n.	挑战；难题；v. 质疑	difficult obstacle or empirical test questioning a claim
+challenging	adj.	具有挑战性的	difficult and demanding novel solutions
 chamber	n.	腔室；实验舱	enclosed space for controlled physical experiments
 channel	n.	通道（图像通道或通信信道）	feature plane in an image tensor or transmission medium
 chaos	n.	混沌（对初始条件极端敏感的确定性系统）	deterministic dynamics highly sensitive to tiny initial differences
@@ -338,8 +402,10 @@ check	v.	核验；检查	verify correctness or compliance with a condition
 checkpoint	n.	检查点；训练中保存的模型权重快照	saved snapshot of model parameters or system state
 chemical	adj.	化学的；n. 化学物质	relating to chemical substances or reactions
 choice	n.	选择；设计决策	selected option among alternatives
+choose	v.	选择；选取	select from available alternatives
 chromatography	n.	色谱法；分离混合物组分的技术	laboratory technique for separating components of a mixture
 chronic	adj.	慢性的；长期持续的	persisting over a long period of time
+chronological	adj.	按时间顺序的	arranged in the order of occurrence in time
 chunk	n.	分块；文本片段	contiguous segment split from a larger document or stream
 circuit	n.	电路；神经回路	closed path of electrical components or neural connections
 circular	adj.	循环的（如循环论证、循环引用）	looping back onto itself without independent grounding
@@ -352,7 +418,11 @@ clarify	v.	澄清；阐明（易误解之处）	make a point or distinction clea
 clarity	n.	清晰度；表述清楚明确	quality of being clear, transparent, and easy to understand
 class	n.	类别；类	category label in classification or object type in code
 classic	adj.	经典的；广为引用的代表性工作	widely recognized foundational work or benchmark
+classical	adj.	经典的；传统的	belonging to established traditional theory prior to modern variants
 classification	n.	分类；将样本划归离散类别	predicting discrete category labels for inputs
+classifier	n.	分类器	model that predicts discrete class labels
+classify	v.	分类；归类	assign inputs to discrete target categories
+clause	n.	从句；子句（逻辑合取项）	grammatical unit or disjunction of literals in logic
 clean	adj.	干净的；无噪声或无污染的	free of corrupted samples, noise, or side effects
 clear	adj.	清晰的；明确的	unambiguous and easy to interpret
 clinical	adj.	临床的（涉及真实患者的医学研究）	relating to medical observation and treatment of patients
@@ -364,12 +434,14 @@ closure	n.	闭包；闭合性	mathematical completeness under an operation or ca
 cloud	n.	云端；点云（point cloud）	remote hosted compute infrastructure or 3D point set
 clue	n.	线索；辅助判别信号	hint or weak signal aiding inference
 cluster	n.	聚类；簇；v. 聚类分组	group of similar data points or the act of grouping them
+clustering	n.	聚类（无监督分组）	partitioning data into coherent groups without labels
 coalesce	v.	合并；聚结为一体	merge multiple smaller items or writes into one
 coarse	adj.	粗糙的；粗分辨率的	low-detail or broad-scale
 coarse-grained	adj.	粗粒度的；高层级概括的	operating at a broad or low-resolution level of detail
 code	n.	代码；编码	program instructions or symbolic encoding
 codebase	n.	代码库	entire collection of source code for a software project
 coefficient	n.	系数；权重因子	numerical factor multiplying a variable or term
+coexist	v.	共存；并存	exist simultaneously within the same system or regime
 cognitive	adj.	认知的（涉及记忆、注意与思维）	relating to mental processes of perception, memory, and reasoning
 coherence	n.	连贯性；相干性	logical consistency in text or phase correlation in waves
 coherent	adj.	连贯的；一致的；相干的	logically connected, consistent, or phase-aligned
@@ -377,11 +449,14 @@ cohort	n.	队列；具有共同特征的受试群体	group of subjects sharing a
 coincide	v.	重合；同时发生	occur at the same point or match identically
 cold start	phr.	冷启动（无历史数据时的初始阶段）	initial state before caches warm up or user history exists
 collaborate	v.	协作；合作研究	work jointly toward a shared objective
+collaboration	n.	合作；协同	joint effort across researchers or agents
 collaborative	adj.	协同的；协作的	involving joint effort among multiple agents, users, or models
 collapse	n.	坍缩（如模式坍缩、表示坍缩）	degeneration where diverse inputs map to nearly identical outputs
 collect	v.	采集；收集（语料、词条或样本）	gather observations, words, or data systematically
 collection	n.	集合；语料集	grouped set of items or records
 collective	adj.	集体的；群体涌现的	arising from a group acting together
+collide	v.	碰撞；冲突（如哈希冲突）	map distinct inputs to the same slot or impact physically
+collinear	adj.	共线的（特征高度线性相关）	lying on the same line or linearly dependent in regression
 collinearity	n.	共线性；自变量高度线性相关	strong linear correlation between predictor variables
 collision	n.	冲突（如哈希冲突、快捷键冲突）	two distinct inputs mapping to the same key or slot
 column	n.	列；双栏排版中的一栏	vertical field in a table or vertical text block on a page
@@ -389,48 +464,67 @@ combination	n.	组合；联合搭配	merged selection of multiple elements
 combinatorial	adj.	组合的；随组合数快速增长的	involving discrete combinations or arrangements of elements
 combine	v.	结合；合并	join multiple elements or signals together
 command	n.	指令；命令	action invoked via CLI, keyboard, or IPC
+commence	v.	开始；启动	begin a procedure or experiment
 commensurate	adj.	相称的；与……成比例的	corresponding in size, scale, or degree
 comment	n.	评注；代码注释	explanatory note or critical remark
+commentary	n.	评述；评论	critical discussion accompanying a study or result
 commercial	adj.	商业的；闭源收费的	intended for commercial sale or paid licensing
 commit	v.	提交（Git 提交或数据库事务提交）	finalize and record a transaction or code change
+commitment	n.	承诺；密码学承诺	binding pledge or cryptographic hide-and-verify scheme
 common	adj.	常见的；共有的	occurring frequently or shared across cases
 communicate	v.	通信；传递信息	exchange data or messages between components
+community	n.	社区；学术共同体；图社团	group of researchers or densely connected graph subgraph
 compact	adj.	紧凑的；轻量小巧的	occupying minimal space, parameters, or visual footprint
 companion	n.	伴侣工具；辅助应用	lightweight sidekick tool supporting a primary workflow
 comparable	adj.	可比的；性能相当的	similar enough to be meaningfully compared or nearly equal
+comparative	adj.	比较的；相对的	evaluated by comparing across alternatives or conditions
 compare	v.	比较；对照评测	examine similarities and differences across methods
 comparison	n.	对比实验；对照	evaluation pitting methods against one another
 compartment	n.	隔室；独立分区	isolated section in a biological or dynamical model
+compatibility	n.	兼容性	ability of systems or versions to work together seamlessly
 compatible	adj.	兼容的；可共存协作的	able to work together without conflict
 compel	v.	迫使；驱动	force or strongly motivate an action
 compelling	adj.	令人信服的；极具说服力的	evoking strong conviction through clear evidence
 compensate	v.	补偿；抵消误差或不足	offset a loss, bias, or deficiency
+compensation	n.	补偿；抵消	adjustment counterbalancing an error or loss
+compete	v.	竞争；媲美	vie for resources or match rival performance
+competence	n.	能力；胜任度	demonstrated proficiency in a domain or task
+competition	n.	竞赛；竞争	benchmark contest or rivalry among entities
 competitive	adj.	有竞争力的；与主流强基线相当的	performing on par with or better than strong existing methods
 compile	v.	编译；将源码或规则转为可执行形式	translate source code or specifications into executable output
 complement	v.	互补；补充完善	add to another component in a way that improves the whole
 complementary	adj.	互补的；相辅相成的	combining to enhance or complete each other
 complete	adj.	完备的；完整的	containing all required elements without omission
+completeness	n.	完备性；完整性	property of covering every valid case or provable truth
 complex	adj.	复杂的；复数的	composed of intricate interacting parts, or having real and imaginary components
 complexity	n.	复杂度（时间/空间复杂度）	resource requirement of an algorithm as input size grows
+compliance	n.	合规性；顺从度	adherence to standards, protocols, or regulations
+compliant	adj.	合规的；符合标准的	meeting required specifications or policies
 complicate	v.	使复杂化	add difficulty or confounding factors
 comply	v.	遵守（规范或协议）	act in accordance with a standard or license
 component	n.	组件；分量（如主成分）	distinct part of a system, model, or decomposed vector
 compose	v.	组合；复合（函数复合）	form a whole by combining or chaining parts
 composite	adj.	复合的；由多部分组合而成的	made up of multiple distinct parts or functions
+composition	n.	组合；成分；复合	makeup of elements or chaining of functions
 compound	n.	化合物；复合词；v. 叠加放大	substance of bonded elements, or to intensify cumulatively
 comprehend	v.	理解；读懂	grasp the meaning or structure of something
 comprehension	n.	阅读理解；领会	ability to understand written text or concepts
 comprehensive	adj.	全面的；详尽覆盖的	covering all or nearly all relevant aspects
 compress	v.	压缩	reduce size or bit representation
 compression	n.	压缩；降低模型体积或数据比特数	reducing storage size or bit rate while preserving information
+comprise	v.	包含；由……组成	consist of or include as constituent parts
 compromise	n.	折中；v. 损害（安全性或精度）	middle-ground trade-off, or to weaken security/quality
 computation	n.	计算；运算开销	mathematical calculation or execution of algorithmic steps
+computational	adj.	计算的；计算量相关的	relating to computation, algorithms, or compute cost
 compute	v.	计算；n. 算力	evaluate mathematically, or computational resources
 concatenate	v.	拼接；将向量或序列首尾相连	join tensors, strings, or sequences end-to-end
+concatenation	n.	拼接	joining sequences or vectors end-to-end
 concave	adj.	凹的（凹函数）	curving inward so any chord lies on or below the graph
 conceal	v.	隐藏；掩盖	keep hidden from observation
+concede	v.	承认（局限或对方观点）	acknowledge a limitation or valid counterpoint
 conceive	v.	构想；提出初步思路	form or devise an idea or plan
 concentrate	v.	集中；浓缩	focus tightly on a region or increase concentration
+concentration	n.	浓度；集中（如测度集中不等式）	amount per unit volume, or clustering tightly around a mean
 concept	n.	概念	abstract idea or mental category
 conceptual	adj.	概念层面的；思想框架上的	relating to high-level ideas rather than implementation details
 concern	n.	关切；潜在顾虑	issue or risk requiring attention
@@ -438,68 +532,95 @@ concise	adj.	简洁的；精炼的	expressing much information in few words
 conclude	v.	得出结论；结束	reach a judgment supported by evidence
 conclusion	n.	结论；论文总结段	final judgment or closing summary of a paper
 conclusive	adj.	决定性的；确凿无疑的	serving to settle an issue or prove a claim decisively
+concomitant	adj.	伴随的；同时发生的	occurring alongside or naturally accompanying another event
 concrete	adj.	具体的；可落地的	specific, tangible, and actionable rather than abstract
+concur	v.	一致同意；同时发生	agree with prior findings or happen together
+concurrence	n.	同时发生；一致同意	agreement or simultaneous occurrence
 concurrency	n.	并发；多任务交错推进执行	managing multiple overlapping tasks at once
 concurrent	adj.	并发的；同时发生的	happening or executing during overlapping time intervals
 condense	v.	浓缩；精简	compress into a denser or shorter form
 condition	n.	条件；状态；v. 以……为条件	prerequisite, state, or to condition a probability distribution
 conditional	adj.	条件的（如条件概率）	dependent on one or more specified events or variables
+conditioning	n.	条件化；条件数性质	restricting a model on side inputs, or numerical sensitivity
+conducive	adj.	有助于……的；有利的	making a desired outcome likely or easier
 conduct	v.	开展（实验或调研）；导电	carry out a study, or transmit electricity/heat
 conductivity	n.	电导率；导热率	measure of a material's ability to conduct electricity or heat
 cone	n.	锥（如凸锥）	geometric set closed under positive scalar multiplication
 confer	v.	赋予（优势或性质）	grant or bestow a benefit or property
 confidence	n.	置信度；信心水平	model certainty or statistical reliability level
 confidence interval	phr.	置信区间；参数真实值的区间估计	range of values likely to contain an unknown population parameter
+confident	adj.	确信的；高置信度的	having high certainty or probability estimate
 configuration	n.	配置；参数组合设置	arrangement of parameters, components, or system settings
 configure	v.	配置；设定参数	set up options, endpoints, or parameters
 confine	v.	局限在；限定于某范围	restrict strictly within bounds
 confirm	v.	证实；确认	verify that a hypothesis or observation holds
+confirmation	n.	证实；确认	verification supporting a hypothesis
+conflate	v.	混淆；混为一谈	erroneously merge two distinct concepts into one
 conflict	n.	冲突（如快捷键冲突、合并冲突）	incompatibility between two bindings, edits, or claims
+conflicting	adj.	相互冲突的；矛盾的	incompatible or pulling in opposite directions
 conform	v.	符合（格式、协议或标准）	comply with a schema, protocol, or specification
+confound	v.	混淆（因果变量）；使困惑	mix effects of extraneous variables with the variable of interest
 confounder	n.	混杂变量；同时影响自变量与因变量的干扰因素	uncontrolled variable correlated with both treatment and outcome
 confounding	adj.	混杂的；造成伪相关的	distorting an apparent causal relationship via a third variable
 confront	v.	直面；面对（难题或质疑）	face and deal directly with a challenge
 confuse	v.	混淆（如混淆矩阵）	mistake one class or concept for another
 confusion matrix	phr.	混淆矩阵（展示各类预测与真实标签对照）	table summarizing true versus predicted class counts
 congest	v.	拥塞（网络或队列拥堵）	become overloaded with traffic or pending tasks
+congestion	n.	拥塞（网络或交通）	overload causing queuing delays and packet drops
 congruent	adj.	全等的；同余的；一致的	matching in shape, remainder, or agreement
 conjecture	n.	猜想；尚未严格证明的数学命题	proposition believed true on incomplete evidence without formal proof
 conjugate	adj.	共轭的（如共轭先验、共轭梯度）	paired mathematically so operations simplify cleanly
+conjunction	n.	合取（逻辑与）；结合	logical AND operation or simultaneous occurrence
 connect	v.	连接；建立关联	link components, nodes, or concepts
+connection	n.	连接；关联	link between layers, nodes, or concepts
 connectivity	n.	连通性（图论或网络连通度）	degree to which nodes or endpoints can reach one another
 connotation	n.	隐含意味；引申义	implied secondary meaning beyond a literal definition
 consecutive	adj.	连续的；相继的	following immediately one after another without gap
 consensus	n.	共识；分布式一致性	general agreement or protocol ensuring nodes agree on state
 consequence	n.	后果；推论	result or logical implication of an action or premise
+consequent	adj.	随之发生的；结果的	following as a direct result or logical conclusion
+conservation	n.	守恒（定律）；保护	invariance of a physical quantity across time
 conservative	adj.	保守的；偏谨慎的估计或策略	cautious, avoiding overstatement or aggressive updates
 conserve	v.	守恒；节省（资源）	keep a physical quantity constant or minimize usage
 consider	v.	考虑；将……纳入分析	take into account when reasoning or modeling
 considerable	adj.	相当大的；显著可观的	notably large in size, amount, or impact
+considerably	adv.	相当大地；显著地	by a notably large amount
+consideration	n.	考量；注意事项	factor taken into account when designing or evaluating
 consist	v.	由……组成	be composed of specified elements
 consistency	n.	一致性；统计相合性	agreement across runs or convergence to truth as sample size grows
 consistent	adj.	一致的；相合的	free from contradiction or converging to the true parameter
 consolidate	v.	整合；巩固（知识或模块）	combine multiple parts into a unified and stronger whole
 conspicuous	adj.	显眼的；一眼可见的	clearly visible and attracting immediate notice
 constant	n.	常数；adj. 恒定的	fixed value that does not vary with input
+constituent	adj.	组成的；成分的	serving as a building block of a larger whole
 constitute	v.	构成；组成	form or make up a whole
 constrain	v.	约束；限制搜索或优化空间	restrict solutions to satisfy specified conditions
+constrained	adj.	受约束的	restricted by explicit bounds or conditions
 constraint	n.	约束条件	condition that a valid solution must satisfy
 construct	n.	构念；构造；v. 构建	theoretical concept or built object; to build systematically
+construction	n.	构造；构建；结构	systematic building of a proof, model, or dataset
+constructive	adj.	构造性的；建设性的	providing an explicit method or helpful improvement
+consult	v.	查阅；咨询	look up a reference or seek expert input
 consume	v.	消耗（内存、时间或 Token）	use up compute, memory, tokens, or quota
 contact	n.	接触；联系方式	physical touch or communication point
 contain	v.	包含；控制（风险扩散）	hold within or keep a problem bounded
 contaminate	v.	污染（如评测集被训练语料污染）	corrupt a benchmark or sample with unwanted overlap
+contamination	n.	污染；数据泄漏	unintended presence of test data inside training corpora
 contemplate	v.	审慎考量	think carefully about a design choice
 contemporary	adj.	当代的；同期的	belonging to the same or current time period
 contend	v.	主张；竞争	assert in argument or compete with alternatives
 content	n.	内容；含量	information inside a document or proportion of a substance
+contention	n.	争用（资源竞争）；论点	competition for shared locks/bandwidth, or an asserted point
+contest	v.	质疑；争辩	dispute the validity of a claim or conclusion
 context	n.	上下文；语境	surrounding text or conditions determining meaning
 contextual	adj.	语境化的；依赖上下文的	varying according to surrounding sentence or domain context
 contiguous	adj.	连续的（如内存连续块）	sharing a common border or stored sequentially without gaps
 contingency	n.	列联（如列联表）；应急预案	dependence on a chance event or fallback plan
+contingent	adj.	视情况而定的；依存于……的	dependent on uncertain future conditions
 continue	v.	延续；继续执行	persist or proceed without stopping
 continuity	n.	连续性	unbroken smoothness across inputs or time
 continuous	adj.	连续的；无间断的	unbroken over a real-valued interval
+continuum	n.	连续统；连续光谱	continuous sequence without sharp boundaries
 contour	n.	等高线；轮廓线	curve connecting points of equal value or shape outline
 contract	n.	契约（接口规范）；v. 收缩	interface specification, or to shrink in length/distance
 contradict	v.	与……矛盾；反驳	assert the opposite of or conflict with a statement
@@ -508,90 +629,125 @@ contrary	adj.	相反的（on the contrary 恰恰相反）	opposite in direction 
 contrast	n.	对比；差异；v. 形成对照	comparison highlighting differences between cases
 contrastive	adj.	对比学习的；拉近正样本推远负样本的	learning representations by contrasting positive and negative pairs
 contribute	v.	贡献；促成（结果或性能提升）	help bring about an outcome or add value to a field
+contribution	n.	贡献（论文核心创新点）	novel advance or value added by a study
 control	n.	控制；对照组；v. 控制变量	regulate a system or hold confounding factors fixed
 control group	phr.	对照组；未施加干预的基准组	baseline group in an experiment that does not receive the treatment
 controversial	adj.	有争议的	subject to ongoing academic disagreement
+convenient	adj.	便捷的；方便的	easy to use or mathematically tidy
 convention	n.	惯例；命名约定	widely accepted standard or practice
 conventional	adj.	传统的；常规的	following established standard approaches
 converge	v.	收敛；逐步逼近稳定解	approach a fixed limit or stable solution over iterations
 convergence	n.	收敛；收敛性	process or property of approaching a stable limit
+convergent	adj.	收敛的；趋同的	tending toward a common limit or agreement
 converse	n.	逆命题；adj. 相反的	reversed logical statement or opposite relation
 conversely	adv.	反过来；相反地	in the reverse direction or opposite case
+conversion	n.	转换；转化率	change of form or fraction of users completing an action
 convert	v.	转换（格式、单位或类型）	change from one format, unit, or representation to another
 convex	adj.	凸的（凸函数/凸优化）	having the property that any chord lies on or above the graph
+convexity	n.	凸性	geometric property ensuring every local minimum is global
 convey	v.	传达（信息或含义）	communicate meaning or intent effectively
+convince	v.	使信服	persuade through strong evidence or reasoning
 convincing	adj.	有说服力的	persuasive based on solid evidence
+convolution	n.	卷积（滑动核加权求和运算）	sliding-kernel weighted sum operation over signals or feature maps
 convolutional	adj.	卷积的；使用局部滑动滤波器提取特征的	applying sliding local filters across spatial or temporal inputs
+convolve	v.	卷积运算	apply a convolution kernel to an input signal
+cooperative	adj.	合作的；协同的	working together for mutual benefit
 coordinate	n.	坐标；v. 协调协作	positional value in space, or to align multiple agents/tasks
+coordination	n.	协调；协同	alignment of actions across multiple components
 cope	v.	应对；处理（挑战或边界情况）	handle a difficult condition effectively
 copy	v.	复制；n. 副本	duplicate text, files, or data
 core	n.	核心；CPU 核心	central essential part or processor execution core
 corollary	n.	推论（由定理直接推出的结论）	proposition following directly from a proven theorem
 corpus	n.	语料库；大规模文本集合	structured collection of texts used for linguistic or ML study
 correct	adj.	正确的；v. 校正误差	free from error, or to fix an inaccuracy
+correction	n.	校正；修正项	adjustment removing bias or error
 correlate	v.	相关；呈统计关联	have a mutual statistical relationship
+correlated	adj.	相关的	statistically linked in variation
 correlation	n.	相关性；相关系数	measure of statistical association between two variables
 correspond	v.	对应；与……相一致	match or be equivalent in role, position, or value
 correspondence	n.	对应关系；通讯	one-to-one mapping or matching relationship
+corresponding	adj.	相应的；对应的	matching directly in position, role, or value
 corroborate	v.	佐证；用独立证据支持某结论	confirm or support a claim with additional independent evidence
+corrupt	v.	破坏；加噪污染	introduce noise, bit flips, or structural damage into data
+corruption	n.	损坏；噪声扰动	degradation of data via noise, masking, or bit errors
 cost	n.	成本；代价函数	resource expenditure or penalty value
+costly	adj.	昂贵的；高开销的	requiring substantial compute, time, or monetary resources
 CoT	abbr.	思维链（Chain-of-Thought）	prompting technique eliciting step-by-step intermediate reasoning
 count	n.	计数；频次；v. 统计数量	total number of occurrences
+countable	adj.	可数的	able to be placed in one-to-one correspondence with natural numbers
 counter	n.	计数器；v. 反制抵消	variable tracking counts, or to offset an effect
+counteract	v.	抵消；中和	reduce or neutralize an opposing force or bias
 counterbalance	v.	抵消；平衡	offset one force or bias with an opposing one
 counterexample	n.	反例；推翻普遍命题的特例	specific instance that disproves a general claim
 counterfactual	adj.	反事实的；若未发生某干预会怎样的	relating to what would have happened under an alternative condition
 counterintuitive	adj.	反直觉的	contrary to common-sense expectations
 counterpart	n.	对应物；另一体系中的等价组件	equivalent element in another system, domain, or modality
 couple	v.	耦合；成对关联	link two variables or systems together
+coupled	adj.	耦合的；联立的	mutually linked so changes in one affect the other
 coupling	n.	耦合；模块间的相互依赖程度	degree of interdependence between components or variables
 course	n.	进程（in the course of 在……过程中）	progression over time
 covariance	n.	协方差；衡量两随机变量联合变化趋势	measure of how two random variables vary together
+covariant	adj.	协变的	transforming consistently under coordinate or type transformations
 cover	v.	覆盖；涵盖	include or span a set of cases
 coverage	n.	覆盖率；覆盖范围	proportion of cases, vocabulary, or code exercised or included
 craft	v.	精心设计构建	build carefully with attention to detail
 crash	n.	崩溃；异常终止	abrupt unexpected termination of a program
 create	v.	创建；生成	bring a new record, file, or artifact into existence
+credibility	n.	可信度	trustworthiness of evidence or claims
 credible	adj.	可信的；经得起检验的	trustworthy and backed by verifiable evidence
 credit	n.	额度；学术归功；v. 归功于	usage quota or attribution of contribution
 crisis	n.	危机；严重失稳	critical turning point or severe failure
 criteria	n.	标准（criterion 的复数）	standards or metrics used for judgment
 criterion	n.	准则；评判标准（复数 criteria）	principle or metric used to evaluate or decide
 critical	adj.	关键的；临界的；批判性的	decisive, at a phase transition point, or analytically rigorous
+criticism	n.	批评；质疑意见	identification of flaws or limitations
 critique	n.	批判性分析；评审意见	detailed evaluation identifying strengths and flaws
 crop	v.	裁剪（图像或屏幕录屏区域）	trim outer edges to keep a target rectangular region
 cross	adj.	跨……的（如跨平台 cross-platform）	spanning across two or more domains or platforms
+cross-attention	n.	交叉注意力	attending from one sequence's queries to another sequence's keys and values
+cross-domain	adj.	跨域的	spanning or transferring across distinct application domains
 cross-entropy	n.	交叉熵（分类常用损失函数）	loss measuring divergence between true and predicted probability distributions
+cross-lingual	adj.	跨语言的	operating or transferring across different natural languages
 cross-sectional	adj.	横截面研究的（单一时间点采样）	observing different subjects at a single point in time
 cross-validation	n.	交叉验证；分折评估泛化性能	resampling scheme partitioning data into folds to estimate generalization
+crossover	n.	交叉；交点	point where two curves intersect or genetic recombination
 crowd	n.	众包群体	large distributed group of contributors or annotators
 crucial	adj.	至关重要的；决定成败的	of decisive importance to the success of a method
 crude	adj.	粗略的；原始未精修的	rough and approximate rather than refined
 crystal	n.	晶体；清晰透彻的	ordered periodic solid or clear structure
 cue	n.	提示信号；线索	signal guiding attention, perception, or recall
 culminate	v.	最终汇聚达到（顶点或结论）	reach a decisive peak or final outcome
+cultivate	v.	培养；培育	develop systematically over time
 cumulative	adj.	累积的；逐步累加的	increasing by successive additions
 curate	v.	精选整理（数据集或词库）	carefully select, clean, and organize items for quality
+curation	n.	策展整理；精选	careful selection and cleaning of a dataset
 curb	v.	抑制；遏制（增长或偏差）	restrain or keep an undesirable trend under control
 cure	n.	疗法；根治方案	treatment completely resolving a disease or defect
 current	adj.	当前的；n. 电流	happening now, or flow of electric charge
 curriculum learning	phr.	课程学习；按由易到难顺序训练模型	training strategy ordering examples from easy to hard
+curtail	v.	缩减；限制	reduce in extent or impose a restriction on
 curvature	n.	曲率；函数或空间的弯曲程度	measure of how sharply a curve, surface, or loss landscape bends
 curve	n.	曲线（如学习曲线、ROC 曲线）	smoothly plotted relationship between two variables
 custom	adj.	自定义的；定制的	user-specified rather than built-in default
+customize	v.	定制；自定义	modify to fit specific user or task requirements
 cut	v.	削减；切分（如图割）	reduce cost or partition a structure
 cutoff	n.	截断值；截止阈值	threshold beyond which items are excluded
 cycle	n.	周期；环（图论中的回路）	repeating loop of steps or closed path in a graph
+cyclic	adj.	循环的；周期的	repeating in cycles or containing a closed loop
 cytokine	n.	细胞因子；参与免疫信号传导的蛋白	signaling protein regulating immune and inflammatory responses
 DAG	abbr.	有向无环图（Directed Acyclic Graph）	directed graph containing no cycles
 daily	adj.	每日的；日常的	occurring every day
 damage	n.	损伤；破坏	harm or degradation to data, tissue, or performance
 dampen	v.	阻尼衰减；抑制振荡	reduce the amplitude of oscillations or updates
+damping	n.	阻尼（抑制振荡的衰减项）	factor reducing oscillation or step magnitude
+dashboard	n.	仪表盘；监控面板	visual interface summarizing key metrics
 data	n.	数据（复数/不可数）	recorded observations, measurements, or text
 data leakage	phr.	数据泄漏；测试信息意外渗入训练过程	unintended use of test or target information during training
 database	n.	数据库	structured persistent store supporting queries and transactions
+dataset	n.	数据集	curated collection of examples for training or evaluation
 date	n.	日期；迄今（to date）	calendar day or point in time
 de facto	adj.	事实上的；实际通行的	existing in practice even if not formally standardized
+de jure	adj.	法律上的；名义上的	established formally by law or official standard
 de novo	adv.	从头（不依赖模板全新合成或组装）	from scratch without using an existing template
 deadlock	n.	死锁；多进程互相等待资源导致停滞	state where concurrent tasks wait forever for each other's locks
 deal with	phr.	处理；应对	handle or solve a specific issue
@@ -599,9 +755,12 @@ debate	n.	学术争论	ongoing discussion among competing viewpoints
 debug	v.	调试；排查修复故障	locate and fix defects in code
 decade	n.	十年	period of ten years
 decay	n.	衰减（如权重衰减、学习率衰减）	gradual reduction of a quantity or parameter over time
+decentralized	adj.	去中心化的	operating without a single central coordinator
+decidable	adj.	可判定的（存在终止算法）	solvable in finite steps by an algorithm
 decide	v.	决定；判定	make a choice or classification decision
 decimal	adj.	十进制的；小数的	base-ten numeric notation
 decision	n.	决策；判定	choice or classification outcome
+decision boundary	n.	决策边界	hypersurface separating predicted classes in feature space
 declare	v.	声明；宣告	state formally in code, configuration, or text
 decline	n.	下降；衰退	gradual decrease in metric, rate, or quality
 decode	v.	解码；从隐表示生成输出序列	convert encoded representations back into readable output
@@ -617,6 +776,7 @@ deep	adj.	深层的（如深度学习）	having many stacked representation laye
 default	n.	默认值；缺省设置	preset value used unless overridden by the user
 defect	n.	缺陷；瑕疵	imperfection or bug in a system or material
 defend	v.	防御（如对抗防御）；为论点辩护	protect against attack or justify a claim
+defense	n.	防御（对抗样本防御）；答辩	protection against attacks, or formal thesis examination
 defer	v.	推迟；延后执行	postpone an action or phase to a later time
 deficiency	n.	缺陷；不足之处	shortcoming or lack of a necessary property
 deficit	n.	缺口；不足	shortfall relative to a target or requirement
@@ -624,6 +784,8 @@ define	v.	定义；界定	specify exact meaning, boundaries, or notation
 definite	adj.	确定的；正定的（positive definite）	clearly defined or maintaining fixed sign in quadratic form
 definition	n.	定义；释义	statement giving the exact meaning of a term
 deform	v.	形变；扭曲	change shape under stress or transformation
+deformation	n.	形变；变形	change in shape or geometry under stress or mapping
+degeneracy	n.	退化；简并（多态同能量）	collapse to a simpler special case or multiple states sharing a value
 degenerate	adj.	退化的；落入平凡或奇异特例的	collapsing into a trivial, singular, or lower-dimensional case
 degradation	n.	性能退化；质量下降	decline in accuracy, quality, or efficiency
 degrade	v.	退化；性能下降	decline in accuracy, reliability, or quality
@@ -635,6 +797,7 @@ deliberate	adj.	有意的；审慎设计的	done intentionally by design rather 
 delicate	adj.	精细的；敏感易受影响的	requiring careful handling or sensitive to tuning
 delineate	v.	清晰勾勒；界定边界	describe or outline boundaries precisely
 deliver	v.	交付；稳定输出	produce and provide promised functionality or results
+delivery	n.	交付；递送（如药物递送）	transporting a payload or deploying a result
 delta	n.	增量；变化量（Δ）	small difference or change between two states
 demand	n.	需求；资源消耗量	requirement or level of usage
 demarcate	v.	划清界限	clearly separate boundaries between categories
@@ -646,6 +809,7 @@ dense	adj.	稠密的；绝大多数元素非零的	having mostly non-zero entrie
 density	n.	密度；概率密度	mass per unit volume or probability per unit interval
 depart	v.	偏离；背离（传统假设）	diverge from an existing convention or baseline
 depend	v.	依赖于	be determined or conditioned by another factor
+dependence	n.	依赖性；相关性	statistical or structural reliance on another variable
 dependency	n.	依赖关系；软件依赖库	reliance of one variable, token, or module on another
 dependent	adj.	依赖的；因变量（dependent variable）	determined by or statistically linked to another variable
 depict	v.	描绘；以图表展示	represent visually in a figure or diagram
@@ -654,8 +818,11 @@ deploy	v.	部署；将模型或系统投入实际运行	put a trained model or a
 deployment	n.	部署上线	process of releasing and operating a system in real use
 depth	n.	深度（网络层数或研究深入度）	number of layers or thoroughness of analysis
 derivation	n.	数学推导过程	step-by-step logical proof of a formula
+derivative	n.	导数；衍生物	instantaneous rate of change, or derived compound/contract
 derive	v.	推导；由已有公式或数据得出	obtain a formula or result from prior principles
+descent	n.	下降（优化方向）	iterative movement toward lower objective values
 describe	v.	描述；刻画	give an account of properties or behavior
+description	n.	描述；说明	detailed account of properties or behavior
 descriptor	n.	描述子；特征向量	compact vector summarizing local visual or structural features
 design	n.	设计；实验设计	intentional plan or architectural structure
 designate	v.	指定；标定	assign a specific role, label, or identifier
@@ -668,6 +835,9 @@ detail	n.	细节；详细说明	fine-grained element or specific fact
 detect	v.	检测；探测到（目标或异常）	discover or identify the presence of something
 detection	n.	检测（如目标检测、异常检测）	task of locating and identifying targets or anomalies
 deter	v.	阻止；劝退	discourage or prevent an action
+deteriorate	v.	恶化；退化	decline progressively in quality or performance
+determinant	n.	行列式；决定因素	scalar invariant of a square matrix, or key causal factor
+determination	n.	测定；确定	precise measurement or establishment of a value
 determine	v.	决定；测定	establish exactly through analysis or measurement
 deterministic	adj.	确定性的；同输入必得同输出的	producing the exact same output given the same input without randomness
 detrimental	adj.	有害的；对性能产生负面影响的	causing harm or degrading performance
@@ -677,7 +847,10 @@ deviation	n.	偏差；标准差	amount by which a value differs from a reference
 device	n.	设备（本机/终端设备）	physical computing hardware such as laptop or GPU
 devise	v.	构思设计（新算法或机制）	invent or carefully plan a new method
 devote	v.	投入（篇幅或算力）	dedicate space, time, or compute to a topic
+diagnose	v.	诊断（病因或故障根因）	identify the underlying cause of a failure or condition
+diagnosis	n.	诊断；故障定位	identification of a disease or system flaw
 diagnostic	adj.	诊断性的；用于定位问题根因的	designed to identify the cause of an error or behavior
+diagonal	adj.	对角线的（仅主对角线非零）	connecting opposite corners or having nonzero entries only on the main diagonal
 diagram	n.	示意图；结构图	simplified schematic illustrating architecture or flow
 dialogue	n.	对话；多轮交互	multi-turn exchange between speakers or user and agent
 diameter	n.	直径（几何或图的最大最短路）	longest distance across a shape or graph
@@ -688,6 +861,8 @@ differ	v.	不同；存在差异	be unlike or vary in value
 difference	n.	差异；差分	amount or way in which two things are not the same
 difference-in-differences	phr.	双重差分法（因果推断方法）	quasi-experimental method comparing treatment and control changes over time
 differentiable	adj.	可微的；支持基于梯度优化的	having a well-defined derivative enabling gradient-based optimization
+differential	adj.	微分的；差分的（如差分隐私）	relating to infinitesimal differences or comparative sensitivity
+differentiate	v.	求导；区分；分化	compute a derivative, distinguish between, or specialize
 differentiation	n.	微分；求导；细胞分化	computing derivatives or specialization of cells/features
 difficulty	n.	难度；障碍	level of challenge or obstacle encountered
 diffraction	n.	衍射；波遇障碍物发生的弯曲传播	bending and interference of waves around obstacles or apertures
@@ -702,9 +877,11 @@ dimensionality	n.	维数；特征维度规模	number of dimensions in a dataset 
 diminish	v.	减弱；递减（如边际收益递减）	become smaller, weaker, or less impactful
 direct	adj.	直接的；v. 引导	straightforward without intermediate hops
 direction	n.	方向（如梯度方向、研究方向）	orientation in space or future line of inquiry
+directional	adj.	定向的；方向性的	having or depending on a specific direction
 directory	n.	目录；文件夹	filesystem folder holding files
 disable	v.	禁用；关闭（某开关或功能）	turn off a feature or option
 disadvantage	n.	劣势；短板	unfavorable aspect compared with alternatives
+disagreement	n.	分歧；不一致（如标注者分歧）	lack of consensus between raters or models
 disappear	v.	消失；趋近于零（如梯度消失）	cease to be visible or vanish numerically
 discard	v.	丢弃；舍弃（过期结果或噪声）	throw away unused or stale data
 discern	v.	辨别；清晰识别细微差异	detect or distinguish subtle patterns
@@ -712,13 +889,16 @@ discipline	n.	学科；工程纪律	academic field of study or rigorous practice
 disclose	v.	如实披露（限制、未签名状态或数据流向）	openly reveal limitations, risks, or policies
 disconnect	v.	断开连接	break a network or logical link
 discontinue	v.	停止维护；下线	cease offering or supporting a version
+discontinuity	n.	不连续点；间断	abrupt jump or break in a function or trend
 discount	n.	折扣因子（强化学习 γ）；v. 低估	weighting factor reducing future rewards, or to dismiss
+discourse	n.	话语；语篇（跨句上下文）	connected written or spoken communication beyond single sentences
 discover	v.	发现（规律、缺陷或新现象）	uncover something previously unknown
 discrepancy	n.	差异；理论与观测间的不一致	unexpected difference between two figures, models, or observations
 discrete	adj.	离散的；取分立数值的	taking distinct, separate values rather than a continuum
 discretize	v.	离散化（将连续区间切分为离散格点）	convert a continuous domain into discrete bins or steps
 discriminate	v.	区分；判别（正负样本）	distinguish accurately between different classes
 discriminative	adj.	判别式的；直接建模条件概率或决策边界的	modeling class boundaries or conditional labels directly
+discriminator	n.	判别器（GAN 中区分真伪）	network distinguishing real data from generated samples
 discuss	v.	讨论；探讨（结果意义与局限）	examine implications, caveats, and related work
 disease	n.	疾病	abnormal medical condition affecting an organism
 disentangle	v.	解耦；将纠缠在一起的潜因子分离	separate mixed latent factors into independent representations
@@ -729,38 +909,47 @@ disorder	n.	紊乱；失调；无序度	lack of order or medical condition
 disparity	n.	差距；显著不平等或视差	noticeable difference between groups, metrics, or stereo views
 dispatch	v.	派发；调度执行	send a task or request to a handler or worker
 dispel	v.	消除（疑虑或误解）	clear away doubt or misconception
+dispense	v.	摒弃（不用）；分发	do without an unnecessary component, or distribute
 disperse	v.	分散；分布散开	spread over a wide area or range
 dispersion	n.	离散度；数据的分散程度	extent to which values are spread around a central tendency
+displacement	n.	位移；替代	vector change in position
 display	v.	展示；显示器	render visually on screen, or physical monitor
 disproportionate	adj.	不成比例的；过度失衡的	out of balance relative to size or expected share
 dispute	n.	争议；v. 质疑	disagreement over a finding or interpretation
 disrupt	v.	打断（阅读流）；颠覆	interrupt a smooth workflow or drastically alter a field
 disseminate	v.	传播；推广（研究成果）	spread knowledge or tools widely
 dissimilar	adj.	不相似的；相异的	unlike in structure or properties
+dissipate	v.	耗散；消散	gradually disperse energy or diminish
 dissipation	n.	耗散；能量转化为热等不可逆损耗	irreversible loss of energy or signal amplitude in a system
 distance	n.	距离（如欧氏距离、余弦距离）	numerical measure of separation between two points
 distill	v.	蒸馏；将大模型知识迁移到小模型	transfer knowledge from a larger teacher model to a smaller student
 distillation	n.	知识蒸馏；提炼精华	process of compressing a teacher model into a compact student model
 distinct	adj.	截然不同的；互异的	clearly different or individually separate
 distinction	n.	区分；核心差异	clear contrast separating two concepts
+distinctive	adj.	独特的；有辨识度的	serving to set one item apart from others
 distinguish	v.	区分；分辨	recognize or mark as different
 distort	v.	扭曲；使失真	alter out of true shape or proportion
 distortion	n.	失真；形变	alteration that degrades fidelity of a signal, image, or metric
 distract	v.	分散注意力；干扰阅读	pull focus away from the main task
+distractor	n.	干扰项（选择题或检索负样本）	plausible wrong option or irrelevant item designed to test precision
 distribute	v.	分发（安装包）；分布式部署	deliver software to users or spread work across nodes
 distribution	n.	概率分布；数据分布	function describing how values of a random variable are spread
 distribution shift	phr.	分布偏移；训练与测试数据分布不一致	change between training and deployment data distributions
+disturbance	n.	扰动；干扰	external perturbation pushing a system off equilibrium
 diverge	v.	发散；不收敛或产生分歧	fail to approach a finite limit or move apart
 divergence	n.	散度（如 KL 散度）；发散	measure of difference between distributions or failure to converge
 diverse	adj.	多样化的；覆盖多种类型的	showing wide variety across samples or domains
 diversity	n.	多样性；覆盖丰富度	variety across samples, domains, or perspectives
 divide	v.	划分；相除	split into parts or perform mathematical division
+division	n.	除法；划分；部门	splitting into parts or arithmetic quotient
 document	n.	文档；论文；v. 记录说明	written text/PDF, or to record behavior clearly
 documentation	n.	技术文档；使用说明	written guides, manuals, and API references
 DOI	abbr.	数字对象唯一标识符（论文持久编号）	persistent identifier assigned to academic publications
 domain	n.	领域；定义域	field of application or set of valid inputs for a function
 domain adaptation	phr.	领域自适应；将模型从源域迁移到目标域	adapting a model trained on a source domain to perform on a target domain
+dominance	n.	主导地位；优势度	state of outweighing or outperforming alternatives
 dominant	adj.	占主导地位的；主要起决定作用的	most influential, frequent, or controlling factor
+dominate	v.	主导；支配（帕累托支配）	outperform across all criteria or exert primary influence
 double-blind	adj.	双盲的（评审与作者或医患双方均匿名）	procedure concealing identities from both sides to prevent bias
 downside	n.	负面代价；缺点	negative aspect of a trade-off
 downstream	adj.	下游的（如微调后的下游任务）	subsequent task that consumes pretrained representations
@@ -773,6 +962,7 @@ draw	v.	抽样；得出（结论）	sample from a distribution or infer a conclu
 drawback	n.	缺点；局限性	disadvantage or limitation of an approach
 drift	n.	漂移（如概念漂移、数据漂移）	gradual shift in data distribution or calibration over time
 drive	v.	驱动；推动（增长或性能）	propel or serve as the primary force behind an outcome
+driver	n.	驱动因素；驱动程序	primary causal factor or low-level hardware interface
 drop	v.	下降；丢弃（如 dropout）	decrease sharply or omit an element
 dropout	n.	随机失活（正则化技术）	regularization randomly zeroing activations during training
 dual	adj.	对偶的；双重的	paired optimization problem or having two complementary aspects
@@ -784,6 +974,7 @@ durable	adj.	持久耐用的；崩溃后可恢复的	persisting reliably across 
 duration	n.	持续时长	length of time an event or process lasts
 duty	n.	职责；占空比	assigned responsibility or active fraction of a cycle
 dynamic	adj.	动态的；随时间或输入变化的	changing over time or adapting at runtime
+dynamics	n.	动力学；动态演化规律	governing laws of how a system evolves over time
 e.g.	abbr.	例如（拉丁文 exempli gratia）	for example
 eager	adj.	急切的；预加载的（与惰性相对）	computed or fetched immediately rather than on demand
 ease	n.	易用性；v. 缓解	simplicity of use, or to reduce friction
@@ -793,10 +984,13 @@ ecosystem	n.	生态系统（工具链与社区）	interconnected set of tools, p
 edge	n.	边（图论）；边缘情况（edge case）	connection between nodes, or rare boundary input
 edit	v.	编辑；修改	alter text, code, or stored records
 edition	n.	版本；发行版	specific published version of a work or tool
+effect	n.	效应；效果；影响	measurable outcome produced by a cause or treatment
 effect size	phr.	效应量；衡量差异或影响的实质大小	quantitative measure of the magnitude of an experimental effect
 effective	adj.	有效的；实际起作用的	producing the intended result reliably
+effectiveness	n.	有效性；实效	degree to which a method achieves its intended goal
 efficacy	n.	效力；在理想受控条件下的有效程度	ability of an intervention to produce a desired effect under controlled conditions
 efficiency	n.	效率；单位资源产出的性能	ratio of useful output to compute, memory, or time spent
+efficient	adj.	高效的	accomplishing a task with low resource usage
 effort	n.	投入；工作量	time and energy required to accomplish a task
 eigenvalue	n.	特征值	scalar scaling factor associated with an eigenvector of a linear map
 eigenvector	n.	特征向量	non-zero vector whose direction is unchanged under a linear transformation
@@ -816,6 +1010,7 @@ embedding	n.	嵌入向量；将离散对象映射为低维稠密向量	continuou
 embody	v.	体现；具象化	give concrete form to a principle or idea
 embrace	v.	采纳；拥抱（新范式）	adopt willingly and thoroughly
 emerge	v.	涌现；显现	appear as a new property or trend, often at scale
+emergence	n.	涌现（规模增大产生新能力）	appearance of qualitatively new behavior at larger scale
 emergent	adj.	涌现的；随规模增大才出现的能力	arising unexpectedly from interactions or increased scale
 emit	v.	发出（事件、信号或辐射）	send out an event, signal, or radiation
 emphasis	n.	重点；强调	special importance placed on a point
@@ -838,6 +1033,8 @@ end-to-end	adj.	端到端的；从原始输入直接联合优化到输出	traine
 endeavor	n.	努力；研究尝试	sustained effort to achieve a challenging goal
 endogeneity	n.	内生性；解释变量与误差项相关导致的估计偏误	correlation between an explanatory variable and the error term
 endogenous	adj.	内生的；由系统内部决定的	originating or determined from within a model or system
+endorse	v.	支持；认可	express formal approval or backing for
+endow	v.	赋予（特性或能力）	equip a model or space with a property
 endpoint	n.	端点；API 接口地址	network URL exposing an API service
 endure	v.	持久承受；经受住	remain intact or effective over long use
 energy	n.	能量；能量函数	physical capacity for work or scalar potential in physics/ML
@@ -853,6 +1050,7 @@ enroll	v.	纳入（研究受试者）；注册	register participants or devices 
 ensemble	n.	集成；融合多个模型以提升稳健性	combination of multiple models to improve predictive performance
 ensure	v.	确保；保证	make certain that a condition holds
 entail	v.	蕴含；必然意味着	involve as a necessary consequence or logical implication
+entangle	v.	纠缠；缠结	intertwine variables or quantum states inseparably
 entanglement	n.	纠缠；量子纠缠或潜因子耦合	strong coupling where states or factors cannot be described independently
 enter	v.	输入；进入	type input or begin a stage
 enterprise	n.	企业级；大规模机构	large organizational setting
@@ -870,12 +1068,15 @@ epigenetic	adj.	表观遗传的；不改变 DNA 序列的基因表达调控	heri
 episode	n.	回合（强化学习的一次完整交互）	single full trajectory from start to terminal state
 epoch	n.	训练轮次；完整遍历一次训练集	one full pass through the entire training dataset
 equal	adj.	相等的；等价的	identical in value or status
+equality	n.	等式；平等	exact mathematical sameness
 equation	n.	方程；等式	mathematical statement asserting equality of two expressions
 equilibrium	n.	均衡；平衡态（如纳什均衡）	state where opposing forces or incentives balance with no tendency to change
 equip	v.	配备；赋予（某组件或能力）	supply with needed tools or capabilities
 equity	n.	公平性；权益	fairness across groups or ownership share
+equivalence	n.	等价性	condition of being equal in value, function, or logical truth
 equivalent	adj.	等价的；在功能或数学上等同的	equal in value, function, or logical meaning
 equivariant	adj.	等变的；输入变换时输出同步按规律变换	transforming predictably in correspondence with input transformations
+eradicate	v.	根除；彻底消除	eliminate completely
 erase	v.	擦除；清除	delete completely
 ergodic	adj.	遍历的；时间平均等于系综平均的	having time averages equal to ensemble averages over the state space
 ergonomic	adj.	符合人体工学的；顺手省力的	designed for comfort and low-friction daily use
@@ -883,7 +1084,9 @@ erode	v.	侵蚀；逐渐削弱（信任或精度）	gradually wear away trust, q
 erratic	adj.	不稳定的；忽高忽低的	unpredictable and inconsistent in behavior
 erroneous	adj.	错误的；包含偏差或误判的	containing or based on an error
 error	n.	误差；错误	difference from truth or failure during execution
+escalate	v.	升级；急剧增加	increase rapidly in intensity or cost
 escape	v.	转义（字符）；按 Esc 退出	encode special characters safely or exit a mode
+eschew	v.	摒弃；刻意避开	deliberately avoid using a convention or mechanism
 essence	n.	本质；核心要义	fundamental defining nature of something
 essential	adj.	必不可少的；本质的	absolutely necessary or fundamental
 establish	v.	建立；确立（基准或定理）	set up firmly or prove beyond doubt
@@ -891,7 +1094,10 @@ estimate	v.	估计；n. 估计值	calculate an approximate value of an unknown p
 estimation	n.	估计；参数估计过程	process of inferring unknown parameters from observed samples
 estimator	n.	估计量；由样本计算参数估计的函数	statistical rule or formula producing a parameter estimate from data
 et al.	abbr.	等人（拉丁文 et alii，用于多位作者引用）	and others (used in academic citations)
+ethical	adj.	伦理的；道德的	relating to responsible conduct and societal impact
+evade	v.	规避；逃避（检测）	avoid detection or bypass a defense
 evaluate	v.	评测；评估实验表现	measure performance against defined criteria or benchmarks
+evaluation	n.	评测；评估	systematic measurement of performance
 evaporate	v.	蒸发；随浮窗关闭而消失	vanish quickly without leaving a persistent trace
 even	adj.	均匀的；偶数的	uniformly distributed or divisible by two
 event	n.	事件（异步消息或观测事件）	discrete occurrence or message emitted at runtime
@@ -901,6 +1107,7 @@ evidence	n.	证据；支撑论点的实验或观测数据	empirical data or fact
 evident	adj.	显而易见的；清楚表明的	plainly visible or clearly demonstrated by data
 evolution	n.	演化；演进	gradual development or biological change over generations
 evolve	v.	演进；随时间变化	develop or change progressively
+ex vivo	adv.	离体的（取自活体组织）	performed on tissue taken from an organism in an external environment
 exacerbate	v.	加剧；使问题或误差更加恶化	make an existing problem or degradation worse
 exact	adj.	精确的；严格匹配的	completely accurate without approximation
 examine	v.	检验；细查	inspect carefully to understand or verify
@@ -922,6 +1129,7 @@ exhaust	v.	耗尽；穷举完毕	use up completely or check every case
 exhaustive	adj.	穷尽的；覆盖全部可能性的	examining every possible element or case without omission
 exhibit	v.	表现出；呈现某种性质或趋势	display a characteristic, trend, or behavior
 exist	v.	存在	be present or occur in reality
+existence	n.	存在；存在性	state of being present or mathematically proven to exist
 existing	adj.	现有的；既有的	already in place before new changes
 exit	v.	退出；n. 退出码	terminate a process or leave a mode
 exogenous	adj.	外生的；由系统外部给定的	originating outside the system and not determined by internal variables
@@ -930,12 +1138,16 @@ expect	v.	预期；期望	anticipate as probable or intended
 expectation	n.	数学期望；预期值	probability-weighted average of a random variable
 expedite	v.	加快；加速推进	make a process happen faster
 expend	v.	耗费（算力或精力）	spend resources or effort
+expenditure	n.	支出；消耗	amount of resources or money spent
 expense	n.	代价（at the expense of 以……为代价）	cost or sacrifice incurred
 expensive	adj.	昂贵的；计算代价高的	requiring heavy compute, memory, or monetary cost
 experience	n.	体验；经验	direct encounter or practical usability feel
 experiment	n.	实验；v. 做对照实验	controlled test carried out to evaluate a hypothesis
+experimental	adj.	实验的；实验性的	based on empirical trials rather than theory alone
 expert	n.	专家（如混合专家模型 MoE）	specialist human or specialized sub-network
+expertise	n.	专业知识；专长	deep domain skill or knowledge
 explain	v.	解释；阐明原因	make clear why or how something happens
+explainability	n.	可解释性（决策理由可说明）	ability to provide intelligible reasons for model outputs
 explanation	n.	释义说明；可解释性依据	detailed account clarifying meaning or model reasoning
 explicit	adj.	显式的；明确写出的	stated clearly and directly rather than implied
 explicitly	adv.	显式地；明确地	in a direct, clearly specified manner
@@ -957,6 +1169,7 @@ external	adj.	外部的（外接屏、外部依赖）	originating or located out
 externality	n.	外部性；行为对第三方造成的未计价影响	side effect of an activity affecting uninvolved third parties
 extra	adj.	额外的	beyond the baseline amount
 extract	v.	提取；抽取特征、文本或信息	pull out relevant features, entities, or text from raw input
+extraneous	adj.	无关的；外来的	irrelevant or external to the core variable of interest
 extrapolate	v.	外推；在已知数据范围之外进行预测	infer values beyond the observed range of data
 extreme	adj.	极端的（如极端值、边界情况）	far from typical or at the outermost limit
 F1	abbr.	F1 分数（精确率与召回率的调和平均）	harmonic mean of precision and recall
@@ -970,7 +1183,9 @@ fade	v.	淡出；逐渐减弱	gradually lose intensity or prominence
 fail	v.	失败；未通过	not succeed or fall short of a requirement
 failure	n.	失败；故障模式（failure mode）	lack of success or specific way a system breaks
 fair	adj.	公平的；公允对照的	unbiased and comparing methods under equal conditions
+fairness	n.	公平性（算法无偏见）	absence of unjust discrimination across protected groups
 faith	n.	忠实度（faithful 忠实反映原意）	adherence to true underlying mechanism or meaning
+faithful	adj.	忠实的；保真的	accurately reflecting underlying structure or reasoning
 fall back	phr.	回退；降级到兜底方案	switch safely to an alternative when primary path fails
 fallacy	n.	谬误；逻辑推理错误	mistaken belief or invalid reasoning pattern
 fallback	n.	兜底方案；回退机制	safe backup option used when the preferred path is unavailable
@@ -989,7 +1204,10 @@ favorable	adj.	有利的；表现占优的	showing positive or advantageous resu
 feasibility	n.	可行性	practicality of implementing or achieving a goal
 feasible	adj.	可行的；满足约束且在实践中可实现的	possible to achieve within practical or mathematical constraints
 feature	n.	特征；输入变量的表征维度	measurable input attribute or learned representation element
+feature space	n.	特征空间	vector space spanned by input or learned feature representations
+federated	adj.	联邦的（如联邦学习）	trained collaboratively across decentralized devices without sharing raw data
 feed	v.	输入；喂给（下游工具或网络层）	supply input data to a model or downstream workflow
+feed-forward	adj.	前馈的（无循环连接）	passing signals forward through layers without recurrence
 feedback	n.	反馈；输出回传以指导后续调整	information returned from an output to guide future adjustments
 fetch	v.	拉取；获取（远端数据或元数据）	retrieve data from a remote endpoint or store
 few-shot	adj.	少样本的；仅给少量示例即可泛化的	adapting to a task from only a handful of labeled examples
@@ -1004,12 +1222,14 @@ finding	n.	研究发现；实验结论	key empirical result discovered by an inv
 fine	adj.	精细的；微小的	high-resolution or very small in step size
 fine-grained	adj.	细粒度的；区分细微类别或细节的	operating at a high level of detail or specificity
 fine-tuning	n.	微调；在预训练模型上针对特定任务继续训练	adapting a pretrained model on task-specific data
+finetune	v.	微调	adapt a pretrained model to a specific downstream task
 fingerprint	n.	指纹；哈希标识	compact unique hash identifying an artifact or entity
 finite	adj.	有限的；非无穷大的	having bounds or a countable, non-infinite size
 firm	adj.	稳固的；确定的	solidly established and unlikely to shift
 first-order	adj.	一阶的（如仅用一阶梯度的优化）	involving first derivatives or primary leading effects
 fit	v.	拟合；适配；n. 拟合度	adjust model parameters to data, or suitability
 fix	v.	修复；固定（参数或种子）	repair a bug or hold a value constant
+fixed	adj.	固定的；不变的	held constant rather than learned or varied
 flag	n.	标志位；命令行开关	boolean option or status indicator
 flaw	n.	漏洞；根本缺陷	weakness invalidating a proof, experiment, or feature
 flexible	adj.	灵活的；可适配多种需求的	easily adapted to different workflows or configurations
@@ -1019,6 +1239,7 @@ floor	n.	下限；底线（如转化地板）	minimum baseline value or lower bo
 FLOPs	abbr.	浮点运算次数（衡量计算量）	number of floating-point arithmetic operations required
 flow	n.	流程；流（如信息流、光流）	continuous movement of data, steps, or user actions
 fluctuate	v.	波动；上下起伏	rise and fall irregularly over time or iterations
+fluctuation	n.	波动；涨落	irregular variation around a mean
 fluid	adj.	流畅的；n. 流体	smooth and responsive, or liquid/gas substance
 flush	v.	刷新落盘；清空缓存	force buffered writes to disk or clear stale state
 focal	adj.	焦点的；核心的	central point of focus or attention
@@ -1031,11 +1252,14 @@ forbid	v.	禁止；严禁	disallow strictly
 force	n.	力；v. 强制执行	physical interaction or compelling a specific action
 forecast	v.	预测（时间序列未来值）	predict future values from historical trends
 foreground	n.	前台（当前活跃窗口/应用）	currently active user-facing application or window
+foremost	adj.	首要的；最重要的	most prominent or primary in rank
 foresee	v.	预见；预料到	anticipate before an event occurs
 forget	v.	遗忘（人类记忆衰退或模型灾难性遗忘）	lose previously learned information over time
 form	n.	形式；词形；表单	structural shape, word variant, or input interface
 formal	adj.	形式化的；严格的	expressed in precise mathematical or logical notation
+formalize	v.	形式化（用数学严格定义）	express an intuitive idea as precise mathematical definitions
 format	n.	格式；v. 格式化	structured layout of data, files, or code
+formation	n.	形成；编队	process of coming into being or structured arrangement
 formula	n.	公式	symbolic mathematical expression
 formulate	v.	形式化建模；将问题写成数学表达式	express a problem precisely in mathematical or logical terms
 formulation	n.	形式化表述；问题建模方式	exact mathematical or conceptual statement of a problem
@@ -1077,6 +1301,7 @@ general	adj.	通用的；一般的	broadly applicable across cases
 generalization	n.	泛化能力；在未见测试数据上的表现	ability of a trained model to perform well on unseen data
 generalize	v.	泛化；推广到未见分布或场景	extend learned patterns reliably to new, unseen cases
 generate	v.	生成；产出	produce new text, artifacts, or samples
+generation	n.	生成；代（迭代版本）	process of synthesizing outputs, or a version cohort
 generative	adj.	生成式的；学习数据分布并生成新样本的	modeling data distributions to synthesize new samples
 generic	adj.	通用的；非特定领域的	applicable broadly rather than tailored to a single case
 genome	n.	基因组	complete set of genetic material in an organism
@@ -1090,6 +1315,7 @@ govern	v.	支配；规范（规律或规则）	control or determine the behavior
 graceful	adj.	优雅的（如优雅降级 graceful degradation）	handling failure smoothly without crashing or jarring UX
 grade	n.	等级；评分	rating level or quality tier
 gradient	n.	梯度；多元函数增长最快的方向导数向量	vector of partial derivatives pointing toward steepest ascent
+gradient descent	n.	梯度下降（优化方法）	iteratively updating parameters opposite the loss gradient
 gradual	adj.	渐进的；平滑过渡的	happening step by step rather than abruptly
 grant	v.	授予（系统权限）；n. 科研基金	approve access permission or research funding
 granularity	n.	粒度；划分或观测的精细程度	scale or level of detail in a representation or measurement
@@ -1099,9 +1325,11 @@ greedy	adj.	贪心的；每步只选当前局部最优的	selecting the locally 
 grid	n.	网格（网格搜索或布局网格）	regular array of rows and columns
 ground	v.	扎根于；以事实为依据	base firmly on evidence or real observation
 ground truth	phr.	真实标注；作为评测标准的确切真值	verified reference label or true value used for evaluation
+ground-truth	adj.	真实标注的；金标准的	verified reference labels or measurements treated as exact
 grounding	n.	锚定；将模型输出与真实世界或证据绑定	linking language or predictions to verifiable facts or perception
 group	n.	组；分组；v. 按来源分组	collection of related items or to organize into clusters
 grow	v.	增长；扩大	increase in size, coverage, or adoption
+growth	n.	增长（率）	increase in size, value, or complexity over time
 guarantee	n.	理论保证；v. 保证（上界/收敛性）	formal assurance that a mathematical property or bound holds
 guard	n.	守卫；护栏检查；v. 防护	defensive check preventing invalid state or leakage
 guidance	n.	指引；引导（如无分类器引导 CFG）	helpful instruction or steering signal
@@ -1118,6 +1346,7 @@ happen	v.	发生	occur or take place
 hard	adj.	困难的；硬性的（如硬约束）	strict, non-negotiable, or computationally challenging
 hardware	n.	硬件；底层物理计算设备	physical computing components such as CPUs and GPUs
 harm	n.	损害；负面影响	damage or adverse effect
+harmful	adj.	有害的	causing damage or adverse effects
 harmonic	adj.	调和的（如调和平均）；谐波的	relating to reciprocal averages or integer wave multiples
 harness	n.	测试框架/脚手架；v. 驾驭利用	structured test/verification framework or to utilize effectively
 hash	n.	哈希值（如 SHA-256 校验和）	fixed-length digest uniquely fingerprinting data
@@ -1148,6 +1377,8 @@ high-dimensional	adj.	高维的；特征维度很大的	residing in a vector spa
 highlight	v.	高亮标出；凸显	visually emphasize a key word, sentence, or result
 hinder	v.	阻碍；妨碍收敛或性能提升	impede or slow down progress or performance
 hint	n.	提示；占位引导文案	subtle clue assisting the user
+histogram	n.	直方图	binned frequency distribution plot
+historical	adj.	历史的；以往的	drawn from past records or earlier time steps
 history	n.	历史记录（如遇见史）	chronological record of past events
 hit	n.	命中（缓存命中或离线词库命中）	successful lookup match
 hit rate	phr.	命中率（离线词库或缓存查到的比例）	fraction of lookups successfully resolved from local store
@@ -1170,6 +1401,7 @@ huge	adj.	庞大的	extremely large
 human	adj.	人类的（如人类评估、人在回路）	involving people rather than purely automated scoring
 hybrid	adj.	混合的（如离线词典 + 云端 AI 混合架构）	combining two complementary approaches into one system
 hyperparameter	n.	超参数；训练前人为设定的配置参数	configuration setting chosen before training rather than learned directly
+hyperplane	n.	超平面	flat subspace of dimension n-1 separating an n-dimensional space
 hyphen	n.	连字符（PDF 换行断词常见符号 `-`）	punctuation mark joining compound words or line breaks
 hyphenation	n.	断词连字符换行（PDF 文本提取常见干扰）	splitting a word across lines with a trailing hyphen
 hypothesis	n.	假设；待检验的科学命题	testable proposition proposed to explain an observation
@@ -1187,10 +1419,12 @@ idle	adj.	空闲的；待机不耗资源的	waiting quietly without active compu
 ignore	v.	忽略；不收录（某词条或文件）	intentionally exclude or skip
 IID	abbr.	独立同分布（Independent and Identically Distributed）	random variables drawn independently from the same distribution
 ill-posed	adj.	不适定的；解不存在、不唯一或对扰动极敏感的	lacking existence, uniqueness, or stability of solutions
+illuminate	v.	阐明；照亮	shed clear analytical light on a problem
 illustrate	v.	图解说明；举例阐释	clarify or demonstrate with a figure or example
 illustration	n.	示意图（非真实录屏）	diagram or mockup depicting a workflow
 image	n.	图像；镜像	visual picture or binary container snapshot
 imbalance	n.	不平衡（如类别不平衡）	disproportionate distribution among classes or groups
+imitate	v.	模仿（如模仿学习）	replicate behavior demonstrated by an expert
 immediate	adj.	即时的；零等待的	happening instantly without perceptible delay
 immune	adj.	免疫的；不受某问题影响的	protected against or unaffected by a failure mode
 impact	n.	影响；影响力	measurable effect or significance
@@ -1199,6 +1433,7 @@ impartial	adj.	公正无偏的	neutral and free from bias
 impede	v.	阻碍；拖慢进展或优化	obstruct or slow down a process
 imperative	adj.	至关重要的；命令式的	essential and urgent, or command-driven
 implement	v.	实现；将算法或设计落地为代码	put a method or specification into working code
+implementation	n.	实现（代码落地）	concrete software realization of a method
 implication	n.	含义；推论；潜在影响	logical consequence or broader significance of a finding
 implicit	adj.	隐式的；未直接写出但由机制暗含的	implied or encoded indirectly rather than stated explicitly
 imply	v.	暗示；逻辑蕴含	indicate indirectly or entail logically
@@ -1212,8 +1447,10 @@ improve	v.	改进；提升	make better in quality, speed, or accuracy
 improvement	n.	改进；指标提升幅度	measurable gain over a baseline
 impulse	n.	脉冲；冲量	brief sharp signal or sudden force
 imputation	n.	缺失值填补；插补	replacing missing data values with estimated substitutes
+impute	v.	插补（填补缺失数据）	fill in missing observations using statistical estimates
 in contrast	phr.	相比之下；形成对照的是	used to highlight a clear difference from the preceding case
 in light of	phr.	鉴于；考虑到某事实或发现	taking into account new evidence or context
+in silico	adv.	在计算机模拟中	performed via computer simulation or modeling
 in situ	adv.	原位地；在原始位置或自然环境中	in the original place or natural setting without removal
 in terms of	phr.	就……而言；从……角度来看	with regard to a particular aspect or metric
 in vitro	adv.	体外地（在培养皿或试管中）	performed outside a living organism in laboratory vessels
@@ -1231,6 +1468,7 @@ incidence	n.	发生率；发病率	rate at which new events occur in a populatio
 incident	n.	事故；故障事件	unexpected operational failure or security event
 inclined	adj.	倾向于	having a tendency or preference toward
 include	v.	包含；纳入	contain as part of a whole
+inclusion	n.	纳入（标准）；包含	act of including items meeting defined criteria
 incompatible	adj.	不兼容的	unable to work together due to conflicting requirements
 incomplete	adj.	不完整的；残缺的	missing required parts or fields
 inconsistent	adj.	不一致的；前后矛盾的	contradicting itself or varying unpredictably
@@ -1250,7 +1488,9 @@ indispensable	adj.	不可或缺的	essential and impossible to do without
 individual	adj.	个体的；单个的	single separate unit or person
 induce	v.	诱导；引发；导致某种性质	bring about or cause a state, bias, or structure
 induction	n.	归纳；数学归纳法	inferring general laws from cases or proving over integers
+inductive	adj.	归纳的（如归纳偏置）	generalizing from examples or structural priors
 inductive bias	phr.	归纳偏置；模型架构自带的泛化偏好	set of assumptions a learning algorithm uses to generalize to unseen data
+ineffective	adj.	无效的	failing to produce the intended effect
 inefficient	adj.	低效的；浪费资源的	consuming more time or compute than necessary
 inequality	n.	不等式；不平等	mathematical relation stating one quantity is greater or less than another
 inevitable	adj.	不可避免的	certain to happen under given conditions
@@ -1268,6 +1508,7 @@ influence	n.	影响；v. 影响	power to alter an outcome or behavior
 inform	v.	告知；为……提供依据	supply useful information guiding a decision
 informal	adj.	非正式的；直观表述的	expressed intuitively rather than in strict formal proof
 information	n.	信息；信息量	meaningful structured data or reduction in uncertainty
+informative	adj.	富含信息量的；有启发的	providing high signal useful for distinguishing outcomes
 infrastructure	n.	基础设施（CI、构建与分发管线）	underlying systems supporting builds, testing, and delivery
 infrequent	adj.	低频的；罕见的	occurring rarely
 ingest	v.	摄入；导入解析数据	read and load external data into a pipeline
@@ -1276,10 +1517,13 @@ inherit	v.	继承（权限、属性或配置）	receive properties or permission
 inhibit	v.	抑制；阻止某过程或激活发生	suppress or restrain a biological or computational process
 initial	adj.	初始的；最初的	occurring at the very beginning
 initialization	n.	初始化；参数起始赋值	setting starting values before optimization or execution begins
+initialize	v.	初始化	assign initial starting values
 initiate	v.	发起；启动（请求或流程）	start or trigger an operation
 inject	v.	注入（噪声、先验知识或依赖）	introduce noise, information, or a component into a system
+inline	adj.	内联的；行内的	embedded directly in place without external indirection
 inner	adj.	内部的（如内积 inner product）	located inside or operating within a space
 innovate	v.	创新	introduce genuinely new methods or ideas
+innovation	n.	创新	novel method, architecture, or idea
 input	n.	输入	data fed into a function, model, or system
 inquiry	n.	探究；质询	systematic investigation or question
 insert	v.	插入（写入数据库记录）	add a new row or element into a collection
@@ -1292,10 +1536,13 @@ install	v.	安装	set up software onto a user's machine
 installer	n.	安装包（如 NSIS `.exe` 或 macOS `.dmg`）	packaged setup file used to install desktop software
 instance	n.	实例；单个数据样本	single example, observation, or object
 instant	adj.	即时的；毫秒级响应的	occurring immediately with negligible latency
+instantaneous	adj.	瞬时的；即时的	occurring at an exact instant with negligible delay
+instantiate	v.	实例化；具体化	create a concrete realization of an abstract template
 instead	adv.	相反；取而代之	as an alternative or replacement
 instill	v.	灌输；建立（信心）	gradually build trust or a quality
 institute	n.	研究所；机构	research organization or academic body
 instruct	v.	指令微调；指导	give explicit directions or train models to follow instructions
+instruction	n.	指令（如指令微调）	explicit task directive or machine operation
 instrument	n.	仪器；工具变量	measuring device or statistical instrument
 instrumental variable	phr.	工具变量（用于解决内生性的计量方法）	variable affecting treatment but influencing outcome only through treatment
 instrumentation	n.	埋点监测；仪器测量装置	adding measurement hooks or sensors to observe runtime behavior
@@ -1305,17 +1552,23 @@ intangible	adj.	无形的；难以直接量化的	not physical or hard to measur
 integer	n.	整数	whole number without fractional part
 integral	n.	积分；adj. 不可或缺的	continuous summation or essential part of a whole
 integrate	v.	集成；整合；求积分	combine parts into a unified whole or compute an integral
+integration	n.	集成；融合；积分运算	combining components or evaluating an integral
 integrity	n.	完整性（文件哈希或数据一致性）	assurance that data or artifacts are unaltered and valid
+intelligence	n.	智能；智力	capacity to reason, learn, and solve complex tasks
 intelligent	adj.	智能的	capable of adaptive reasoning or learning
 intend	v.	意在；计划	have as an explicit purpose or target
 intense	adj.	高强度的；剧烈的	very strong in degree or concentration
 intensity	n.	强度；像素亮度值	magnitude of energy, signal strength, or pixel brightness
+intensive	adj.	密集型的（如计算密集型）	requiring heavy concentration of a resource
 intent	n.	意图；设计初衷	underlying purpose behind an action or request
+inter alia	adv.	其中包括；除其他外	among other things
 interact	v.	交互；相互作用	act upon or respond to one another
 interaction	n.	交互；变量间的交互效应	mutual influence between components, users, or statistical variables
 interactive	adj.	可交互的（如网页互动预览）	responding dynamically to direct user input
 intercept	v.	拦截；n. 截距	block/capture in transit, or regression y-intercept
 interchange	v.	互换	swap two items or formats
+interchangeable	adj.	可互换的	able to substitute for one another without changing meaning
+interdependent	adj.	相互依赖的	mutually reliant on each other
 interest	n.	关注点（of interest 所关注的）	focus of study or curiosity
 interface	n.	接口；用户界面	boundary defining interaction between user/app or modules
 interfere	v.	干扰；冲突	disrupt or degrade another process
@@ -1324,12 +1577,15 @@ interim	adj.	临时的；过渡期的	temporary until a permanent solution arriv
 interior	n.	内部（如内点法 interior-point method）	region strictly inside a boundary
 interleave	v.	交错执行；穿插排列	alternate elements or tasks in sequence
 intermediate	adj.	中间的（如中间层表示）	occurring between input and final output stages
+intermittent	adj.	间歇性的	occurring irregularly at intervals
 internal	adj.	内部的；不对外暴露的	private to a system's inner implementation
 interpolate	v.	插值；在已知数据点之间估计值	estimate intermediate values between known observations
 interpret	v.	解释；解读（结果或数据）	explain the meaning or significance of an observation
 interpretability	n.	可解释性；人类理解模型决策原因的程度	degree to which a human can understand how a model reaches decisions
+interpretation	n.	解释；阐释	specific reading or explanation of findings
 interrupt	v.	中断；打断	halt or break into an ongoing task
 intersect	v.	相交；求交集	share common elements or cross at a point
+intersection	n.	交集（如交并比 IoU 中的交集）	set of elements common to two or more sets
 interval	n.	区间；时间间隔	continuous range between two endpoints or gap between events
 intervene	v.	干预；介入	step in to alter an ongoing process
 intervention	n.	干预；因果实验中主动施加的操作	deliberate action applied to alter a variable and observe its effect
@@ -1342,14 +1598,19 @@ intuitive	adj.	直观的；易于凭直觉理解的	easy to grasp without heavy 
 invalid	adj.	无效的；不合法的	failing validation rules or malformed
 invalidate	v.	使失效（如刷新缓存或阴影）	mark cached state stale so it is recomputed
 invariably	adv.	无一例外地；总是	always, without exception
+invariance	n.	不变性（变换下输出保持不变）	property of remaining unchanged under transformations
 invariant	adj.	不变的；n. 不变量	unchanged under a specified set of transformations
 invent	v.	发明；创造	design something genuinely new
+inventory	n.	清单；库存；量表	complete itemized list or standardized questionnaire
 inverse	adj.	逆的；反向的；n. 逆矩阵/反函数	opposite operation or function undoing a transformation
 invert	v.	求逆；反转	reverse order, polarity, or compute a matrix inverse
+invertible	adj.	可逆的	possessing a well-defined inverse mapping
 investigate	v.	研究；深入探究（某假设或现象）	examine systematically to uncover facts or mechanisms
+investigation	n.	调查；科学研究	formal systematic study
 invoke	v.	调用（如 Tauri IPC `invoke`）	trigger execution of a command or function
 involve	v.	涉及；包含	include as a necessary part or participant
 IoU	abbr.	交并比（Intersection over Union，目标检测指标）	overlap ratio between predicted and ground-truth regions
+ipso facto	adv.	由此本身；按事实本身	by that very fact or act itself
 irregular	adj.	不规则的；非均匀的	lacking a uniform pattern or interval
 irrelevant	adj.	不相关的；无关紧要的	not connected to the question or task
 irrespective	adv.	不论；不顾及某变量取值	without taking a given factor into account
@@ -1362,6 +1623,7 @@ issue	n.	问题；GitHub Issue	reported bug, request, or open question
 item	n.	条目；项	single discrete element in a list or store
 iterate	v.	迭代；循环重复更新步骤	repeat a computational step to refine a solution
 iteration	n.	迭代；单次循环更新	single repetition of an optimization or algorithmic loop
+iterative	adj.	迭代的	refining a solution across repeated steps
 Jacobian	n.	雅可比矩阵（向量函数的一阶偏导矩阵）	matrix of all first-order partial derivatives of a vector-valued function
 join	v.	连接（SQL JOIN 或字符串拼接）	combine tables on matching keys or merge strings
 joint	adj.	联合的（如联合分布、联合优化）	involving two or more variables or objectives simultaneously
@@ -1398,16 +1660,21 @@ last	v.	持续；adj. 最近的	continue over time, or most recent
 late	adj.	迟到的（如迟到异步响应）	arriving after a newer request or dismissal
 latency	n.	延迟；从请求到响应的耗时	time elapsed between initiating a request and receiving a response
 latent	adj.	潜在的；隐变量的（不可直接观测的）	hidden or unobserved underlying variable inferred from data
+latent space	n.	隐空间；潜空间	compressed internal representation space learned by a model
+lattice	n.	格；晶格	regular discrete grid or partially ordered algebraic structure
 launch	v.	启动；公开发布推广	start an application or publicly release a product
 law	n.	定律；法则（如大数定律、缩放定律）	general empirical or mathematical regularity
 layer	n.	层（神经网络的一层计算）	single transformation stage in a neural network
+layer normalization	n.	层归一化	normalizing activations across features within each sample
 layout	n.	布局；版面排版	spatial arrangement of UI elements or PDF columns
 lazy	adj.	惰性的；按需延迟加载的	deferred until actually needed rather than computed eagerly
 lead	v.	导致；领先	cause an outcome or perform ahead of others
 leaf	n.	叶子节点（树结构末端）	terminal node in a tree with no children
 leak	n.	泄漏；v. 泄露（密钥或数据）	unintended exposure of secrets, memory, or test data
 leakage	n.	泄漏（如数据泄漏、内存泄漏）	unintended escape of information or unreleased memory
+leap	n.	飞跃；大幅跃升	sudden substantial advance
 learn	v.	学习；从数据拟合参数	acquire knowledge or fit model weights from data
+learnable	adj.	可学习的（由梯度更新的参数）	optimized from data rather than hand-fixed
 least	adj.	最小的（如最小二乘法 least squares）	smallest in magnitude or count
 legacy	adj.	遗留的；旧版本兼容的	carried over from an earlier version and kept for compatibility
 legible	adj.	清晰易读的	clear and easy to read visually
@@ -1418,6 +1685,7 @@ lessen	v.	减轻；缩小	make smaller or less severe
 level	n.	层级；水平（如显著性水平、窗口层级）	tier, threshold, or z-order layer
 leverage	v.	充分利用；借助（已有优势或结构）	use an existing resource, structure, or property to advantage
 lexicon	n.	词典；词汇表	structured vocabulary list with definitions or linguistic info
+liability	n.	责任；负担；隐患	legal responsibility or disadvantageous risk
 library	n.	词库；软件库	user's saved vocabulary collection or reusable code package
 license	n.	开源许可证（如 MIT 许可）	legal terms governing use and redistribution of software/data
 lifecycle	n.	生命周期	full sequence of stages from creation to termination
@@ -1429,6 +1697,9 @@ limit	n.	极限；上限；v. 限制	mathematical limit or enforced cap
 limitation	n.	局限性；方法的适用边界与不足	constraint or weakness restricting a method's generality
 line	n.	行；直线；基线	row of text, straight geometric path, or threshold
 linear	adj.	线性的；满足可加性与齐次性的	proportional and additive; forming a straight-line relationship
+linearity	n.	线性；线性性质	property of preserving addition and scalar multiplication
+linearly	adv.	线性地	in direct proportion
+linguistic	adj.	语言学的；语言的	relating to human language structure and meaning
 link	n.	链接；关联	hyperlink or relationship between entities
 Lipschitz	adj.	利普希茨连续的（函数变化率有上界）	having a bounded rate of change controlled by a constant factor
 list	n.	列表；v. 列出	ordered collection of items
@@ -1438,7 +1709,9 @@ live	adj.	实时的；线上的（正式站或真实运行态）	actively runnin
 LLM	abbr.	大语言模型（Large Language Model）	large-scale neural language model trained on vast text corpora
 load	v.	加载；n. 负载	read into memory or amount of active work
 local	adj.	局部的；本地的	restricted to a neighborhood or running directly on the user's machine
+localize	v.	定位（目标位置）；本地化	pinpoint spatial coordinates, or adapt to a language/region
 locate	v.	定位；找到位置	determine exact coordinates or file path
+location	n.	位置；定位	specific coordinate or place
 lock	n.	锁（互斥锁/锁版本文件）；v. 锁定	synchronization primitive or pinned dependency version
 log	n.	对数；运行日志	logarithm or recorded diagnostic output
 logarithmic	adj.	对数级的	growing proportionally to the logarithm of the input size
@@ -1453,6 +1726,7 @@ LoRA	abbr.	低秩自适应（Low-Rank Adaptation）	parameter-efficient fine-tun
 lose	v.	丢失（焦点、数据或状态）	cease to retain focus, data, or progress
 loss	n.	损失函数；衡量预测误差的优化目标	objective function quantifying prediction error during training
 low	adj.	低的；低开销的	small in magnitude, cost, or latency
+low-dimensional	adj.	低维的	lying in a space with few coordinates or degrees of freedom
 low-rank	adj.	低秩的（矩阵可由少量基向量近似）	having matrix rank much smaller than full dimensions
 lower	v.	降低（门槛或误差）；adj. 下方的	reduce a barrier/error or positioned below
 lower bound	phr.	下界；某量所能达到的最小理论值	mathematical minimum value guaranteed for a quantity
@@ -1474,6 +1748,7 @@ manifest	v.	显现；表现为	become clearly visible or evident in observations
 manifold	n.	流形；局部同胚于欧氏空间的低维几何结构	topological space locally resembling Euclidean space
 manipulate	v.	操控；对变量或对象施加操作	control, modify, or operate on data or variables
 manual	adj.	手动的；n. 手册	performed by a person rather than automatically
+manuscript	n.	手稿；论文稿件	written paper submitted for publication
 MAP	abbr.	最大后验估计（Maximum A Posteriori）	point estimate maximizing the posterior probability distribution
 mAP	abbr.	平均精度均值（目标检测核心指标）	mean Average Precision across classes and thresholds
 margin	n.	间隔（如分类边界间隔）；边际	safety distance from a decision boundary or difference between scores
@@ -1481,6 +1756,7 @@ marginal	adj.	边际的；边缘分布的	relating to an incremental unit change
 mark	v.	标记；n. 徽标标记	flag a state or visual brand emblem
 marker	n.	标记位；注释锚点	explicit delimiter or status indicator
 Markov	adj.	马尔可夫的（未来仅依赖当前状态的无记忆性）	satisfying the memoryless property where future depends only on present
+mask	n.	掩码（遮蔽部分输入）；面罩	binary filter hiding selected tokens or pixels
 mass	n.	质量；概率质量（probability mass）	physical quantity or discrete probability weight
 massive	adj.	海量的；大规模的	very large in scale or volume
 master	v.	掌握；n. 主分支	learn thoroughly, or primary repository branch
@@ -1505,6 +1781,7 @@ mediate	v.	中介调节；在因果路径中起桥梁作用	act as an intermedia
 medium	n.	介质；中等规模	transmission channel or intermediate size
 meet	v.	遇见（词）；满足（条件）	encounter while reading, or satisfy a criterion
 member	n.	成员；元素	belonging item or team participant
+memorization	n.	记忆（过拟合式死记样本）	storing specific training instances rather than learning general rules
 memory	n.	记忆；内存	human retention or RAM storage
 mention	v.	提及；提到	refer to briefly in text
 merge	v.	合并（Git 分支或数据合并）	combine two branches, datasets, or blocks cleanly
@@ -1550,8 +1827,10 @@ model	n.	模型；v. 建模	mathematical or neural representation of a system
 moderate	v.	调节（交互作用）；adj. 适度的	influence the strength of a relationship, or medium in degree
 modern	adj.	现代的	contemporary and up to date
 modest	adj.	适度的；温和的（提升幅度）	moderate and realistic rather than huge
+modification	n.	修改；改动	targeted change made to a method or artifact
 modify	v.	修改；调整模型或流程	make targeted changes to improve or adapt something
 modular	adj.	模块化的；由独立可替换部件组成的	composed of decoupled, interchangeable components
+modulate	v.	调制；调节	adjust the amplitude, weight, or strength of a signal
 module	n.	模块	self-contained code or architectural unit
 momentum	n.	动量（加速梯度下降并抑制振荡）	accumulated past gradient term accelerating and smoothing optimization
 monitor	n.	显示器；v. 监控	display screen, or to observe status continuously
@@ -1567,7 +1846,9 @@ mouse	n.	鼠标	pointing device controlling screen cursor
 move	v.	移动；迁移	change location or advance to the next stage
 MSE	abbr.	均方误差（Mean Squared Error）	average squared difference between predicted and true values
 multi	pref.	多的（如多模态、多平台）	involving more than one
+multi-head	adj.	多头的（并行多子空间注意力）	using multiple parallel attention subspaces simultaneously
 multicollinearity	n.	多重共线性；多个自变量高度相关	high linear intercorrelation among multiple predictor variables
+multilingual	adj.	多语言的	supporting or trained across multiple natural languages
 multimodal	adj.	多模态的；同时处理多种数据形式的	combining multiple data modalities such as text, vision, and audio
 multiple	adj.	多个的；n. 倍数	more than one, or integer product
 multiply	v.	相乘；成倍增长	perform multiplication or increase manifold
@@ -1578,6 +1859,7 @@ mutual	adj.	相互的；双向的	shared equally between two parties or variable
 mutual information	phr.	互信息；衡量两随机变量共享信息量	measure of mutual statistical dependence between two random variables
 naive	adj.	朴素的；不做复杂建模的简单基线	simple and direct without sophisticated modeling assumptions
 name	n.	名称；命名	identifying label
+narrative	n.	叙述；叙事主线	coherent story or explanatory thread
 narrow	adj.	狭窄的；v. 缩小范围	limited in width or scope, or to focus down
 native	adj.	原生的（调用操作系统原生 API）	built directly on the host OS APIs and conventions
 natural	adj.	自然的（如自然语言）	occurring organically or intuitive
@@ -1588,6 +1870,7 @@ nearly	adv.	几乎；将近	almost completely
 neat	adj.	整洁的；利落的	clean, orderly, and well-crafted
 necessary	adj.	必要的	required for a condition to hold
 necessary condition	phr.	必要条件	condition that must hold for a statement or outcome to be true
+necessitate	v.	需要；迫使	make necessary as a logical consequence
 need	n.	需求；v. 需要	requirement or necessity
 negate	v.	取反；否定	reverse truth value or sign
 negative	adj.	负的；阴性的；负样本	less than zero, absent condition, or contrasting example
@@ -1596,6 +1879,7 @@ negligible	adj.	可忽略不计的；极微小的	so small or minor as to have v
 neighbor	n.	邻居（如最近邻 nearest neighbor）	nearby point or adjacent node
 neighborhood	n.	邻域	local region immediately surrounding a point
 nest	v.	嵌套	place one structure inside another
+nested	adj.	嵌套的	contained recursively within another structure
 net	adj.	净（净收益）；n. 网络	overall after deductions, or neural network
 network	n.	网络（神经网络或计算机网络）	interconnected system of nodes or computers
 neural	adj.	神经的；神经网络的	relating to biological neurons or artificial neural networks
@@ -1613,6 +1897,8 @@ non-linear	adj.	非线性的	not proportional or straight-line in response
 non-trivial	adj.	非平凡的；有实质难度或意义的	requiring genuine insight or effort rather than being obvious
 non-zero	adj.	非零的	having value different from zero
 none	pron.	空值；无	no item or absent optional value
+nonlinear	adj.	非线性的	not obeying proportionality or superposition
+nonlinearity	n.	非线性；非线性激活	departure from linear response, such as an activation function
 nonparametric	adj.	非参数的；不对分布形式做固定参数假设的	making no fixed finite-dimensional parametric assumption on distributions
 norm	n.	范数（如 L2 范数）；规范	function assigning a non-negative length to a vector or matrix
 normal	adj.	正态的；法向的；正常的	Gaussian distributed, perpendicular, or standard
@@ -1624,12 +1910,14 @@ notation	n.	记号；数学符号约定	system of symbols used to represent math
 note	n.	笔记；Anki 笔记；v. 指出	annotation, flashcard record, or to observe explicitly
 notice	v.	注意到；n. 提示条	become aware of, or brief UI notification
 notion	n.	概念；观念	general concept or mathematical idea
+notorious	adj.	臭名昭著的；众所周知难以处理的	well known for a difficult or undesirable property
 notwithstanding	prep.	尽管；虽然存在（某限制）	in spite of; without being prevented by
 novel	adj.	新颖的；此前未提出过的	new and original compared with prior work
 novelty	n.	创新性；新颖度	quality of introducing original ideas or methods
 NP-complete	adj.	NP 完全的（最难的一类 NP 问题）	in NP and at least as hard as every other problem in NP
 NP-hard	adj.	NP 难的；至少与所有 NP 问题同样困难	at least as computationally hard as the hardest problems in NP
 nuance	n.	细微差别；微妙之处	subtle distinction in meaning, behavior, or performance
+nuanced	adj.	细致的；有微妙差别的	characterized by subtle distinctions and careful qualification
 null	adj.	空的；零假设的	absent value or baseline no-effect hypothesis
 null hypothesis	phr.	零假设；假设无效应或无差异的基准命题	default statistical hypothesis assuming no effect or no difference
 number	n.	数量；编号	numerical count or identifier
@@ -1638,7 +1926,9 @@ numerous	adj.	众多的；大量的	many in number
 obey	v.	遵守（规律或规则）	conform strictly to a rule or invariant
 object	n.	对象；目标物体	distinct item, software instance, or visual target
 objective	n.	目标函数；优化目标；adj. 客观的	function being optimized, or unbiased by personal judgment
+oblivious	adj.	无感知的（如不经意传输/未察觉）	unaware of or invariant to underlying details
 obscure	v.	遮蔽；使模糊不清	hide or make difficult to understand
+observable	adj.	可观测的	directly measurable in data or experiments
 observation	n.	观测值；实证观察	single measured data point or empirical remark
 observational	adj.	观察性的（无随机干预的数据研究）	studying outcomes without researcher-assigned interventions
 observe	v.	观测；观察到	perceive or record empirically
@@ -1648,6 +1938,7 @@ obtain	v.	获得；取得	acquire or compute a result
 obviate	v.	免除；消除对某步骤或假设的需要	remove the need for a requirement, step, or difficulty
 obvious	adj.	显而易见的	immediately clear without deep analysis
 occasion	n.	场合；某次发生	particular instance or time
+occlusion	n.	遮挡（视觉中物体被挡住）	blockage of one object's view by another
 occupy	v.	占据（内存、屏幕空间或端口）	take up space, memory, or a resource
 occur	v.	发生；出现	take place or appear
 occurrence	n.	出现；词项在语料中出现的次数	instance of an event or term appearing in data
@@ -1664,9 +1955,11 @@ omission	n.	遗漏；省略	act of leaving something out
 omit	v.	省略；漏掉（某变量或步骤）	leave out or exclude intentionally or accidentally
 on-demand	adj.	按需的；用到时再加载的	loaded or computed only when explicitly requested
 once	adv.	一旦；一次	a single time, or as soon as a condition holds
+one-shot	adj.	单样本的	learning or generalizing from a single example
 ongoing	adj.	持续进行中的	currently in progress
 online	adj.	在线的；流式实时的	connected to network or updating incrementally per sample
 onset	n.	起始阶段；发作	beginning of a phenomenon or condition
+ontology	n.	本体（领域概念与关系体系）	formal structured representation of concepts and their relations
 opaque	adj.	不透明的；难以审查内部机理的	not transparent or hard to inspect internally
 open	adj.	开放的；开源的；v. 打开	publicly accessible or to launch a file/window
 open-ended	adj.	开放式的；无单一固定答案的	allowing unconstrained, diverse responses or exploration
@@ -1682,10 +1975,13 @@ opposite	adj.	相反的；对侧的	completely contrary or on the other side
 opt	v.	选择（opt in 主动启用 / opt out 退出）	make a deliberate choice
 optical	adj.	光学的（如光学字符识别 OCR）	relating to light or visual imaging
 optimal	adj.	最优的；在给定准则下达到极值的	best possible under a specified objective and constraints
+optimality	n.	最优性	property of attaining the global or local optimum
 optimization	n.	优化；寻找目标函数极值的过程	process of finding inputs that minimize or maximize an objective
 optimize	v.	优化；求最优解	improve efficiency or find extreme values of an objective
+optimum	n.	最优解；最适值	best achievable point
 option	n.	选项；可选配置	configurable choice
 optional	adj.	可选的；非必填的	not mandatory; may be omitted
+oracle	n.	预言机（理想上界参考）	hypothetical ideal solver providing ground-truth answers
 orbit	n.	轨道；演化轨迹	periodic path in dynamical or physical systems
 order	n.	顺序；阶数；数量级	arrangement, derivative degree, or scale
 order of magnitude	phr.	数量级（约十倍差距）	factor of roughly ten in scale or size
@@ -1718,6 +2014,7 @@ outstanding	adj.	尚未完成的；杰出的	still pending resolution, or except
 outweigh	v.	超过；利大于弊	exceed in importance, weight, or benefit
 overall	adj.	整体的；总体的	taking all components together
 overcome	v.	克服；攻克（障碍）	successfully resolve a difficulty
+overfit	v.	过拟合	fit training noise too closely, hurting test generalization
 overfitting	n.	过拟合；过度记忆训练噪声而损害泛化	fitting training noise so closely that unseen-data accuracy degrades
 overflow	n.	溢出（横向排版溢出或数值溢出）	exceeding available bounds or numeric range
 overhaul	n.	全面重构升级	thorough redesign and repair of a system
@@ -1730,9 +2027,11 @@ oversight	n.	疏漏；监督	unintentional omission or governance review
 overstate	v.	夸大（实验效果或能力）	exaggerate beyond what evidence supports
 overview	n.	概览；总览	high-level summary of structure or status
 overwhelm	v.	压垮；信息过载	exceed cognitive or system capacity
+overwhelming	adj.	压倒性的；极其庞大的	so large or strong as to dominate completely
 overwrite	v.	覆盖写入	replace existing content with new data
 owe	v.	归因于（owing to 由于）	be attributable to a cause
 own	adj.	自己的；v. 拥有（所有权）	belonging exclusively or holding ownership
+p-value	n.	p 值（显著性概率）	probability of observing a test statistic at least as extreme under the null
 pace	n.	步伐；速率	speed of progress or execution
 pack	v.	打包；压缩封装	combine assets or bytes into a single archive
 package	n.	安装包；软件包	bundled software archive or module
@@ -1745,10 +2044,13 @@ panel	n.	面板（如 macOS 原生非激活 `NSPanel`）	floating auxiliary wind
 panic	n.	崩溃（Rust 不可恢复 panic）	unrecoverable runtime abort in Rust
 paper	n.	学术论文；纸张	scholarly research article or physical sheet
 paradigm	n.	范式；某领域的典型理论或方法模式	dominant conceptual pattern or framework guiding research
+paradox	n.	悖论	seemingly self-contradictory statement or counterintuitive result
 parallel	adj.	并行的；平行的	executing simultaneously or equidistant
 parallelism	n.	并行性；多核同时执行以加速计算	simultaneous execution of computations across multiple units
 parameter	n.	参数；模型内部可学习的权重或分布常量	numerical quantity defining a model or learned during training
+parameterize	v.	参数化	express a family of functions or curves via explicit parameters
 parametric	adj.	参数化的；假设分布由有限个参数刻画的	assuming a fixed finite-dimensional functional form
+paramount	adj.	至关重要的；首要的	of supreme importance
 Pareto optimal	phr.	帕累托最优的（无法在不损及他项时改进某项）	state where no objective can be improved without worsening another
 parity	n.	一致对齐（如中英文键对齐、双平台能力对齐）	equivalence across languages, platforms, or versions
 parse	v.	解析（将文本或 JSON 转为结构化对象）	analyze raw text into structured data
@@ -1756,6 +2058,7 @@ parser	n.	解析器	component that decodes structured syntax
 parsimonious	adj.	简约的；用尽可能少的参数解释现象的	achieving strong explanatory power with minimal complexity
 part	n.	部分；词性（part of speech）	component of a whole or grammatical category
 partial	adj.	部分的；偏（如偏导数）	incomplete, or holding other variables fixed
+participant	n.	受试者；参与者	human subject taking part in an experiment
 participate	v.	参与	take part in a study, protocol, or community
 particle	n.	粒子	tiny localized physical object or sample in filtering
 particular	adj.	特定的；具体的	specific rather than general
@@ -1768,6 +2071,7 @@ pasteboard	n.	剪贴板（macOS `NSPasteboard`）	macOS system clipboard service
 patch	n.	补丁；小修复	targeted code fix for a specific bug
 path	n.	路径（文件路径或因果路径）	filesystem location or sequence of edges
 pathogen	n.	病原体	microorganism or agent capable of causing disease
+pathway	n.	通路（信号通路/神经通路）	biological or computational route of signal propagation
 patient	n.	患者（临床研究对象）	person receiving medical evaluation or care
 pattern	n.	模式；规律	recurring regular structure in data or code
 pause	v.	暂停	temporarily halt execution
@@ -1846,13 +2150,16 @@ plugin	n.	插件	modular add-on extending core functionality
 plural	adj.	复数的	referring to more than one item
 point	n.	点；要点；v. 指向	coordinate, key argument, or reference
 pointer	n.	指针；鼠标光标	memory address or screen cursor
+pointwise	adj.	逐点的（独立作用于每个位置）	applied independently at each coordinate or token position
 poise	v.	准备就绪	be positioned ready for action
+polar	adj.	极坐标的；极性的	expressed via radius and angle, or having opposite poles
 polarity	n.	极性（情感正负或电极正负）	positive/negative orientation
 policy	n.	策略（强化学习中从状态到动作的映射）	mapping from states to actions in reinforcement learning
 polish	v.	打磨；精修细节	refine UX, copy, or visual finish to high quality
 poll	v.	轮询（定时查询状态）	repeatedly check status at intervals
 polynomial	adj.	多项式级的；n. 多项式	expression of powers and coefficients, or scaling as a power of input size
 pool	n.	池化（pooling）；资源池	downsampling aggregation or reusable resource set
+pooling	n.	池化（如最大池化、平均池化）	aggregating local features into a compact summary
 poor	adj.	较差的；不理想的	low in quality or performance
 popular	adj.	热门的；主流广受欢迎的	widely used and favored by users
 populate	v.	填充（字段或列表）	fill in data entries automatically
@@ -1862,6 +2169,7 @@ portable	adj.	可移植的；跨平台的	working smoothly across different envi
 portion	n.	一部分；占比	subset or fraction of a whole
 pose	v.	构成（威胁或挑战）；n. 姿态	present a problem/risk, or spatial orientation
 position	n.	位置；坐标；立场	location on screen, in sequence, or strategic stance
+positional encoding	n.	位置编码	representation injecting token order into order-agnostic models
 positive	adj.	正的；阳性的；正样本	greater than zero, present condition, or matching example
 positivity	n.	正定性；正向性假设	condition requiring values or probabilities to remain strictly positive
 possess	v.	具备；拥有	hold a property or capability
@@ -1881,14 +2189,18 @@ pragmatic	adj.	务实的；注重工程实践可行性的	focused on practical e
 praise	v.	称赞	express strong approval
 precede	v.	先于；在……之前出现	come immediately before in time or order
 precedent	n.	先例	earlier case serving as a guide
+preceding	adj.	前述的；紧接在前的	occurring immediately before
 precise	adj.	精确的；严密的	exact and free from vagueness
 precision	n.	精确率（查准率）；数值精度	fraction of positive predictions that are correct, or numerical bit width
+precision-recall	n.	精确率-召回率（权衡/曲线）	evaluation tradeoff between positive predictive value and sensitivity
 preclude	v.	排除；使某情况不可能发生	prevent from happening or rule out as impossible
 precondition	n.	前置条件	requirement that must hold before an operation starts
 precursor	n.	前驱体；先导工作	earlier substance, event, or work that leads to a later one
 predicate	n.	谓词；逻辑判断条件	boolean-valued function or logical assertion over variables
 predict	v.	预测	estimate an unseen or future outcome
 prediction	n.	预测结果	model output estimating an unknown value
+predictive	adj.	预测性的	informative for forecasting future or unseen outcomes
+predictor	n.	预测变量；特征变量	independent input variable used to forecast an outcome
 predominant	adj.	占主导的；最普遍的	most common, influential, or noticeable
 prefer	v.	偏好；优先选用	favor over alternatives
 preference	n.	偏好设置（如主题、语言偏好）	user-chosen setting or ranking priority
@@ -1896,6 +2208,7 @@ prefix	n.	前缀	leading characters at the start of a string
 preliminary	adj.	初步的；预备性的（如预备知识章节）	introductory, foundational, or early-stage
 premise	n.	前提；逻辑推理的出发命题	statement assumed as a basis for an argument
 prepare	v.	准备；预处理	get data, assets, or steps ready
+preprocess	v.	预处理	clean and transform raw data before modeling
 prerelease	n.	预发布版（测试版 Release）	early preview release prior to stable launch
 prescribe	v.	规定；开具处方	specify authoritatively as a rule or treatment
 presence	n.	存在；存在标记	fact of being present without exposing raw content
@@ -1905,13 +2218,16 @@ preset	n.	预设（一键服务商配置预设）	preconfigured set of recommend
 press	v.	按下（快捷键）	depress a key or button
 pressure	n.	压强；压力	force per unit area or urgent demand
 presume	v.	推定；假定	assume true in the absence of contrary evidence
+pretrain	v.	预训练	train a model on broad data before task-specific adaptation
 pretraining	n.	预训练；在大规模通用语料上的初始训练	initial large-scale training before task-specific adaptation
 prevail	v.	盛行；占上风	be dominant or widely adopted
 prevalent	adj.	普遍流行的；高频出现的	widespread and frequently encountered
 prevent	v.	防止；阻止	stop an unwanted event from happening
 preview	n.	预览；macOS「预览」应用	advance view, or macOS built-in PDF viewer Preview
 previous	adj.	先前的；上一个的	immediately preceding in time or sequence
+previously	adv.	先前；此前	at an earlier time or in prior work
 price	n.	价格；API 计费单价	monetary cost per unit
+prima facie	adj.	表面上的；初步成立的	accepted as true or sufficient at first impression unless rebutted
 primal	adj.	原始的（优化中的原问题，与对偶相对）	original optimization problem paired with a dual formulation
 primary	adj.	首要的；主（如主显示器、主任务）	main or highest priority
 prime	adj.	素数的；首要的	divisible only by 1 and itself, or of first importance
@@ -1940,8 +2256,10 @@ profile	n.	配置文件；性能画像	set of saved settings or runtime performa
 profiling	n.	性能剖析；定位耗时与内存热点	measuring runtime and memory usage to locate bottlenecks
 profit	n.	利润；受益	net gain after costs
 profound	adj.	深远的；深刻的	deep and far-reaching in significance
+prognosis	n.	预后（医学病程预测）	forecast of the likely course of a disease
 program	n.	程序；计划	executable software or structured initiative
 progress	n.	进展；进度	forward movement toward a goal
+progressive	adj.	渐进的；逐步推进的	advancing steadily in stages
 prohibit	v.	禁止（如禁止复制的 PDF）	formally forbid or block
 prohibitive	adj.	高得令人望而却步的（成本或复杂度）	so high in cost or complexity as to prevent practical use
 project	n.	项目；v. 投影	organized work repo, or map vectors to a subspace
@@ -1953,17 +2271,21 @@ promise	v.	承诺；n. 前景潜力	commit to a guarantee, or show encouraging p
 promising	adj.	有前景的；初显成效的	showing strong signs of future success
 promote	v.	推广；提升层级	publicize or elevate to a higher tier
 prompt	n.	提示词；引导大语言模型生成的输入文本	input instruction or context given to a language model
+promulgate	v.	颁布；推广；宣扬	officially announce or widely promote a rule or idea
 prone	adj.	易于出错或发生某问题的（error-prone）	having a high tendency toward a flaw
 proof	n.	数学证明；验证证据	rigorous logical demonstration establishing truth
 proof of concept	phr.	概念验证；验证想法可行性的最小原型	minimal prototype demonstrating that an idea is feasible
 propagate	v.	传播（如误差传播、梯度传播、信号传播）	transmit or spread values, signals, or errors through a structure
+propagation	n.	传播（如前向/反向传播）	transmission of signals or gradients across stages
 propensity	n.	倾向得分；接受某种处理的概率	probability of receiving a treatment given observed covariates
 proper	adj.	恰当的；合规的	correct and suitable for the context
 property	n.	性质；数学或物理属性	characteristic attribute or invariant held by an object
 proportion	n.	比例；占比	share or ratio of a part relative to the whole
+proportional	adj.	成比例的	having a constant ratio to another quantity
 proportionate	adj.	成比例的；相称的	scaled appropriately relative to another quantity
 proposal	n.	提案；方案建议	structured plan put forward for review
 propose	v.	提出（新方法、模型或假设）	put forward a new method, architecture, or hypothesis
+proposition	n.	命题	formal statement capable of being true or false
 prospect	n.	前景；可能性	anticipated future outcome
 prospective	adj.	前瞻性的（随时间向前追踪的研究）	following subjects forward in time to observe future outcomes
 protect	v.	保护；防护	shield data, secrets, or state from harm
@@ -1999,6 +2321,7 @@ quantile	n.	分位数	cut point dividing a probability distribution into equal-p
 quantitative	adj.	定量的；基于数值测量与统计检验的	measured and expressed numerically
 quantity	n.	数量；物理量	measurable numerical amount
 quantization	n.	量化；用低比特表示模型权重以压缩加速	mapping continuous weights or values to lower-bit discrete representations
+quantize	v.	量化（降精度离散化）	map continuous values to discrete low-bit levels
 quantum	n.	量子；最小离散能量单位	smallest discrete unit of a physical property
 quarter	n.	四分之一；季度	one-fourth share or three-month period
 quartile	n.	四分位数	one of the three cut points dividing sorted data into four equal quarters
@@ -2018,6 +2341,7 @@ RAG	abbr.	检索增强生成（Retrieval-Augmented Generation）	augmenting lang
 raise	v.	提出（问题）；抛出（异常）；提高	bring up an issue, throw an error, or increase
 random	adj.	随机的	chosen by chance without deterministic pattern
 randomization	n.	随机化；随机分组以消除混杂偏差	random assignment of subjects to eliminate selection bias
+randomize	v.	随机化（如随机对照试验）	assign randomly to eliminate selection bias
 randomized	adj.	随机化的（如随机对照试验）	assigned by chance to ensure unbiased comparison
 range	n.	范围；区间；选中文本区间	span between lower and upper bounds
 rank	n.	秩（矩阵的线性无关行列数）；排名	dimension of a matrix's column space or ordered position
@@ -2034,22 +2358,28 @@ reaction	n.	反应；反馈	response to a stimulus or chemical transformation
 read	v.	阅读；读取	interpret text or fetch stored data
 readability	n.	可读性	ease with which text or code can be read
 reader	n.	阅读器（PDF 阅读器）；论文读者	PDF viewing software or person reading papers
+readily	adv.	容易地；毫不费力地	easily and without difficulty
 ready	adj.	就绪的；可直接使用的	prepared for immediate use
 reagent	n.	试剂；用于化学或生物反应的物质	substance used to cause or detect a chemical reaction
 real	adj.	真实的；实数的	genuine in real-world use, or belonging to real numbers
 real-time	adj.	实时的；在严格低延迟期限内响应的	processing inputs fast enough to respond immediately
+real-world	adj.	真实世界的；实际场景的	occurring in practical environments outside controlled benchmarks
 realistic	adj.	切合实际的	reflective of real-world constraints
 realize	v.	实现；意识到	bring into concrete existence or recognize clearly
 reason	n.	原因；v. 推理	underlying cause or logical inference
+reasonable	adj.	合理的；适度的	sound, fair, and within sensible bounds
 reasoning	n.	推理（如大模型的思考推理链）	step-by-step logical derivation
 reassure	v.	让……放心；消除顾虑	give confidence and reduce anxiety
 rebuild	v.	重新构建（编译打包）	compile and package again from source
 recall	n.	召回率（查全率）；记忆回想	fraction of actual positives correctly identified, or memory retrieval
 receive	v.	接收；收到	obtain an incoming message or response
+receiver operating characteristic	n.	受试者工作特征（ROC 曲线）	curve plotting true positive rate against false positive rate
 recent	adj.	最近的；近期的	occurring not long ago
+receptive	adj.	感受（如感受野 receptive field）；乐于接受的	region of input space influencing a neuron
 recipe	n.	配方；标准步骤方案	repeatable set of steps producing a reliable result
 recipient	n.	接收方	intended target of a message or action
 reciprocal	n.	倒数；adj. 互惠的	multiplicative inverse (1/x) or mutual
+recognition	n.	识别；辨认；认可	identification of patterns, objects, or prior work
 recognize	v.	识别；认出（单词）	identify from prior knowledge or pattern
 recommend	v.	推荐；建议	suggest as the preferred option
 reconcile	v.	调和；消除两个结论或结果间的矛盾	resolve apparent inconsistencies between findings or models
@@ -2059,15 +2389,18 @@ recover	v.	恢复；从异常中断中回收状态	restore normal state after cr
 rectify	v.	纠正；整流	correct an error or convert alternating to direct signal
 recurrence	n.	递推关系；循环复现	relation defining a sequence term from earlier terms, or repeated occurrence
 recurrent	adj.	循环的（如循环神经网络）	feeding previous outputs back as inputs across time steps
+recursion	n.	递归	defining a function or structure in terms of itself
 recursive	adj.	递归的；函数直接或间接调用自身的	defined or computed in terms of smaller instances of itself
 reduce	v.	减少；归约（问题归约）	decrease in amount or transform one problem into another
 reduction	n.	降维；缩减；归约	decreasing dimensionality, cost, or complexity
+redundancy	n.	冗余	duplication beyond what is strictly needed
 redundant	adj.	冗余的；重复且可裁剪而不损信息的	duplicative or unnecessary for preserving core information
 refer	v.	参考；指代	point to a source or antecedent
 reference	n.	参考文献；参照基准	cited source or baseline for comparison
 refine	v.	精化；进一步微调改进	make fine improvements to increase precision or quality
 reflect	v.	反映；体现	accurately mirror underlying truth or state
 reformulate	v.	重新建模表述	recast a problem into a more tractable equivalent form
+refrain	v.	克制；避免做	deliberately abstain from an action
 refresh	v.	刷新（状态或缓存）	reload current state from source
 refuse	v.	拒绝（拦截不安全请求）	decline or block an invalid operation
 refute	v.	反驳；以证据证伪某命题	prove a claim or hypothesis to be false
@@ -2076,11 +2409,14 @@ regardless	adv.	无论；不顾	without being affected by a factor
 regime	n.	区间；运行机制（如低数据区间、过参数化区间）	distinct operating range where a system follows characteristic behavior
 region	n.	区域（如截屏裁剪区域）	bounded spatial area
 register	v.	注册（全局快捷键或命令）	bind a handler or shortcut with the system
+regress	v.	回归（拟合连续输出）	predict a continuous value from features
 regression	n.	回归；预测连续值；软件性能回退	predicting continuous targets, or unintended loss of prior working behavior
 regression discontinuity	phr.	断点回归设计（因果推断方法）	causal inference method exploiting a sharp threshold for treatment assignment
 regular	adj.	规则的；常规的	following a consistent pattern
 regularization	n.	正则化；施加约束以防止过拟合	adding penalties or constraints to reduce overfitting and improve generalization
+regularize	v.	正则化	penalize complexity to prevent overfitting
 regulate	v.	调控；调节	control or maintain within target bounds
+reinforce	v.	强化（如强化学习）；加固	strengthen behavior via rewards or support a claim
 reinforcement	n.	强化；通过奖励信号学习策略	strengthening behaviors based on reward feedback
 reject	v.	拒绝（拒绝零假设或拒绝无效输入）	dismiss a hypothesis or disallow invalid input
 relate	v.	关联；与……相关	connect logically or statistically
@@ -2095,6 +2431,7 @@ reliability	n.	可靠性；稳定性	consistency and dependability over repeated
 reliable	adj.	可靠的；结果稳定可复现的	consistently accurate and dependable across repeated runs
 relief	n.	缓解；解脱	reduction of friction or difficulty
 reluctant	adj.	不情愿的；顾虑重重的	hesitant due to friction or distrust
+rely	v.	依赖；依靠	depend on a component or assumption
 rely on	phr.	依赖于；以……为基础	depend on a component, assumption, or data source
 remain	v.	保持；仍然存在	continue to be in a state
 remainder	n.	余数；剩余部分	what is left over after division or removal
@@ -2111,12 +2448,15 @@ repair	v.	修复	restore broken behavior to working order
 repeat	v.	重复（重复遇见或重复实验）	occur or perform more than once
 replace	v.	替换；取代	substitute one item for another
 replay	v.	重放（历史记录或事件重放）	re-execute recorded events to verify determinism
+replicability	n.	可重复性（新数据上重现结论）	obtaining consistent findings across new data or experiments
 replicate	v.	复现（实验）；数据副本复制	reproduce an experiment independently or copy data across nodes
 replication	n.	复现；副本同步	independent repetition of a study or maintaining synchronized data copies
 reply	v.	回复；响应	respond to a message or request
 report	n.	报告；v. 汇报（如实报告缺陷）	structured summary or to disclose findings
+repository	n.	代码仓库；存储库	version-controlled collection of code or data
 represent	v.	表征；代表	encode or stand for an entity or concept
 representation	n.	表征；表示（特征向量或内部编码）	structured encoding of raw data capturing salient semantics
+representative	adj.	有代表性的	accurately reflecting the broader population
 reproduce	v.	复现（实验结果或 Bug）	recreate the same result or failure independently
 reproducibility	n.	可复现性；他人按同样步骤重现结果的能力	ability of independent researchers to obtain the same results
 request	n.	请求（HTTP 请求）；v. 请求权限	message sent to a service or prompt for authorization
@@ -2128,14 +2468,18 @@ reserve	v.	预留（空间或资源）	set aside for dedicated use
 reset	v.	重置（如重置卡死的 TCC 权限）	restore to a clean initial state
 reside	v.	驻留（驻留托盘或位于某目录）	remain located or running in a place
 residual	n.	残差（观测与预测之差）；残差连接	difference between observed and predicted values, or skip connection
+residual connection	n.	残差连接；跳跃连接	shortcut path adding a layer's input directly to its output
 resilience	n.	韧性；容错恢复力	ability to recover smoothly from failures
 resilient	adj.	有弹性的；抗故障恢复能力强的	able to withstand or recover quickly from faults or perturbations
 resist	v.	抵抗；抗干扰	withstand noise, perturbation, or attack
+resistance	n.	阻力；耐药性；抗性	opposition to flow, drugs, or perturbation
 resolution	n.	分辨率；消解（如冲突解决）	level of spatial/temporal detail, or settling of a conflict
 resolve	v.	解析；解决（冲突或链接）	settle an issue or map an identifier to its target
 resonance	n.	共振；谐振	amplified oscillation when driven near a natural frequency
+resort	v.	诉诸；求助于（备用方案）	fall back on a secondary strategy when primary fails
 resource	n.	资源（文件资源或计算资源）	bundled asset, memory, or compute supply
 respect	n.	方面（with respect to 关于）	particular aspect or variable
+respective	adj.	各自的；分别的	belonging individually to each item just mentioned
 respectively	adv.	分别地（按前文顺序一一对应）	separately and in the exact order previously mentioned
 respond	v.	响应；回复	react to an input or request
 response	n.	响应（API 返回报文）	reply returned by a server or system
@@ -2144,6 +2488,7 @@ rest	n.	其余部分；静止状态	remaining items or inactive state
 restore	v.	恢复（剪贴板原内容或浮窗）	return to a previous saved state
 restrain	v.	抑制；约束	hold back or limit
 restrict	v.	限制；限定范围	limit the scope, domain, or allowable values
+restriction	n.	限制条件	constraint narrowing allowable choices
 result	n.	结果；实验产出	outcome produced by an operation or study
 resume	v.	恢复继续（暂停后的任务）	continue after a pause
 retain	v.	保留；留存（知识、记忆或用户）	keep or continue to hold information, state, or users
@@ -2163,7 +2508,9 @@ revisit	v.	重温；再次回到（某词或某议题）	return to review or re-
 reward	n.	奖励（强化学习中的标量反馈信号）	scalar feedback signal evaluating an agent's action
 rich	adj.	丰富的（富含上下文信息）	containing abundant useful detail
 rid	v.	摆脱；消除	free from an unwanted issue
+ridge	n.	岭（如岭回归 L2 正则）	L2-regularized regression or elevated crest
 rigid	adj.	僵硬的；死板的	inflexible and unable to adapt
+rigor	n.	严谨性；严密性	strict mathematical or methodological thoroughness
 rigorous	adj.	严谨的；数学或实验上高度严格的	thorough, exact, and adhering strictly to formal standards
 rise	v.	上升；兴起	increase in value or prominence
 risk	n.	风险	possibility of an adverse outcome
@@ -2174,6 +2521,7 @@ roadmap	n.	路线图	phased strategic plan of upcoming milestones
 robust	adj.	稳健的；鲁棒的；抗噪声或分布偏移强的	performing reliably despite noise, outliers, or perturbations
 robustness	n.	鲁棒性；稳健性	ability to maintain performance under perturbations or shifts
 ROC	abbr.	受试者工作特征曲线	curve plotting true positive rate against false positive rate
+role	n.	作用；角色	function played within a larger system
 root	n.	根（根目录、根因、方程根）	top directory, underlying cause, or zero of a function
 rotate	v.	旋转；轮换（密钥）	turn around an axis or replace credentials periodically
 ROUGE	abbr.	摘要评测指标（基于召回率的重叠度）	recall-oriented n-gram metric for evaluating text summarization
@@ -2187,23 +2535,31 @@ rule	n.	规则；原则	explicit directive governing behavior
 rule of thumb	phr.	经验法则；简便实用但不保证严格的准则	practical heuristic based on experience rather than exact proof
 run	v.	运行；执行；n. 单次运行	execute code, tests, or a CI workflow
 runtime	n.	运行时（运行环境或运行耗时）	execution environment or duration while running
+sacrifice	v.	牺牲（以换取另一指标）	give up some performance on one metric to gain on another
 safe	adj.	安全的；不损坏原数据的	protected against errors, leaks, or data loss
 safeguard	n.	护栏；保护机制	defensive measure preventing failures or leaks
+safety	n.	安全性	freedom from harmful failures or unsafe outputs
 sake	n.	目的（for the sake of 为了）	purpose or benefit of something
+salience	n.	显著性（视觉或特征重要性）	prominence drawing visual or model attention
 salient	adj.	显著的；最突出关键的特征	most noticeable, prominent, or important
 same	adj.	相同的	identical or unchanged
 sample	n.	样本；v. 采样	subset drawn from a population, or the act of drawing observations
 sampling	n.	采样；抽样方法	process of selecting observations from a distribution or population
 sandbox	n.	沙箱（受限隔离执行环境）	isolated security environment restricting system access
+sanity	n.	合理性（如 sanity check 健全性检查）	basic logical soundness check
 sanity check	phr.	冒烟/合理性检查	quick basic check verifying outputs make sense
 satisfy	v.	满足（约束、条件或签名校验）	fulfill all stated conditions
 saturate	v.	饱和；指标或梯度趋于平台不再明显增长	reach a plateau where further input produces little additional change
+saturated	adj.	饱和的（梯度或性能趋于平缓）	having reached a plateau where further change yields little effect
+saturation	n.	饱和度；饱和现象	state of reaching maximum capacity or flat gradient
 save	v.	保存；节省	persist to disk or reduce expenditure
 scalability	n.	可扩展性；随规模扩大保持性能的能力	ability of a system or algorithm to handle growing workloads smoothly
 scalar	n.	标量；单个实数值	single numerical quantity as opposed to a vector or tensor
 scale	n.	尺度；规模；v. 按比例缩放	size or resolution of data/models, or to resize proportionally
+scaling	n.	缩放；扩展规律（如 Scaling Law）	behavior of performance as compute, data, or size grows
 scan	v.	扫描（扫描版 PDF 或安全扫描）	inspect sequentially or digitize paper as images
 scarce	adj.	稀缺的；稀少的	available only in very small quantities
+scarcity	n.	稀缺性（如数据稀缺）	shortage of labeled data or resources
 scatter	v.	散射；散点分布	disperse randomly across a region
 scenario	n.	场景；假设的测试情形	specific setting or sequence of conditions under study
 schedule	n.	排程（复习间隔排程）；v. 定时调度	plan timing of future reviews or tasks
@@ -2218,9 +2574,11 @@ screen	n.	屏幕；v. 筛选	display monitor, or to filter candidates
 screenshot	n.	截屏；界面截图	captured static image of a screen region
 script	n.	脚本	automated sequence of commands
 scroll	v.	滚动（页面或浮窗正文）	move content vertically or horizontally in a viewport
+scrutinize	v.	仔细审查；细查	examine critically in fine detail
 seamless	adj.	无缝的；顺滑无割裂感的	smooth and continuous without noticeable friction
 search	v.	搜索；检索	look up matching items in a collection or space
 second-order	adj.	二阶的（如利用海森矩阵的二阶优化）	involving second derivatives or indirect secondary effects
+secondary	adj.	次要的；二级的	less primary or derived from a first source
 section	n.	章节；区块	distinct part of a paper or UI page
 secure	adj.	安全的；v. 保护	protected against unauthorized access or leaks
 security	n.	安全性	protection of credentials, data, and execution integrity
@@ -2232,6 +2590,7 @@ segmentation	n.	分割（如图像语义分割、分词）	dividing an image, si
 select	v.	选中（划词）；选择	highlight text or choose an option
 selection	n.	选区（PDF 中高亮选中的文本）	highlighted span of text chosen by the user
 selective	adj.	选择性的；有针对性的	acting only on specific matching cases
+self-attention	n.	自注意力（机制）	attending across positions within the same sequence
 self-contained	adj.	自包含的；无需外部依赖即可独立理解或运行的	complete in itself without requiring external context or resources
 self-hosted	adj.	自建托管的	run on a user's own hardware rather than third-party cloud
 self-supervised	adj.	自监督的；从无标注数据自身构造监督信号的	learning from supervision signals automatically generated from raw data
@@ -2242,11 +2601,14 @@ send	v.	发送	transmit a message, keystroke, or request
 sense	n.	义项（词的某一特定释义）；感知	specific contextual meaning of a word
 sensitive	adj.	敏感的（如大小写敏感、敏感密钥）	affected by small variations or requiring confidentiality
 sensitivity	n.	敏感度（真阳性率）；参数敏感性	true positive rate, or how strongly output responds to input changes
+sensor	n.	传感器	device measuring a physical signal
 sentence	n.	句子；论文原句	complete grammatical unit providing context for a word
 separate	v.	分离；adj. 独立的	divide cleanly or keep distinct
 sequence	n.	序列；有序排列的元素列表	ordered list of elements such as tokens or time steps
 sequential	adj.	顺序的；逐步串联进行的	occurring in a strict step-by-step order
+serial	adj.	串行的；连续的	executed one item at a time
 serialization	n.	序列化；将内存对象编码为可存储/传输格式	converting in-memory structures into a storable or transmittable format
+series	n.	级数；时间序列；系列	sum of terms or sequence of indexed observations
 serif	n.	衬线字体（学术排版的经典字体风格）	typeface with small finishing strokes suited to scholarly text
 serve	v.	服务；充当；本地起静态服务	host content or fulfill a specific role
 server	n.	服务端；服务器	process listening for and answering client requests
@@ -2258,6 +2620,7 @@ settle	v.	敲定；稳定下来	resolve definitively or reach steady state
 setup	n.	首次配置；安装程序	initial configuration or installer package
 several	adj.	若干；几个	more than two but not many
 severe	adj.	严重的；剧烈的	intense or high-impact
+severity	n.	严重程度	degree of intensity of an error or symptom
 SGD	abbr.	随机梯度下降（Stochastic Gradient Descent）	iterative optimization updating parameters using noisy mini-batch gradients
 shadow	n.	阴影（窗口阴影）	soft drop shadow giving visual depth to floating windows
 shallow	adj.	浅层的；浮于表面的	having few layers or limited depth
@@ -2277,6 +2640,7 @@ shrink	v.	缩小；收缩	become smaller in size or scope
 shuffle	v.	随机打乱	randomize the order of items
 shut down	phr.	关停；关闭系统	stop execution cleanly
 side	n.	一侧；副作用（side effect）	edge/aspect, or unintended secondary effect
+side-effect	n.	副作用	unintended secondary consequence or state mutation
 sign	n.	符号；v. 代码签名	mathematical polarity, or cryptographically certify a binary
 signal	n.	信号；携带有效信息的成分	meaningful underlying pattern as distinguished from noise
 signature	n.	代码签名；函数签名	cryptographic identity proof or parameter contract
@@ -2284,42 +2648,54 @@ significance	n.	统计显著性；重要意义	likelihood that an observed effec
 significant	adj.	统计显著的；显著重要的	unlikely to have occurred by chance, or notably large in impact
 silent	adj.	静默的（无弹窗干扰）	executing quietly without user prompts
 similar	adj.	相似的	sharing common features or behavior
+similarity	n.	相似度（如余弦相似度）	quantitative measure of how alike two objects are
 simple	adj.	简单的；克制明了的	uncomplicated and easy to grasp
 simplify	v.	简化	reduce complexity without losing core value
 simulate	v.	仿真；模拟系统行为	imitate a real-world process using a computational model
 simulation	n.	仿真；数值模拟	execution of a model to study system dynamics
 simultaneous	adj.	同时的；同步进行的	occurring or solved at the same time
+sine qua non	n.	必要条件；不可或缺之物	an indispensable condition or requirement
 single	adj.	单一的（单主干、单实例）	only one; unified
 singular	adj.	奇异的（如不可逆的奇异矩阵）	non-invertible or exhibiting an exceptional mathematical point
 sink	n.	汇点；接收端	final destination consuming flow or data
 site	n.	网站；站点（如宣传主页）	web page or hosted site
 situate	v.	位于；置于某语境下	place within a specific context
+situation	n.	情况；情形	set of prevailing circumstances
 size	n.	大小；体积；样本量	dimensions, byte count, or sample count
 sketch	n.	草图；概要（如证明草图）	high-level outline or approximate summary
 skew	v.	偏斜；扭曲	shift asymmetrically away from center
+skewed	adj.	偏斜的；不对称的	leaning heavily toward one tail or side
 skewness	n.	偏度；衡量概率分布不对称性的三阶矩	measure of asymmetry of a probability distribution around its mean
 skill	n.	技能；可复用能力模块	reusable specialized capability or procedure
 skip	v.	跳过；略过	bypass an item or step intentionally
+skip connection	n.	跳跃连接	direct pathway bypassing one or more intermediate layers
 SLA	abbr.	服务等级协议（Service Level Agreement）	formal commitment defining expected service reliability and latency
+slack	n.	松弛变量；富余量	auxiliary variable converting an inequality to equality
 slate	n.	石板色（暗色模式深石板底色）	muted dark grey-brown tone used in dark UI themes
 sleep	v.	休眠；等待	suspend execution temporarily
 slice	n.	切片；垂直切片（vertical slice）	contiguous subrange or end-to-end thin feature cut
 slide	n.	幻灯片；滑动	presentation page or smooth motion
 slight	adj.	轻微的；微小的	very small in degree
 slim	adj.	精简轻巧的	compact and free of bloat
+slope	n.	斜率	steepness or first derivative of a line
 slot	n.	槽位；占位格	designated position holding a value or item
 slow	adj.	缓慢的	taking comparatively long time
 small	adj.	小型的；微小的	limited in size or scale
 smart	adj.	智能的；巧妙的	adaptive and well-designed
 smoke test	phr.	冒烟测试（验证最基本启动与主链路不崩溃）	basic sanity test checking launch and core path without crashing
 smooth	adj.	平滑的；连续可导且无剧烈波动的	continuously differentiable without abrupt jumps or sharp corners
+smoothing	n.	平滑处理（如标签平滑）	reducing sharp spikes or overconfidence
 snapshot	n.	快照；某一时刻状态的完整定格	point-in-time capture of system, clipboard, or database state
 snippet	n.	代码片段；原句摘录片段	short excerpt of code or text
 soft	adj.	软性的（如软删除 soft delete、软引导）	reversible or gentle rather than destructive
 software	n.	软件	executable programs and associated code
+sole	adj.	唯一的	one and only
+solely	adv.	仅仅；完全依靠	exclusively and without anything else
 solid	adj.	扎实的；可靠的	dependable, well-verified, and sturdy
 solution	n.	解；解决方案；溶液	answer to an equation/problem or liquid mixture
 solve	v.	求解；解决	find a valid answer or resolve a bug
+solver	n.	求解器	algorithm or library solving optimization/differential equations
+sophisticated	adj.	精密的；复杂的；先进的	highly developed and intricate
 sort	v.	排序；n. 种类	arrange in defined order
 SOTA	abbr.	当前最优水平（State of the Art）	highest currently achieved performance on a benchmark
 sound	adj.	严谨可靠的；n. 声音	logically valid and well-grounded
@@ -2335,11 +2711,16 @@ speak	v.	朗读发音（TTS 语音朗读）	pronounce a word aloud via speech sy
 special	adj.	特殊的；专用的	distinct from standard general cases
 specialize	v.	特化；专精于	tailor specifically for one domain or role
 specific	adj.	具体的；特异的	precisely defined and targeted
+specification	n.	规范；规格说明	detailed formal description of requirements
 specificity	n.	特异度（真阴性率）；专一性	true negative rate, or selectivity toward a particular target
 specify	v.	明确指定；规范说明	state explicitly and unambiguously
+specimen	n.	标本；试样	individual sample examined in science
+spectral	adj.	谱的（特征值/频谱）	relating to eigenvalues of a matrix or frequency spectrum
 spectroscopy	n.	光谱学；通过光谱分析物质结构	study of interaction between matter and electromagnetic radiation
 spectrum	n.	频谱；光谱；特征值谱	distribution of frequencies, wavelengths, or eigenvalues
+speculate	v.	推测；猜测	form a tentative hypothesis without conclusive proof
 speed	n.	速度；v. 加速	rate of execution or progress
+speedup	n.	加速比	ratio of baseline runtime to improved runtime
 spend	v.	花费（时间、费用或算力）	expend time, money, or resources
 sphere	n.	球面；领域	3D round surface or domain of activity
 spike	n.	尖峰；突发飙升	sharp sudden increase in load or signal
@@ -2353,15 +2734,18 @@ spurious	adj.	伪相关的；虚假而非因果的	appearing related statistical
 square	n.	平方；正方形	second power (x^2) or four-sided equal polygon
 squeeze	v.	压缩；挤压	pack tightly into less space
 stability	n.	稳定性（数值稳定或训练稳定）	resistance to divergence, oscillation, or small input perturbations
+stabilize	v.	使稳定	prevent oscillation or divergence
 stable	adj.	稳定的（稳定 ID、数值稳定、正式稳定版）	resistant to change, drift, or failure
 stack	n.	栈；技术栈；v. 堆叠	LIFO structure, technology suite, or layered assembly
 stage	n.	阶段；v. 暂存（Git stage）	distinct phase in a pipeline, or mark files for commit
+stagnate	v.	停滞不前	cease improving or advancing
 stale	adj.	过期的（语言切换后需重译的旧释义或旧缓存）	outdated relative to current settings or source state
 stall	v.	停滞；卡住	stop making progress unexpectedly
 stand	v.	代表（stand for）；站得住脚	represent or hold up under scrutiny
 standalone	adj.	独立的；自包含运行的	operating on its own without external dependencies
 standard	n.	标准；规范	widely adopted benchmark or specification
 standardize	v.	标准化（如零均值单位方差）	transform variables to a common scale such as zero mean and unit variance
+standpoint	n.	立场；视角	point of view from which a matter is evaluated
 start	v.	启动；开始	begin execution or a workflow
 startup	n.	启动阶段（应用冷启动）	initial boot sequence when launching an app
 state	n.	状态；v. 陈述	current condition of a system, or to declare explicitly
@@ -2372,6 +2756,7 @@ stationary	adj.	平稳的（统计分布不随时间平移而改变）	having st
 statistic	n.	统计量	numerical summary computed from a sample
 statistical	adj.	统计学的	based on probability and statistical analysis
 statistical power	phr.	统计检验功效（正确拒绝错误零假设的概率）	probability that a statistical test detects a true effect when present
+statistically significant	adj.	统计显著的	unlikely to arise by random chance under the null model
 status	n.	状态（如翻译状态、CI 状态）	current condition or progress indicator
 status quo	n.	现状；当前既有状态	existing state of affairs
 stay	v.	保持；留在（本地）	remain in a state or location
@@ -2381,10 +2766,14 @@ steep	adj.	陡峭的（如学习曲线陡峭）	rising sharply or difficult to c
 steer	v.	引导；调控方向	guide behavior toward a desired goal
 stem	n.	词干；v. 源于（stem from）	root form of a word, or to originate from
 step	n.	步骤；步长	single discrete stage or optimization increment
+stereotype	n.	刻板印象（模型社会偏见）	oversimplified biased generalization about a group
 stick	v.	坚持；卡住	adhere consistently or become jammed
 still	adv.	仍然；静止的	continuing up to now, or stationary
+stimulate	v.	刺激；激发	trigger activity or spur new research
 stimulus	n.	刺激；输入信号	external trigger evoking a response
+stipulate	v.	规定；明文要求	specify a condition or requirement explicitly
 stochastic	adj.	随机的；含随机过程或采样的	involving random variables or probabilistic transitions
+stochastic gradient descent	n.	随机梯度下降（SGD）	gradient descent estimated from random mini-batches
 stop	v.	停止	halt execution
 storage	n.	存储；持久化空间	medium holding data over time
 store	v.	存储；n. 存储库（如凭据库）	save durably or repository holding items
@@ -2393,6 +2782,7 @@ straightforward	adj.	直观简便的；直接明了的	uncomplicated and easy to
 strain	n.	应变；压力	deformation under stress or heavy load
 strategy	n.	策略；打法	high-level plan designed to achieve a goal
 stratified	adj.	分层的（按子群体比例抽样以保持代表性）	divided into homogeneous strata before sampling
+stratum	n.	层（分层抽样中的子层）	homogeneous subgroup within a population
 stray	adj.	杂项的；意外遗留的	unintended extra file or artifact left behind
 stream	n.	流（流式输出或字节流）	continuous sequence of chunks delivered over time
 strength	n.	强度；优势	magnitude of force or key advantage
@@ -2400,25 +2790,34 @@ strengthen	v.	强化；增强	make stronger or more resilient
 stress	n.	应力；压力测试	applied load or testing under extreme conditions
 stretch	v.	拉伸；延伸	expand beyond normal dimensions
 strict	adj.	严格的（如 Clippy `-D warnings` 严格模式）	enforcing rules without leniency
+stride	n.	步幅（卷积滑动步长）	step size by which a sliding window moves
 strike	v.	达成（平衡 strike a balance）	achieve a well-judged compromise
+striking	adj.	引人注目的；惊人的	remarkably noticeable or impressive
 string	n.	字符串	sequence of characters
+stringent	adj.	严格的；苛刻的	strict, precise, and demanding high standards
 strip	v.	剥离（如剥离代码围栏或空白）	remove outer wrappers or unwanted characters
 strive	v.	力求；致力于达成某目标	make strong effort to achieve a goal
 strong	adj.	强的；有力的（强基线）	high in performance, evidence, or intensity
 structural	adj.	结构性的；源于底层架构的	relating to underlying organization or architecture
 structure	n.	结构；数据结构	organized arrangement of components
+structured	adj.	结构化的	organized according to an explicit schema or graph
 struggle	v.	吃力；难以应对	experience difficulty achieving acceptable results
 stub	n.	桩代码；占位实现	minimal placeholder substituting for real logic
 study	n.	研究；实验；v. 学习研究	systematic investigation or act of learning
 style	n.	样式；风格	visual appearance or coding convention
 sub	pref.	子（如子层 sub-layer、子集）	underneath or subordinate part
+sub-layer	n.	子层（如 Transformer 编码器内的注意力子层）	component layer nested inside a larger transformer block
+sub-network	n.	子网络	smaller functional network embedded inside a larger model
 subject	n.	受试者；主题；adj. 受限于（subject to）	study participant, topic, or constrained by
+subjective	adj.	主观的（依赖人工感官评判）	based on personal judgment rather than objective measurement
+submission	n.	投稿；提交物	manuscript or entry submitted for review or evaluation
 submit	v.	提交（申请、表单或 PR）	send formally for review or execution
 suboptimal	adj.	次优的；未达到全局最优的	falling short of the best possible solution
 subsequent	adj.	随后的；后续的	following in time, order, or sequence
 subset	n.	子集	set whose elements are all contained within a larger set
 subspace	n.	子空间	subset of a vector space closed under linear combinations
 substantial	adj.	实质性的；幅度相当大的	large, meaningful, and consequential in size or impact
+substantially	adv.	大幅地；显著地；实质性地	to a large or meaningful extent
 substantiate	v.	证实；用充分证据支持主张	provide solid evidence proving a claim
 substitute	n.	替代品；v. 代入替换	replace one variable or component with another
 substrate	n.	底物（酶作用对象）；基底材料	molecule acted upon by an enzyme, or underlying physical layer
@@ -2428,6 +2827,7 @@ subtract	v.	相减；扣除	take one value away from another
 succeed	v.	成功；接替	achieve a desired goal or follow immediately
 success	n.	成功；通过	favorable outcome or passing check
 successive	adj.	连续相继的	following one immediately after another
+succinct	adj.	简明扼要的	brief and clearly expressed
 such	adj.	此类；如此	of the kind previously specified
 sudden	adj.	突然的	occurring abruptly without warning
 suffer	v.	遭受（性能下降或误差影响）	experience degradation or negative impact
@@ -2442,12 +2842,16 @@ suite	n.	测试套件；工具套件	cohesive collection of tests or tools
 sum	n.	总和；v. 求和	total obtained by addition
 summarize	v.	总结；生成摘要	present the main points concisely
 summary	n.	摘要；汇总	concise overview of main points
+summation	n.	求和（Σ 运算）	addition of a sequence of terms
 super	pref.	超；上层	above, beyond, or higher-order
+superficial	adj.	表面的；肤浅的	occurring only on the surface without deep structure
 superior	adj.	更优的；显著胜出的	higher in quality or performance than alternatives
 superposition	n.	叠加原理；线性叠加态	combination of multiple states or solutions by linear addition
 supervise	v.	监督；指导	oversee or provide ground-truth labels
 supervised	adj.	有监督的；依赖标注真值进行训练的	trained on input-output pairs with ground-truth labels
+supervision	n.	监督信号	labeled guidance provided during training
 supplement	n.	补充材料；v. 补充完善	additional material supporting the main text
+supplementary	adj.	补充的；附录的	provided as extra supporting detail
 supply	v.	提供；传入（参数或密钥）	provide needed input or resources
 support	v.	支持；支撑；n. 支撑集	enable compatibility, back a claim, or non-zero domain
 suppose	v.	假设；假定	assume for the sake of reasoning
@@ -2458,6 +2862,7 @@ surge	n.	激增；浪涌	sudden sharp rise
 surpass	v.	超越；在指标上明显胜过	exceed or perform better than a benchmark or prior method
 surplus	n.	盈余；过剩	amount exceeding what is required
 surprise	n.	意外；信息量（惊奇度）	unexpected result or negative log-probability
+surprising	adj.	令人惊讶的；出人意料的	unexpected relative to prior intuition
 surrogate	n.	代理模型/替代损失（用于近似难优化目标）	tractable substitute model or loss approximating a hard target
 surround	v.	环绕；上下文包围（某选词）	enclose on both sides
 survey	n.	综述论文；调研	comprehensive review of a research field
@@ -2466,24 +2871,30 @@ susceptible	adj.	易受影响的（如易受攻击或过拟合影响）	vulnerab
 suspect	v.	怀疑；推测（可能根因）	believe likely without yet having proof
 suspend	v.	挂起；暂停	pause temporarily
 sustain	v.	维持；持续支撑	keep going steadily over the long term
+sustainable	adj.	可持续的	able to be maintained long-term without exhausting resources
 SVD	abbr.	奇异值分解（Singular Value Decomposition）	factorization of a matrix into orthogonal bases and singular values
 swap	v.	交换；原子替换	exchange two values or replace atomically
 sweep	n.	超参扫描；遍历	systematic run across a grid of parameter values
 swift	adj.	迅速的	fast and prompt
 switch	v.	切换（主题、语言、协议或分支）	change from one option or state to another
 symbol	n.	符号；标识	character, icon, or mathematical notation
+symbolic	adj.	符号的（基于规则与逻辑符号）	operating on explicit discrete symbols rather than continuous vectors
 symmetric	adj.	对称的	unchanged under reversal or reflection
 symmetry	n.	对称性；变换下保持结构不变的性质	invariance of an object or law under a transformation
 symptom	n.	症状；表象（区别于根因）	observable sign of an underlying defect or disease
 sync	v.	同步	keep two copies or states consistent
+synchronize	v.	同步	align timing or state across concurrent processes
 synchronous	adj.	同步的；步调一致或阻塞等待的	coordinated in lockstep or waiting for completion before proceeding
 synergy	n.	协同效应；整体效果大于部分之和	combined effect exceeding the sum of individual contributions
 syntax	n.	句法；语法结构	formal rules governing valid structural arrangement of symbols or words
+synthesis	n.	合成；综合（如语音合成、程序合成）	combining elements to produce a new artifact or summary
 synthesize	v.	综合；合成（数据、结论或物质）	combine elements into a coherent whole or generate synthetic data
 synthetic	adj.	合成的；人工构造而非真实采集的	artificially generated rather than naturally collected
 system	n.	系统	integrated set of interacting components
 systematic	adj.	系统性的；按严格体系有条理进行的	carried out methodically according to a clear plan or structure
 table	n.	表格；数据库表	structured grid of rows and columns
+tabular	adj.	表格数据的（行样本列特征）	organized into structured rows and heterogeneous columns
+tacit	adj.	隐性的；不言而喻的	understood or implied without being stated explicitly
 tackle	v.	攻克；着手解决	confront and solve a concrete challenge
 tag	n.	标签（Git Tag 或词条标签）	named version marker or classification label
 tail	n.	尾部（分布长尾或日志末尾）	outer extreme of a distribution or end of a log
@@ -2502,6 +2913,7 @@ technique	n.	技术；技巧	specific practical method for accomplishing a task
 technology	n.	技术体系	applied scientific and engineering methods
 tedious	adj.	繁琐耗时的	repetitive, slow, and tiresome to perform manually
 telemetry	n.	遥测；远程采集运行指标	automated collection of runtime metrics from a system
+temperature	n.	温度（Softmax 平滑系数）	scaling parameter controlling randomness of softmax outputs
 template	n.	模板（如 Anki 卡片模板、图标模板）	reusable preset structure filled with dynamic fields
 temporal	adj.	时间维度的；时序的	relating to time or sequence ordering
 temporary	adj.	临时的；暂存的	lasting only briefly and not permanently kept
@@ -2510,6 +2922,7 @@ tendency	n.	趋势；倾向	recurring direction of behavior
 tension	n.	张力；权衡矛盾	competing pull between two desirable goals
 tensor	n.	张量（多维数组）	multidimensional array generalizing scalars, vectors, and matrices
 tentative	adj.	试探性的；初步暂定的	provisional and subject to further verification
+tenuous	adj.	薄弱的；牵强的；微弱的	very weak, slight, or poorly supported by evidence
 term	n.	术语；项（公式中的一项）	specialized word or additive component of an expression
 terminal	n.	终端；adj. 终结状态的	command-line interface or final state in RL
 terminate	v.	终止；结束循环或进程	bring an execution, loop, or process to an end
@@ -2521,9 +2934,11 @@ theme	n.	主题（日间/夜间视觉主题）	coordinated visual color and typo
 theorem	n.	定理；已严格证明的核心数学命题	major mathematical statement established by formal proof
 theoretical	adj.	理论上的；基于数学推导的	derived from formal analysis rather than empirical measurement
 theory	n.	理论	coherent framework of principles explaining phenomena
+therapy	n.	治疗；疗法	medical intervention treating a condition
 thereby	adv.	从而；借此	by that means; as a direct consequence of that
 therefore	adv.	因此；由此	consequently; as a logical result
 thermodynamic	adj.	热力学的	relating to heat, energy, entropy, and work
+thesis	n.	学位论文；核心论点	formal dissertation or central proposition argued
 thick	adj.	厚的；粗的	large in width or depth
 thin	adj.	薄的；精简的	slim, lightweight, or sparse
 think	v.	思考；模型推理块（`<think>`）	reason internally before producing an answer
@@ -2545,6 +2960,7 @@ tile	n.	瓦片；平铺块	rectangular block in a grid or icon tile
 tilt	v.	倾斜；偏向	lean toward one side or preference
 time	n.	时间；次数	duration, timestamp, or occurrence count
 timeline	n.	时间线（词条遇见时间线）	chronological sequence of recorded events
+timely	adj.	及时的	occurring at an opportune or prompt moment
 timeout	n.	超时（网络或 AX 调用超时上限）	maximum wait duration before aborting an operation
 timestamp	n.	时间戳	exact date and time recorded for an event
 tiny	adj.	极小的；微型的	very small in size or overhead
@@ -2554,6 +2970,7 @@ title	n.	标题（论文标题或窗口标题）	heading or identifying name of 
 titration	n.	滴定法（化学定量分析）	quantitative chemical analysis by incremental reagent addition
 toggle	v.	切换开关；n. 开关控件	switch back and forth between two states
 token	n.	词元；大语言模型处理文本的基本单元	basic text unit processed by a language model
+tokenization	n.	分词；词元化	splitting raw text into discrete model tokens
 tokenizer	n.	分词器；将文本切分为词元序列的组件	component splitting raw text into discrete tokens
 tolerance	n.	容差；允许误差上限	acceptable margin of error or numerical stopping criterion
 tolerate	v.	容忍；容错承受	withstand errors, noise, or delay without failing
@@ -2573,22 +2990,29 @@ tractable	adj.	可处理的；在合理计算成本内可求解的	feasible to c
 trade	v.	权衡交换	give up one aspect to gain another
 trade-off	n.	权衡；在两个互斥指标间取得平衡	balance where improving one property requires sacrificing another
 tradition	n.	传统；惯例	long-established practice
+traditional	adj.	传统的	long-established prior to newer paradigms
 traffic	n.	流量（网络流量或社区曝光流量）	volume of requests or visitors
 trail	v.	拖尾；紧随在后	follow behind or sit at the trailing edge
 train	v.	训练（模型参数拟合）	optimize model weights on training data
+training	n.	训练（模型参数拟合过程）	process of optimizing model parameters on data
 trait	n.	特征；性状	distinguishing characteristic
 trajectory	n.	轨迹；状态与动作随时间演化的路径	sequence of states and actions followed over time
 transaction	n.	数据库事务（原子提交或回滚）	atomic group of database operations that all succeed or roll back
+transcribe	v.	转录（语音转文本或 DNA 转 RNA）	convert speech to text or copy genetic sequence
 transcription	n.	转录（DNA 到 RNA）；语音转文字	copying DNA to RNA or converting speech into written text
 transfer	v.	迁移；传输	move knowledge, files, or control across domains
 transfer learning	phr.	迁移学习；复用源任务知识加速目标任务	reusing knowledge learned on one task to improve another
 transform	v.	变换；将输入映射为新空间表示	convert data or representations from one form to another
+transformation	n.	变换（几何或特征变换）	mathematical function mapping one space to another
 transient	adj.	瞬态的；短暂出现后即消失的	lasting only briefly rather than persisting in steady state
 transition	n.	转移（如状态转移）；过渡	change from one state, phase, or regime to another
+transitive	adj.	传递的（若 A→B 且 B→C 则 A→C）	preserving a relation across chained pairs
 translate	v.	翻译；释义转换	render meaning from one language into another
 translation	n.	翻译；释义结果	rendered explanation in the target language
 transmit	v.	传输；发送	send signals or data across a channel
+transparency	n.	透明度（可审计、可解释）	openness of process, data, or decision logic
 transparent	adj.	透明的；清晰可审查的	open, clear, and easy to inspect or understand
+transpose	n.	转置（矩阵行列互换）	matrix obtained by swapping rows and columns
 trap	n.	陷阱；Shell 退出清理钩子（`trap`）	hazard, or cleanup handler run on shell exit
 traverse	v.	遍历（树或图）	visit every node or element systematically
 tray	n.	系统托盘/菜单栏常驻区	OS notification area keeping background apps accessible
@@ -2605,12 +3029,17 @@ trivial	adj.	平凡的；显而易见无实质难度的	obvious, elementary, or 
 trouble	n.	故障；麻烦	problem or difficulty encountered
 troubleshoot	v.	排查故障	diagnose and resolve errors systematically
 true	adj.	真的；真实的	factually accurate or boolean true
+true negative	n.	真阴性	correctly identifying a negative instance
+true positive	n.	真阳性	correctly identifying a positive instance
 truncate	v.	截断；按长度上限裁切序列或数值	shorten by cutting off elements beyond a fixed limit
 trunk	n.	主干分支（单主干跨平台开发）	primary shared development branch
 trust	n.	信任（下载信誉与系统授权信任）	confidence in authenticity, safety, or OS authorization
+trustworthy	adj.	可信赖的；值得信任的	consistently reliable, honest, and safe
+truth	n.	真值；事实	verified reality or ground-truth label
 try	v.	尝试；试用	attempt or test out
 tune	v.	微调；调优	adjust parameters for better performance
 tuning	n.	调参；调整超参数以优化性能	adjusting hyperparameters to improve model performance
+tuple	n.	元组	fixed-length ordered collection of elements
 turn	n.	轮次；转折	single conversational exchange or shift
 twice	adv.	两次（如幂等验证连跑两次）	two times
 twist	n.	扭转；变体	unexpected variation or turn
@@ -2622,11 +3051,15 @@ ubiquitous	adj.	无处不在的；极为普遍的	present or encountered everywh
 ultimate	adj.	最终的；终极的	final and highest-level
 unable	adj.	无法；不能	lacking ability or permission to perform an action
 unambiguous	adj.	无歧义的；明确唯一的	having only one clear interpretation
+unanimous	adj.	一致同意的	supported by every member without exception
 unavailable	adj.	不可用的；暂不可达的	not accessible at the moment
 unbiased	adj.	无偏的；估计量期望等于真实参数的	having expected value equal to the true parameter without systematic error
+unbounded	adj.	无界的	having no finite upper or lower limit
 uncertain	adj.	不确定的	not known with certainty
 uncertainty	n.	不确定性；预测或测量中的置信度缺口	lack of certainty quantified via variance or entropy
 uncover	v.	揭示；挖出（深层缺陷或规律）	discover something previously hidden
+underestimate	v.	低估	estimate a value lower than the true amount
+underfit	v.	欠拟合	fail to capture the true structure of training data
 underfitting	n.	欠拟合；模型过于简单未能捕捉数据规律	failing to capture underlying data patterns even on training data
 undergo	v.	经历；经受	experience a process or transformation
 underlie	v.	构成……的基础；潜藏于底层	form the fundamental basis of
@@ -2635,6 +3068,7 @@ undermine	v.	削弱；破坏（信任或假设）	weaken gradually or compromise
 underscore	v.	强调；凸显某发现的重要性	emphasize or highlight the importance of a result
 understand	v.	理解；读懂	comprehend clearly
 undertake	v.	承担；着手开展	commit to and begin a task
+undesirable	adj.	不良的；不希望出现的	unwanted or harmful
 undo	v.	撤销（如 5 秒撤销删除）	reverse a recent action
 uneven	adj.	不均匀的；参差不齐的	varying inconsistently in quality or spacing
 unexpected	adj.	意外的；未预料到的	not anticipated
@@ -2652,20 +3086,27 @@ unit	n.	单元（单元测试）；单位	single modular component or measuremen
 unite	v.	合并统一	bring together into one
 universal	adj.	通用的；普适的	applicable everywhere across cases
 unknown	adj.	未知的；不认识的	not known or unrecognized
+unlabeled	adj.	无标注的（无标签数据）	lacking ground-truth target annotations
 unless	conj.	除非	except under the condition that
 unlike	prep.	与……不同	different from
 unlikely	adj.	不太可能的	having low probability
 unlock	v.	解锁（如配置 API 解锁论文语境义）	enable access to an advanced capability
 unnecessary	adj.	不必要的；多余的	not needed and safely removable
 unnoticed	adj.	未被注意到的	passing without detection
+unobserved	adj.	未观测到的（潜变量）	hidden from direct measurement
 unpack	v.	解包；深入拆解	extract archive contents or analyze in detail
+unprecedented	adj.	前所未有的	never previously achieved or observed
 unpredictable	adj.	不可预测的	varying in ways that cannot be reliably forecast
+unravel	v.	解开；阐明（复杂机理）	untangle and explain a complex phenomenon
+unreferenced	adj.	无参考的；未被引用的	defined without an explicit reference baseline or citation
+unrelated	adj.	不相关的	lacking any connection
 unreliable	adj.	不可靠的；时灵时不灵的	failing inconsistently
 unseen	adj.	未见过的（测试集未见样本）	not encountered during training
 unsigned	adj.	未签名的（无代码签名的安装包）	lacking a cryptographic developer signature
 unstable	adj.	不稳定的	prone to oscillation, crashes, or divergence
 unstructured	adj.	非结构化的	lacking a rigid schema or tabular layout
 unsupervised	adj.	无监督的；无需人工标签直接发现结构的	learning patterns directly from unlabeled data
+untenable	adj.	站不住脚的；难以维持的	impossible to defend or sustain
 until	prep.	直到……为止	up to a specified point or condition
 unusual	adj.	不寻常的；异常的	differing from normal patterns
 unveil	v.	揭晓；公开发布	present publicly for the first time
@@ -2674,6 +3115,7 @@ unwrap	v.	解包（Rust Result/Option 解包）	extract inner value from a wrapp
 up-to-date	adj.	最新的；与当前代码同步的	current and reflecting latest changes
 update	v.	更新；刷新	bring to a newer state or version
 upgrade	v.	升级（版本或释义层升级）	move to a newer or more capable level
+uphold	v.	维护；支持（结论或不变式）	maintain or confirm validity
 upload	v.	上传（推送工件或代码）	transfer files to a remote server
 upper	adj.	上方的；上界	higher in position or maximum bound
 upper bound	phr.	上界；某量所能达到的最大理论值	mathematical maximum value guaranteed for a quantity
@@ -2695,9 +3137,11 @@ valid	adj.	有效的；合法的	conforming to rules, schema, or logic
 validate	v.	验证；通过独立数据检验有效性	check accuracy or compliance against held-out data or criteria
 validation	n.	验证（集）；有效性检验	evaluating a model on held-out data for tuning or verification
 validity	n.	效度；结论成立的严谨程度	extent to which a measurement or conclusion reflects truth
+valuable	adj.	有价值的；宝贵的	offering substantial benefit or insight
 value	n.	值；价值	numerical/string content or practical worth
 vanilla	adj.	原版的；未加额外技巧的基础版本	plain, unmodified baseline version of a model or algorithm
 vanish	v.	消失；趋近于零（如梯度消失）	disappear or shrink to zero
+variability	n.	变异性；波动性	extent to which observations spread or fluctuate
 variable	n.	变量；adj. 可变的	quantity that can take different values
 variance	n.	方差；衡量随机变量偏离均值波动程度	expected squared deviation of a random variable from its mean
 variant	n.	变体；在基础方法上改动的衍生版本	modified version of an existing model, algorithm, or gene
@@ -2711,13 +3155,16 @@ vault	n.	知识库（如 Obsidian Vault）	local folder of linked Markdown notes
 vector	n.	向量；一维有序数值数组	ordered one-dimensional array of numbers in a vector space
 velocity	n.	速度；迭代速率	speed with direction or pace of delivery
 vendor	n.	供应商；第三方依赖	external provider or bundled third-party library
+venue	n.	发表场所（顶会/期刊）	conference or journal where research is published
 verbatim	adv.	逐字原样地	word for word without alteration
 verdict	n.	判定结论	final pass/fail judgment
+verifiable	adj.	可验证的	capable of being checked and confirmed objectively
 verification	n.	校验；核验（如 SHA-256 校验）	formal check confirming accuracy or authenticity
 verify	v.	核验；证实是否满足规范或正确性	confirm through evidence or testing that a claim holds
 versatile	adj.	多功能的；适用多种任务的	adaptable to many different tasks or domains
 version	n.	版本	numbered release state of software or data
 versus	prep.	对比；相对于（vs.）	in direct comparison against
+vertex	n.	顶点（图节点或几何角点）	node in a graph or corner of a polygon
 vertical	adj.	垂直的（垂直领域或纵向切面）	oriented up-down or focused on a specialized niche
 vessel	n.	容器；血管	container or biological tube carrying fluid
 via	prep.	通过；经由	by means of a mechanism or path
@@ -2728,6 +3175,7 @@ view	n.	视图（如按论文分组视图）；v. 查看	visual presentation mod
 viewport	n.	视口（浏览器可见窗口尺寸）	visible rectangular area of a web page
 vigorous	adj.	强有力的；严谨充分的	energetic and thorough
 violate	v.	违反（约束、CSP 或协议）	break a rule, policy, or invariant
+violation	n.	违反；违背	instance of failing to satisfy a constraint
 viral	adj.	病毒式传播的；爆款的	spreading rapidly through organic sharing
 virtual	adj.	虚拟的	software-simulated rather than physical
 vis-a-vis	prep.	相对于；与……相比	in relation to or compared with
@@ -2740,6 +3188,7 @@ visual	adj.	视觉的；可视化的	relating to sight or graphical presentation
 visualize	v.	可视化呈现	display data or structure graphically
 vital	adj.	至关重要的	essential for success or survival
 vivid	adj.	生动的；直观鲜明的	clear, striking, and memorable
+viz.	abbr.	即；也就是	namely; specifying items just mentioned
 vocabulary	n.	词汇表；生词本	collection of words known or collected
 voice	n.	语音；人声	spoken audio output
 void	n.	空；无返回值	empty return type or absence
@@ -2747,6 +3196,8 @@ volatile	adj.	易变的；易失性的（断电丢失）	changing rapidly or not
 volume	n.	体量；音量；卷	size, loudness, or publication volume
 voluntary	adj.	自愿的（如自愿反馈，绝不暗中埋点）	offered freely by choice without coercion
 vote	v.	投票（集成学习多数投票）	aggregate multiple predictions into one decision
+voxel	n.	体素（三维像素）	unit cube on a regular 3D grid
+vulnerability	n.	漏洞；脆弱性	weakness exploitable by an attack or failure
 vulnerable	adj.	脆弱的；易受攻击的	exposed to harm, failure, or security exploit
 w.l.o.g.	abbr.	不失一般性（without loss of generality）	abbreviation for without loss of generality in proofs
 wait	v.	等待	pause until a condition or event occurs
@@ -2754,6 +3205,7 @@ wake	v.	唤醒	resume from sleep or idle state
 walkthrough	n.	逐步演示说明	step-by-step guided explanation
 wall	n.	墙；门槛（如配置 API Key 的转化墙）	barrier blocking onboarding or progress
 warm	adj.	暖色调的（暖纸色）；已预热的（热缓存）	soft paper-like hue, or already loaded in cache
+warmup	n.	预热（学习率初期线性升温）	initial phase gradually ramping up learning rate
 warn	v.	警告；提醒	alert to a potential risk or issue
 warning	n.	警告（编译器或系统安全警告）	diagnostic alert about a possible problem
 warrant	v.	值得；足以证明需要	justify or call for an action
@@ -2769,8 +3221,11 @@ webview	n.	内嵌网页视图（Tauri 渲染前端的载体）	embedded browser 
 week	n.	周	seven-day period
 weigh	v.	权衡；加权	evaluate trade-offs or assign numerical weights
 weight	n.	权重；模型参数	multiplicative parameter controlling a feature or connection's influence
+weighted	adj.	加权的	combined using unequal importance coefficients
 welcome	adj.	受欢迎的（欢迎社区贡献）	gladly received or invited
 well	adv.	充分地；良好地	thoroughly and effectively
+well-defined	adj.	良定义的（无歧义且唯一存在）	unambiguously specified and mathematically valid
+well-established	adj.	公认的；成熟的	widely accepted and backed by extensive prior work
 well-posed	adj.	适定的（解存在、唯一且连续依赖输入）	having a unique solution that depends continuously on inputs
 whereas	conj.	然而；鉴于（对比两个相反事实）	in contrast or comparison with the fact that
 whereby	adv.	借此；通过该机制	by which or through which

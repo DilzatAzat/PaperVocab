@@ -283,6 +283,24 @@ h1 { margin: 0; color: var(--text); font-family: var(--font-display); font-size:
 .review-hint { margin-top: 18px; color: var(--text-4); font-size: 12px; }
 .review-empty { margin-top: 40px; }
 
+/* ---------- Review: paper-sentence cloze + four FSRS grades ---------- */
+.review-front-switch { display: inline-flex; gap: 2px; margin-bottom: 14px; padding: 3px; background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 999px; }
+.review-front-switch button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; color: var(--text-3); background: transparent; border: 0; border-radius: 999px; font-size: 11.5px; }
+.review-front-switch button.is-active { color: var(--accent); background: var(--surface-strong); font-weight: 650; }
+.review-cloze { width: 100%; display: grid; gap: 14px; }
+.review-sentence { margin: 0; color: var(--text); font-family: var(--font-serif); font-size: 20px; line-height: 1.75; text-align: left; overflow-wrap: anywhere; }
+.review-sentence mark { padding: 0 3px; color: var(--text); background: var(--highlight); border-radius: 3px; font-weight: 650; }
+.cloze-blank { display: inline-block; margin: 0 2px; padding: 0 6px; color: var(--accent); background: var(--accent-soft); border-bottom: 2px solid var(--accent); border-radius: 4px; font-family: var(--font-ui); font-size: 15px; letter-spacing: .06em; white-space: nowrap; }
+.review-source { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.review-source cite { min-width: 0; color: var(--text-4); font-family: var(--font-serif); font-size: 12px; font-style: normal; overflow-wrap: anywhere; }
+.page-badge { flex: 0 0 auto; padding: 1px 7px; color: var(--text-3); background: var(--surface-sunken); border-radius: 999px; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rating-row-4 { flex-wrap: wrap; }
+.rating-row-4 button { flex-direction: column; gap: 3px; min-width: 92px; padding: 8px 14px; }
+.rating-row-4 button kbd { padding: 0 5px; font-size: 10px; }
+.rating-label { font-size: 13px; font-weight: 650; }
+.rating-interval { color: var(--text-4); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.rating-row-4 .primary-button .rating-interval { color: rgba(255, 255, 255, .75); }
+
 /* ---------- Settings ---------- */
 .settings-panel { display: grid; gap: 16px; max-width: 760px; }
 .settings-section { padding: 26px 30px 28px; border-radius: 16px; }
@@ -396,6 +414,8 @@ mark { padding: 0 1px; color: inherit; background: var(--highlight); border-radi
 .encounter-rows li { display: grid; gap: 3px; padding-left: 9px; border-left: 2px solid var(--line-strong); }
 .encounter-rows q { color: var(--text-2); font-family: var(--font-serif); font-size: 12.5px; font-style: italic; line-height: 1.55; quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
 .encounter-rows cite { color: var(--text-4); font-size: 11px; font-style: normal; overflow-wrap: anywhere; }
+.encounter-source { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.encounter-source cite { color: var(--text-4); font-size: 11px; font-style: normal; overflow-wrap: anywhere; }
 
 /* ---------- Library: by-paper groups and encounter timeline ---------- */
 .view-switch button { font-size: 12px; }
@@ -416,12 +436,15 @@ mark { padding: 0 1px; color: inherit; background: var(--highlight); border-radi
 .encounter-timeline strong { display: block; color: var(--text-2); font-family: var(--font-serif); font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
 .encounter-timeline p { margin: 3px 0 0; color: var(--text-3); font-family: var(--font-serif); font-size: 12.5px; font-style: italic; line-height: 1.6; overflow-wrap: anywhere; }
 .timeline-context { display: block; margin-top: 3px; color: var(--text-4); font-size: 11px; overflow-wrap: anywhere; }
+.open-source { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 3px 8px; color: var(--link); background: transparent; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
+.open-source:hover { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
 
 /* ---------- Settings: export cards ---------- */
 .export-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
 .export-card { display: grid; justify-items: start; gap: 8px; padding: 14px 16px; background: var(--surface-strong); border: 1px solid var(--line); border-radius: 11px; }
 .export-card-head { display: flex; align-items: center; gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; }
 .export-card p { margin: 0; color: var(--text-3); font-size: 11.5px; line-height: 1.6; }
+.export-card input { width: 100%; font-size: 12.5px; }
 
 /* ---------- Responsive (browser preview, narrow windows) ---------- */
 @media (max-width: 1000px) {
@@ -462,6 +485,8 @@ mark { padding: 0 1px; color: inherit; background: var(--highlight); border-radi
   .shortcut-capture { min-width: 0; width: 100%; }
   .review-card { padding: 40px 22px 30px; }
   .rating-row { flex-wrap: wrap; }
+  .review-sentence { font-size: 17px; }
+  .rating-row-4 button { flex: 1 1 calc(50% - 10px); min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

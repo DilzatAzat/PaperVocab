@@ -3,14 +3,18 @@ pub struct Selection {
     pub source_sentence: Option<String>,
     pub capture_method: &'static str,
     pub source_app: Option<String>,
+    pub source_path: Option<String>,
+    pub source_page: Option<i64>,
     pub source_title: Option<String>,
 }
 
 impl Selection {
     pub fn manual(text: String, source_sentence: Option<String>) -> Self {
         Self {
-            text,
-            source_sentence,
+            text: clean_pdf_text(&text),
+            source_sentence: source_sentence.map(|s| clean_pdf_text(&s)),
+            source_path: None,
+            source_page: None,
             source_app: None,
             source_title: None,
             capture_method: "manual",
@@ -60,7 +64,6 @@ mod tests {
     }
 }
 
-#[cfg(any(target_os = "macos", test))]
 fn sentence_at(
     before: &str,
     selected: &str,
@@ -88,13 +91,7 @@ fn sentence_at(
             break;
         }
     }
-    let sentence = full
-        .get(start?..stop?)?
-        .replace("-\r\n", "")
-        .replace("-\n", "")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ");
+    let sentence = clean_pdf_text(full.get(start?..stop?)?);
     (!sentence.is_empty()).then_some(sentence)
 }
 
@@ -123,4 +120,42 @@ mod sentence_tests {
             None
         );
     }
+}
+
+pub fn clean_pdf_text(raw: &str) -> String {
+    let mut expanded = String::new();
+    let mut chars = raw.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '-' && expanded.ends_with(char::is_alphabetic) {
+            let mut next = chars.clone();
+            if next.next_if_eq(&'\r').is_some() || next.peek() == Some(&'\n') {
+                next.next_if_eq(&'\n');
+                while next.next_if(|c| matches!(c, ' ' | '\t')).is_some() {}
+                if next.peek().is_some_and(|c| c.is_alphabetic()) {
+                    chars = next;
+                    continue;
+                }
+            }
+        }
+        match c {
+            'ﬁ' => expanded.push_str("fi"),
+            'ﬂ' => expanded.push_str("fl"),
+            'ﬀ' => expanded.push_str("ff"),
+            'ﬃ' => expanded.push_str("ffi"),
+            'ﬄ' => expanded.push_str("ffl"),
+            'ﬅ' | 'ﬆ' => expanded.push_str("st"),
+            _ => expanded.push(c),
+        }
+    }
+    expanded.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[test]
+fn cleans_pdf_breaks_and_ligatures_only() {
+    assert_eq!(
+        clean_pdf_text(
+            "repre-\nsentation normaliza-\r\n tion multi-head self-attention\nﬁ ﬂ ﬀ ﬃ ﬄ ﬅ ﬆ"
+        ),
+        "representation normalization multi-head self-attention fi fl ff ffi ffl st st"
+    );
 }

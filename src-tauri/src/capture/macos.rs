@@ -11,12 +11,13 @@ use core_graphics::{
     event::{CGEvent, CGEventFlags},
     event_source::{CGEventSource, CGEventSourceStateID},
 };
+use objc2::{class, msg_send, runtime::AnyObject};
 use objc2::{
     rc::{autoreleasepool, Retained},
     runtime::ProtocolObject,
 };
 use objc2_app_kit::{NSPasteboard, NSPasteboardItem, NSPasteboardTypeString, NSPasteboardWriting};
-use objc2_foundation::NSArray;
+use objc2_foundation::{NSArray, NSString, NSURL};
 use std::{
     ffi::c_void,
     ptr, thread,
@@ -295,6 +296,92 @@ fn sentence_for_selection(element: &CFType, text: &str) -> Option<String> {
     )
 }
 
+#[link(name = "PDFKit", kind = "framework")]
+extern "C" {}
+
+fn parse_page_from_title(title: &str) -> Option<i64> {
+    use regex::Regex;
+    use std::sync::LazyLock;
+    static PAGE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+        r"(?ix)(?:页码\s*[:：]\s*|\bpage\s+|\bp\.\s*)([0-9]+)\b(?:\s*(?:/|of\s+)([0-9]+))?|\(\s*([0-9]+)\s+of\s+([0-9]+)\s*\)"
+    ).expect("page label pattern")
+    });
+    let m = PAGE.captures(title)?;
+    let page = m
+        .get(1)
+        .or_else(|| m.get(3))?
+        .as_str()
+        .parse::<i64>()
+        .ok()?;
+    let total = m.get(2).or_else(|| m.get(4));
+    (page > 0 && total.is_none_or(|t| t.as_str().parse::<i64>().is_ok_and(|n| page <= n)))
+        .then_some(page)
+}
+
+fn document_path(value: &str) -> Option<String> {
+    let url = reqwest::Url::parse(value).ok()?;
+    if url.scheme() != "file"
+        || url.host_str().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return None;
+    }
+    let path = url.to_file_path().ok()?;
+    crate::sources::local_pdf(&path)
+        .ok()?
+        .to_str()
+        .map(str::to_owned)
+}
+
+fn page_sentence(page: &str, term: &str) -> Option<String> {
+    let page = super::clean_pdf_text(page);
+    let term = super::clean_pdf_text(term);
+    if term.is_empty() || term.len() > 4096 {
+        return None;
+    }
+    let pattern = regex::RegexBuilder::new(&regex::escape(&term))
+        .case_insensitive(true)
+        .build()
+        .ok()?;
+    let word_char = |c: char| c.is_alphanumeric() || c == '_';
+    let mut hits = pattern.find_iter(&page).filter(|m| {
+        !page[..m.start()].ends_with(word_char) && !page[m.end()..].starts_with(word_char)
+    });
+    let hit = hits.next()?;
+    // A page alone cannot identify which of several occurrences was selected.
+    if hits.next().is_some() {
+        return None;
+    }
+    super::sentence_at(
+        &page[..hit.start()],
+        hit.as_str(),
+        &page[hit.end()..],
+        true,
+        false,
+    )
+}
+
+fn pdf_sentence(path: &str, page: i64, term: &str) -> Option<String> {
+    let index = usize::try_from(page.checked_sub(1)?).ok()?;
+    let url = NSURL::fileURLWithPath(&NSString::from_str(path));
+    // The PDFKit initialiser, page accessor and string property are all nullable.
+    unsafe {
+        let doc = msg_send![class!(PDFDocument), alloc];
+        let doc: Option<Retained<AnyObject>> = msg_send![doc, initWithURL: &*url];
+        let doc = doc?;
+        let count: usize = msg_send![&*doc, pageCount];
+        if index >= count {
+            return None;
+        }
+        let page: Option<Retained<AnyObject>> = msg_send![&*doc, pageAtIndex: index];
+        let page = page?;
+        let string: Option<Retained<NSString>> = msg_send![&*page, string];
+        page_sentence(&string?.to_string(), term)
+    }
+}
+
 pub fn selection(source: Source) -> Result<super::Selection, String> {
     autoreleasepool(|_| {
         let selected = ax_element(&source.system, "AXFocusedUIElement")
@@ -311,12 +398,23 @@ pub fn selection(source: Source) -> Result<super::Selection, String> {
         if !same_source(&source) {
             return Err("取词期间阅读器焦点已改变".into());
         }
+        let source_title = source.window.as_ref().and_then(|w| ax_string(w, "AXTitle"));
+        let source_path = source
+            .window
+            .as_ref()
+            .and_then(|w| ax_string(w, "AXDocument"))
+            .and_then(|s| document_path(&s));
+        let source_page = source_title.as_deref().and_then(parse_page_from_title);
+        let source_sentence =
+            source_sentence.or_else(|| pdf_sentence(source_path.as_deref()?, source_page?, &text));
         Ok(super::Selection {
-            text,
+            text: super::clean_pdf_text(&text),
+            source_path,
+            source_page,
             source_sentence,
             capture_method,
             source_app: ax_string(&source.application, "AXTitle"),
-            source_title: source.window.as_ref().and_then(|w| ax_string(w, "AXTitle")),
+            source_title,
         })
     })
 }
@@ -383,5 +481,32 @@ fn selection_inner(source: &Source) -> Result<String, String> {
             );
         }
         thread::sleep(Duration::from_millis(20));
+    }
+}
+
+#[cfg(test)]
+mod metadata_tests {
+    use super::*;
+    #[test]
+    fn page_labels_and_whole_word_context() {
+        for title in [
+            "页码：3/15",
+            "页码: 3/15",
+            "Page 3 of 15",
+            "page 3",
+            "p. 3",
+            "(3 of 15)",
+        ] {
+            assert_eq!(parse_page_from_title(title), Some(3));
+        }
+        for title in ["Paper 3.pdf", "page 0", "Page 16 of 15"] {
+            assert_eq!(parse_page_from_title(title), None);
+        }
+        assert_eq!(
+            page_sentence("Architecture. An ARCH spans here.", "arch").as_deref(),
+            Some("An ARCH spans here.")
+        );
+        assert!(page_sentence("Arch one. Arch two.", "arch").is_none());
+        assert!(document_path("file://remote/paper.pdf").is_none());
     }
 }

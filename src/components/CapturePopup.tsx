@@ -17,6 +17,7 @@ export function CapturePopup({ os }: { os: PlatformOs }) {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const copiedTimer = useRef<number | undefined>(undefined);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!tauriAvailable) return;
@@ -48,6 +49,12 @@ export function CapturePopup({ os }: { os: PlatformOs }) {
   }, [dismiss]);
 
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
+
+  // A new capture or a new word starts at the top; otherwise the previous scroll position
+  // would crop the headword of the word that just arrived.
+  useEffect(() => {
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [capture?.capture_id, capture?.word?.id]);
 
   const onDismissMouseDown = (event: MouseEvent<HTMLButtonElement>) => {
     // The popup is non-activating on macOS; act on mousedown so the first click always counts.
@@ -112,7 +119,7 @@ export function CapturePopup({ os }: { os: PlatformOs }) {
       {popupHeaderOrder(os).map((part) => headerParts[part])}
     </div>
 
-    <div className="popup-body">
+    <div className="popup-body" ref={bodyRef}>
       {!capture ? <div className="popup-loading">{t("popup.waiting")}</div> : <>
         <div className="popup-headline">
           <div className="popup-word">{original}</div>

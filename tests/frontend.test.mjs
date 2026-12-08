@@ -166,15 +166,27 @@ test("popup ignores late results from an earlier capture", () => {
   assert.equal(captureFilter.acceptCaptureEvent(legacy, { status: "failed", message: "no selection" }), true);
 });
 
-test("review shortcuts reveal first, then rate with 1/2/3", () => {
+test("review shortcuts reveal first, then rate with the four FSRS keys", () => {
   assert.deepEqual(reviewKeys.reviewKeyAction(" ", false, false), { type: "reveal" });
   assert.deepEqual(reviewKeys.reviewKeyAction("Enter", false, false), { type: "reveal" });
   assert.equal(reviewKeys.reviewKeyAction("1", false, false), null);
-  assert.deepEqual(reviewKeys.reviewKeyAction("1", true, false), { type: "rate", rating: "unknown" });
-  assert.deepEqual(reviewKeys.reviewKeyAction("2", true, false), { type: "rate", rating: "familiar" });
-  assert.deepEqual(reviewKeys.reviewKeyAction("3", true, false), { type: "rate", rating: "known" });
-  assert.equal(reviewKeys.reviewKeyAction("3", true, true), null);
+  assert.deepEqual(reviewKeys.reviewKeyAction("1", true, false), { type: "rate", rating: "again" });
+  assert.deepEqual(reviewKeys.reviewKeyAction("2", true, false), { type: "rate", rating: "hard" });
+  assert.deepEqual(reviewKeys.reviewKeyAction("3", true, false), { type: "rate", rating: "good" });
+  assert.deepEqual(reviewKeys.reviewKeyAction("4", true, false), { type: "rate", rating: "easy" });
+  // The old third grade and out-of-range keys must not rate anything.
+  assert.equal(reviewKeys.reviewKeyAction("5", true, false), null);
+  assert.equal(reviewKeys.reviewKeyAction("0", true, false), null);
+  assert.equal(reviewKeys.reviewKeyAction("4", true, true), null);
   assert.equal(reviewKeys.reviewKeyAction(" ", true, false), null);
+});
+
+test("a card opens in cloze mode only when its sentence really contains the word", () => {
+  assert.equal(reviewKeys.initialReviewFront("a robust estimator", true), "cloze");
+  assert.equal(reviewKeys.initialReviewFront("no match here", false), "word");
+  assert.equal(reviewKeys.initialReviewFront("", true), "word");
+  assert.equal(reviewKeys.initialReviewFront(null, true), "word");
+  assert.equal(reviewKeys.initialReviewFront(undefined, false), "word");
 });
 
 test("frontend no longer re-shows the popup from the main window", () => {
@@ -494,4 +506,143 @@ test("keyHint compares origins like the backend's same_provider", () => {
   // An unparseable URL is never treated as the saved service.
   assert.equal(presets.keyHint(saved, "not a url", "openai").kind, "replace");
   assert.equal(presets.keyHint({ ...saved, api_base_url: "garbage" }, "https://api.openai.com/v1", "openai").kind, "replace");
+});
+
+// ---------- v0.3.0: cloze review, FSRS intervals, jump to paper, vault sync ----------
+
+test("maskWordInSentence blanks the word and its regular inflections, whole words only", () => {
+  const masked = (sentence, word) => encounters.maskWordInSentence(sentence, word).map((s) => (s.match ? "[]" : s.text)).join("");
+  assert.equal(masked("A robust estimator stays robust.", "robust"), "A [] estimator stays [].");
+  // Case-insensitive, and regular endings count as the same word.
+  assert.equal(masked("Robust methods, robustly tested", "robust"), "[] methods, robustly tested");
+  assert.equal(masked("The model generalizes and generalized well", "generalize"), "The model [] and [] well");
+  assert.equal(masked("We ran ablations in the ablation study", "ablation"), "We ran [] in the [] study");
+  // A longer word that merely starts with the target must stay visible.
+  assert.equal(masked("a powerful power analysis", "power"), "a powerful [] analysis");
+  assert.equal(masked("significantly significant", "significant"), "significantly []");
+});
+
+test("maskWordInSentence returns renderable segments and never regex-explodes", () => {
+  assert.deepEqual(encounters.maskWordInSentence("", "robust"), []);
+  assert.deepEqual(encounters.maskWordInSentence("text", "  "), [{ text: "text", match: false }]);
+  // No match still yields the whole sentence, so the card is never blank.
+  assert.deepEqual(encounters.maskWordInSentence("nothing here", "robust"), [{ text: "nothing here", match: false }]);
+  // Regex-special headwords are literals, not patterns.
+  assert.deepEqual(encounters.maskWordInSentence("use C++ now", "C++"), [
+    { text: "use ", match: false }, { text: "C++", match: true }, { text: " now", match: false },
+  ]);
+  for (const segment of encounters.maskWordInSentence("a robust test", "robust")) {
+    assert.equal(typeof segment.text, "string");
+    assert.equal(typeof segment.match, "boolean");
+  }
+});
+
+test("canCloze reports whether a sentence can hide the word", () => {
+  assert.equal(encounters.canCloze("a robust estimator", "robust"), true);
+  assert.equal(encounters.canCloze("robustly only", "robust"), false);
+  assert.equal(encounters.canCloze("", "robust"), false);
+  assert.equal(encounters.canCloze(null, "robust"), false);
+  assert.equal(encounters.canCloze(undefined, "robust"), false);
+  assert.equal(encounters.canCloze("a powerful claim", "power"), false);
+});
+
+test("formatInterval turns backend minutes into short natural labels", () => {
+  const cases = [
+    [10, "10 分钟", "10m"],
+    [59, "59 分钟", "59m"],
+    [60, "1 小时", "1h"],
+    [1440, "1 天", "1d"],
+    [5760, "4 天", "4d"],
+    [86400, "2 个月", "2mo"],
+    [525600, "1 年", "1y"],
+  ];
+  for (const [minutes, zh, en] of cases) {
+    assert.equal(encounters.formatInterval(minutes, "zh"), zh, String(minutes));
+    assert.equal(encounters.formatInterval(minutes, "en"), en, String(minutes));
+  }
+  // Nonsense from the backend must not render "NaN".
+  for (const bad of [0, -5, NaN, Infinity]) {
+    assert.equal(encounters.formatInterval(bad, "zh"), "现在", String(bad));
+    assert.equal(encounters.formatInterval(bad, "en"), "now", String(bad));
+  }
+});
+
+test("the review card renders cloze segments as elements, never raw HTML", () => {
+  const page = read("pages/ReviewPage.tsx");
+  assert.match(page, /maskWordInSentence\(sentence, word\.original\)/);
+  assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
+  // Revealing turns the blank into the real word.
+  assert.match(page, /shown\s*\?\s*<mark key=\{index\}>\{segment\.text\}<\/mark>/);
+  assert.match(page, /className="cloze-blank"/);
+  assert.match(page, /initialReviewFront\(word\?\.latest_sentence, cloze\)/);
+  assert.match(page, /review\.frontCloze/);
+  assert.match(page, /review\.frontWord/);
+});
+
+test("all four grades show the interval the backend computed for them", () => {
+  const page = read("pages/ReviewPage.tsx");
+  for (const field of ["again_minutes", "hard_minutes", "good_minutes", "easy_minutes"]) {
+    assert.ok(page.includes(field), `missing ${field}`);
+  }
+  assert.match(page, /formatInterval\(intervals\[item\.interval\], locale\)/);
+  // Intervals are optional: no data means no label, not a crashed card.
+  assert.match(page, /intervals && item\.interval &&/);
+  assert.doesNotMatch(page, /review\.unknown|review\.familiar|review\.known/);
+});
+
+test("the popup scrolls back to the top for a new capture or word", () => {
+  const popup = read("components/CapturePopup.tsx");
+  assert.match(popup, /const bodyRef = useRef<HTMLDivElement>\(null\)/);
+  assert.match(popup, /className="popup-body" ref=\{bodyRef\}/);
+  assert.match(popup, /if \(bodyRef\.current\) bodyRef\.current\.scrollTop = 0;/);
+  assert.match(popup, /\}, \[capture\?\.capture_id, capture\?\.word\?\.id\]\);/);
+});
+
+test("page numbers appear beside a source, and only when there is one", () => {
+  const card = read("components/EncounterHistory.tsx");
+  assert.match(card, /encounter\.source_page \? <span className="page-badge">\{t\("paper\.page", \{ page: encounter\.source_page \}\)\}<\/span> : null/);
+  // The highlight is still applied to the sentence.
+  assert.match(card, /<Sentence sentence=\{encounter\.source_sentence\} word=\{word\} \/>/);
+  assert.equal(messages.translate("zh", "paper.page", { page: 3 }), "第 3 页");
+  assert.equal(messages.translate("en", "paper.page", { page: 3 }), "p. 3");
+});
+
+test("the timeline can reopen the paper, with the page when known", () => {
+  const page = read("pages/LibraryPage.tsx");
+  assert.match(page, /api\.openEncounterSource\(encounter\.source_path, encounter\.source_page\)/);
+  assert.match(page, /encounter\.source_path && <button type="button" className="open-source"/);
+  assert.match(page, /encounter\.source_page \? t\("library\.openPaperPage", \{ page: encounter\.source_page \}\) : t\("library\.openPaper"\)/);
+  // A moved file reports in place instead of throwing or going silent.
+  assert.match(page, /setOpenError\(t\("library\.openFailed", \{ error: String\(error\) \}\)\)/);
+  assert.match(page, /\{openError && <p className="field-hint is-error">\{openError\}<\/p>\}/);
+  const api = read("api.ts");
+  assert.match(api, /invoke<void>\("open_encounter_source", \{ sourcePath, sourcePage: sourcePage \?\? null \}\)/);
+});
+
+test("vault sync reports the written path, word and paper counts", () => {
+  const page = read("pages/SettingsPage.tsx");
+  assert.match(page, /api\.syncObsidianVault\(dir\)/);
+  assert.match(page, /settings\.vaultSynced", \{ file: result\.file_path, words: result\.word_count, papers: result\.paper_count \}/);
+  assert.match(page, /setVaultDir\(settings\.obsidian_vault_dir \|\| ""\)/);
+  // An empty folder must not fire a sync.
+  assert.match(page, /!vaultDir\.trim\(\)/);
+  assert.match(read("api.ts"), /invoke<ObsidianSyncResult>\("sync_obsidian_vault", \{ vaultDir \}\)/);
+  for (const locale of ["zh", "en"]) {
+    const hint = messages.translate(locale, "settings.vaultHint");
+    assert.match(hint, /API/, `${locale} must state that no API key is written`);
+  }
+});
+
+test("the v0.3.0 contract fields are declared as optional", () => {
+  const types = read("types.ts");
+  for (const field of [
+    "latest_source_path\\?: string \\| null", "latest_source_page\\?: number \\| null",
+    "fsrs_stability\\?: number \\| null", "fsrs_difficulty\\?: number \\| null",
+    "fsrs_reps\\?: number", "fsrs_lapses\\?: number",
+    "review_intervals\\?: ReviewIntervals \\| null",
+    "source_path\\?: string \\| null", "source_page\\?: number \\| null",
+    "obsidian_vault_dir\\?: string \\| null",
+  ]) assert.match(types, new RegExp(field), field);
+  assert.match(types, /ReviewRating = "again" \| "hard" \| "good" \| "easy"/);
+  assert.match(types, /ObsidianSyncResult = \{ file_path: string; word_count: number; paper_count: number \}/);
 });

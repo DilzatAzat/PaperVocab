@@ -57,6 +57,10 @@ struct Encounter {
     seen_at: String,
     source_sentence: Option<String>,
     #[serde(default)]
+    source_path: Option<String>,
+    #[serde(default)]
+    source_page: Option<i64>,
+    #[serde(default)]
     source_app: Option<String>,
     #[serde(default)]
     source_title: Option<String>,
@@ -129,7 +133,7 @@ pub fn export(db: &Connection) -> Result<String, String> {
             .map_err(|e| e.to_string())?
     };
     let encounters = {
-        let mut q = tx.prepare("SELECT e.id,e.word_id,COALESCE(o.origin,?1),COALESCE(o.event_id,e.id),e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method FROM encounters e LEFT JOIN backup_event_origins o ON o.kind='encounter' AND o.local_id=e.id ORDER BY e.id").map_err(|e| e.to_string())?;
+        let mut q = tx.prepare("SELECT e.id,e.word_id,COALESCE(o.origin,?1),COALESCE(o.event_id,e.id),e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method,e.source_path,e.source_page FROM encounters e LEFT JOIN backup_event_origins o ON o.kind='encounter' AND o.local_id=e.id ORDER BY e.id").map_err(|e| e.to_string())?;
         let rows = q
             .query_map([&origin], |r| {
                 Ok(Encounter {
@@ -144,6 +148,8 @@ pub fn export(db: &Connection) -> Result<String, String> {
                     source_title: r.get(8)?,
                     context_meaning: r.get(9)?,
                     capture_method: r.get(10)?,
+                    source_path: r.get(11)?,
+                    source_page: r.get(12)?,
                 })
             })
             .map_err(|e| e.to_string())?;
@@ -284,6 +290,10 @@ fn validate(data: &Backup) -> Result<(), String> {
         text(&e.original, 4096, true)?;
         timestamp(&e.seen_at)?;
         optional_text(&e.source_sentence, 16384)?;
+        optional_text(&e.source_path, 32768)?;
+        if e.source_page.is_some_and(|p| p < 1) {
+            return Err("Invalid source page".into());
+        }
         optional_text(&e.source_app, 16384)?;
         optional_text(&e.source_title, 16384)?;
         optional_text(&e.context_meaning, 16384)?;
@@ -300,7 +310,7 @@ fn validate(data: &Backup) -> Result<(), String> {
             return Err("Invalid, duplicate or orphan review".into());
         }
         event_identity(&r.origin, r.event_id)?;
-        if !["unknown", "familiar", "known"].contains(&r.rating.as_str()) {
+        if crate::fsrs::Rating::parse(&r.rating).is_err() {
             return Err("Invalid review rating".into());
         }
         if timestamp(&r.reviewed_at)? > timestamp(&r.due_at)? {
@@ -397,12 +407,12 @@ pub fn import(db: &mut Connection, json: &str) -> Result<(), String> {
             {
                 return Err("Conflicting encounter identity; no data imported".into());
             }
-            tx.execute("UPDATE encounters SET source_app=COALESCE(source_app,?1),source_title=COALESCE(source_title,?2),context_meaning=COALESCE(context_meaning,?3),capture_method=COALESCE(capture_method,?4) WHERE id=?5",params![e.source_app,e.source_title,e.context_meaning,e.capture_method,id]).map_err(|e|e.to_string())?;
+            tx.execute("UPDATE encounters SET source_app=COALESCE(source_app,?1),source_title=COALESCE(source_title,?2),context_meaning=COALESCE(context_meaning,?3),capture_method=COALESCE(capture_method,?4),source_path=COALESCE(source_path,?6),source_page=COALESCE(source_page,?7) WHERE id=?5",params![e.source_app,e.source_title,e.context_meaning,e.capture_method,id,e.source_path,e.source_page]).map_err(|e|e.to_string())?;
             continue;
         }
         tx.execute(
-            "INSERT INTO encounters(word_id,original,seen_at,source_sentence,source_app,source_title,context_meaning,capture_method) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
-            params![word_id, e.original, e.seen_at, e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method],
+            "INSERT INTO encounters(word_id,original,seen_at,source_sentence,source_app,source_title,context_meaning,capture_method,source_path,source_page) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+            params![word_id, e.original, e.seen_at, e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method,e.source_path,e.source_page],
         )
         .map_err(|e| e.to_string())?;
         tx.execute("INSERT INTO backup_event_origins(kind,local_id,origin,event_id) VALUES('encounter',?1,?2,?3)", params![tx.last_insert_rowid(),e.origin,e.event_id]).map_err(|e| e.to_string())?;
@@ -414,6 +424,7 @@ pub fn import(db: &mut Connection, json: &str) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
         }
     }
+    let mut reschedule = HashSet::new();
     for r in &backup.reviews {
         let word_id = mapping[&r.word_id];
         if let Some(id) = local_event(&tx, "review", &r.origin, r.event_id, &origin)? {
@@ -436,12 +447,16 @@ pub fn import(db: &mut Connection, json: &str) -> Result<(), String> {
             }
             continue;
         }
+        reschedule.insert(word_id);
         tx.execute(
             "INSERT INTO reviews(word_id,rating,reviewed_at,due_at) VALUES(?1,?2,?3,?4)",
             params![word_id, r.rating, r.reviewed_at, r.due_at],
         )
         .map_err(|e| e.to_string())?;
         tx.execute("INSERT INTO backup_event_origins(kind,local_id,origin,event_id) VALUES('review',?1,?2,?3)", params![tx.last_insert_rowid(),r.origin,r.event_id]).map_err(|e| e.to_string())?;
+    }
+    for id in reschedule {
+        crate::fsrs::replay(&tx, id)?;
     }
     tx.commit().map_err(|e| e.to_string())
 }

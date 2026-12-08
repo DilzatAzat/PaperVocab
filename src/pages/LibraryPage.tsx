@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, LibraryBig, Paperclip, RotateCcw, Search, Sparkles, Trash2, Undo2, Volume2, X } from "lucide-react";
+import { ChevronRight, ExternalLink, LibraryBig, Paperclip, RotateCcw, Search, Sparkles, Trash2, Undo2, Volume2, X } from "lucide-react";
 import { api, tauriAvailable, type Encounter, type Word } from "../api";
 import { DateFilter } from "../components/DateFilter";
 import { Sentence } from "../components/EncounterHistory";
@@ -165,6 +165,15 @@ function WordRow({ word, now, focused, onDelete, onRetry, onError }: RowProps) {
   const [open, setOpen] = useState(false);
   const [timeline, setTimeline] = useState<Encounter[] | null>(null);
   const [timelineError, setTimelineError] = useState("");
+  const [openError, setOpenError] = useState("");
+
+  // The file may have been moved or renamed since capture, so report it in place and quietly.
+  const openSource = async (encounter: Encounter) => {
+    if (!encounter.source_path || !tauriAvailable) return;
+    setOpenError("");
+    try { await api.openEncounterSource(encounter.source_path, encounter.source_page); }
+    catch (error) { setOpenError(t("library.openFailed", { error: String(error) })); }
+  };
 
   // Rows are collapsed by default; the full history is fetched only when someone asks for it.
   const toggle = async () => {
@@ -227,9 +236,14 @@ function WordRow({ word, now, focused, onDelete, onRetry, onError }: RowProps) {
                     {encounter.source_title && <strong>{encounter.source_title}</strong>}
                     {encounter.source_sentence && <p><Sentence sentence={encounter.source_sentence} word={word.original} /></p>}
                     {encounter.context_meaning && <span className="timeline-context">{t("library.contextMeaning")}：{encounter.context_meaning}</span>}
+                    {encounter.source_path && <button type="button" className="open-source" onClick={() => void openSource(encounter)}>
+                      <ExternalLink size={11} />
+                      {encounter.source_page ? t("library.openPaperPage", { page: encounter.source_page }) : t("library.openPaper")}
+                    </button>}
                   </div>
                 </li>)}
               </ol>}
+      {openError && <p className="field-hint is-error">{openError}</p>}
     </div>}
   </article>;
 }

@@ -26,8 +26,8 @@ test("academic lexicon TSV is well-formed, deduplicated, and within size budget"
     entries.set(exactKey, { headword, pos, zh, en });
   }
 
-  assert.ok(entries.size >= 2000, `expected at least 2000 curated academic entries, got ${entries.size}`);
-  for (const required of ["robust", "ablation", "significant", "power", "account for", "confidence interval", "distribution shift", "heuristic", "stochastic", "tractable", "mAP", "MAP", "provenance", "hyphenation", "catastrophic", "encounter"]) {
+  assert.ok(entries.size >= 3000, `expected at least 3000 curated academic entries, got ${entries.size}`);
+  for (const required of ["robust", "ablation", "significant", "power", "account for", "confidence interval", "distribution shift", "heuristic", "stochastic", "tractable", "mAP", "MAP", "provenance", "hyphenation", "catastrophic", "encounter", "nonlinear", "in vitro", "residual connection"]) {
     assert.ok(entries.has(required), `missing core academic term: ${required}`);
   }
 });

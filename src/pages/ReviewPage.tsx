@@ -1,21 +1,37 @@
-import { useEffect, useState } from "react";
-import { Check, Volume2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Check, FileText, Quote, Volume2 } from "lucide-react";
 import type { ReviewRating, Word } from "../api";
+import { canCloze, formatInterval, maskWordInSentence } from "../encounters";
 import { useLatest } from "../hooks";
 import { useI18n } from "../i18n";
-import { reviewKeyAction } from "../review-keys";
+import { initialReviewFront, reviewKeyAction, type ReviewFront } from "../review-keys";
 import { speak, speechAvailable } from "../speech";
 
 type Props = { words: Word[]; onReview: (id: number, rating: ReviewRating) => Promise<void>; onError: (message: string) => void };
 
+/** The four FSRS grades, in key order, with the interval field each one previews. */
+const RATINGS: { rating: ReviewRating; key: string; label: "review.again" | "review.hard" | "review.good" | "review.easy"; interval: keyof NonNullable<Word["review_intervals"]> | null; primary?: boolean }[] = [
+  { rating: "again", key: "1", label: "review.again", interval: "again_minutes" },
+  { rating: "hard", key: "2", label: "review.hard", interval: "hard_minutes" },
+  { rating: "good", key: "3", label: "review.good", interval: "good_minutes", primary: true },
+  { rating: "easy", key: "4", label: "review.easy", interval: "easy_minutes" },
+];
+
 export function ReviewPage({ words, onReview, onError }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [front, setFront] = useState<ReviewFront>("word");
   // The due list is re-fetched after every rating, so the next card is always the first one.
   const word = words[0];
 
-  useEffect(() => { setShown(false); }, [word?.id]);
+  const cloze = useMemo(() => canCloze(word?.latest_sentence, word?.original ?? ""), [word?.latest_sentence, word?.original]);
+
+  useEffect(() => {
+    setShown(false);
+    // Each card opens on its own best front: the paper sentence when it has one.
+    setFront(initialReviewFront(word?.latest_sentence, cloze));
+  }, [word?.id, word?.latest_sentence, cloze]);
 
   const rate = async (rating: ReviewRating) => {
     if (busy || !word) return;
@@ -51,24 +67,53 @@ export function ReviewPage({ words, onReview, onError }: Props) {
     </div>;
   }
 
+  const sentence = word.latest_sentence?.trim() || "";
+  const intervals = word.review_intervals;
+  const paper = word.latest_source_title?.trim() || "";
+
   return <section className="review-panel">
     <div className="review-progress">{t("review.progress", { current: 1, total: words.length })}</div>
+
+    {cloze && <div className="review-front-switch" role="radiogroup" aria-label={t("review.frontLabel")}>
+      <button type="button" role="radio" aria-checked={front === "cloze"} className={front === "cloze" ? "is-active" : ""} onClick={() => setFront("cloze")}><Quote size={12} />{t("review.frontCloze")}</button>
+      <button type="button" role="radio" aria-checked={front === "word"} className={front === "word" ? "is-active" : ""} onClick={() => setFront("word")}><FileText size={12} />{t("review.frontWord")}</button>
+    </div>}
+
     <div className="review-card">
-      <div className="review-headline">
-        <div className="review-word">{word.original}</div>
-        {speechAvailable() && <button type="button" className="icon-button speak-button" aria-label={t("popup.speak")} title={t("popup.speak")} onClick={() => speak(word.original)}><Volume2 size={18} /></button>}
-      </div>
-      {shown
-        ? <div className="review-answer">{word.translation_status === "stale"
-            ? <><span>{t("review.staleTitle")}</span><strong>{t("review.staleBody")}</strong><p>{t("review.staleHint")}</p></>
-            : <><span>{word.part_of_speech}</span><strong>{word.meaning_zh || t("library.noMeaning")}</strong>{word.explanation_zh && <p>{word.explanation_zh}</p>}</>}
+      {front === "cloze" && cloze
+        ? <div className="review-cloze">
+            <p className="review-sentence">
+              {maskWordInSentence(sentence, word.original).map((segment, index) =>
+                segment.match
+                  ? shown
+                    ? <mark key={index}>{segment.text}</mark>
+                    : <span className="cloze-blank" key={index} aria-label={t("review.blankLabel")}>[ ______ ]</span>
+                  : <span key={index}>{segment.text}</span>)}
+            </p>
+            {(paper || word.latest_source_page) && <div className="review-source">
+              {paper && <cite>{paper}</cite>}
+              {word.latest_source_page ? <span className="page-badge">{t("paper.page", { page: word.latest_source_page })}</span> : null}
+            </div>}
           </div>
-        : <button type="button" className="primary-button reveal" onClick={() => setShown(true)}>{t("review.reveal")}</button>}
+        : <div className="review-headline">
+            <div className="review-word">{word.original}</div>
+            {speechAvailable() && <button type="button" className="icon-button speak-button" aria-label={t("popup.speak")} title={t("popup.speak")} onClick={() => speak(word.original)}><Volume2 size={18} /></button>}
+          </div>}
+
+      {shown && <div className="review-answer">{word.translation_status === "stale"
+        ? <><span>{t("review.staleTitle")}</span><strong>{t("review.staleBody")}</strong><p>{t("review.staleHint")}</p></>
+        : <><span>{word.part_of_speech}</span><strong>{word.meaning_zh || t("library.noMeaning")}</strong>{word.explanation_zh && <p>{word.explanation_zh}</p>}</>}
+        </div>}
+
+      {!shown && <button type="button" className="primary-button reveal" onClick={() => setShown(true)}>{t("review.reveal")}</button>}
     </div>
-    {shown && <div className="rating-row">
-      <button type="button" disabled={busy} onClick={() => void rate("unknown")}><kbd>1</kbd>{t("review.unknown")}</button>
-      <button type="button" disabled={busy} onClick={() => void rate("familiar")}><kbd>2</kbd>{t("review.familiar")}</button>
-      <button type="button" disabled={busy} className="primary-button" onClick={() => void rate("known")}><kbd>3</kbd>{t("review.known")}</button>
+
+    {shown && <div className="rating-row rating-row-4">
+      {RATINGS.map((item) => <button key={item.rating} type="button" disabled={busy} className={item.primary ? "primary-button" : undefined} onClick={() => void rate(item.rating)}>
+        <kbd>{item.key}</kbd>
+        <span className="rating-label">{t(item.label)}</span>
+        {intervals && item.interval && <small className="rating-interval">{formatInterval(intervals[item.interval], locale)}</small>}
+      </button>)}
     </div>}
     <p className="review-hint">{shown ? t("review.hintRate") : t("review.hintReveal")}</p>
   </section>;

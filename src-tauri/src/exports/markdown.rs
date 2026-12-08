@@ -81,12 +81,12 @@ pub(super) fn render(items: &[Item]) -> String {
             writeln!(out, "{END}").unwrap();
         }
     }
-    merge_obsidian_markdown("", &out)
+    out
 }
 
 // Only replace marked, closed generated blocks. Preserve the bytes between them,
 // including user notes following a word that has since moved or been deleted.
-pub(crate) fn merge_obsidian_markdown(existing: &str, generated: &str) -> String {
+pub(crate) fn merge_markdown(existing: &str, generated: &str) -> String {
     fn blocks(s: &str) -> Vec<((String, String), std::ops::Range<usize>)> {
         let mut out = Vec::new();
         let mut group = String::new();
@@ -153,8 +153,8 @@ mod tests {
             )
         );
         let new = blocks.replace("### old", "### new");
-        let merged = merge_obsidian_markdown(&existing, &new);
+        let merged = merge_markdown(&existing, &new);
         assert_eq!(merged, existing.replace("### old", "### new"));
-        assert_eq!(merge_obsidian_markdown(&merged, &new), merged);
+        assert_eq!(merge_markdown(&merged, &new), merged);
     }
 }

@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ApiProtocol, ApiTestResult, CaptureEvent, Encounter, LibraryStats, PlatformInfo, PlatformOs, Review, Settings, Word } from "./types";
+import type { ApiProtocol, ApiTestResult, CaptureEvent, Encounter, LibraryStats, ObsidianSyncResult, PlatformInfo, PlatformOs, Review, Settings, Word } from "./types";
 
 export type {
   ApiProtocol,
@@ -8,10 +8,12 @@ export type {
   Encounter,
   FocusWordEvent,
   LibraryStats,
+  ObsidianSyncResult,
   Page,
   PlatformInfo,
   PlatformOs,
   Review,
+  ReviewIntervals,
   ReviewRating,
   Settings,
   TranslationStatus,
@@ -74,4 +76,8 @@ export const api = {
   exportMarkdown: () => invoke<string>("export_markdown"),
   /** Returns the .apkg as a byte array; the caller wraps it in a Uint8Array before download. */
   exportAnkiApkg: () => invoke<number[]>("export_anki_apkg"),
+  /** Reveals the paper an encounter came from, at its page when the reader supports it. */
+  openEncounterSource: (sourcePath: string, sourcePage?: number | null) =>
+    invoke<void>("open_encounter_source", { sourcePath, sourcePage: sourcePage ?? null }),
+  syncObsidianVault: (vaultDir: string) => invoke<ObsidianSyncResult>("sync_obsidian_vault", { vaultDir }),
 };

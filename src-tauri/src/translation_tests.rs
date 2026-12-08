@@ -33,6 +33,8 @@ fn state(listener: &TcpListener, key: Option<&str>) -> AppState {
 
 fn save(state: &AppState, text: &str, sentence: &str) -> TranslationJob {
     let selection = capture::Selection {
+        source_page: None,
+        source_path: None,
         text: text.into(),
         source_sentence: Some(sentence.into()),
         source_app: Some("private-reader".into()),

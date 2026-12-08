@@ -25,8 +25,18 @@ export type Word = {
   latest_source_app?: string | null;
   latest_source_title?: string | null;
   latest_sentence?: string | null;
+  /** Where that newest encounter came from, so the library can reopen the paper at the page. */
+  latest_source_path?: string | null;
+  latest_source_page?: number | null;
   /** How many distinct papers this word was met in; 0 or absent when unknown. */
   distinct_sources?: number;
+  /** FSRS state, for display only; the backend owns the scheduling. */
+  fsrs_stability?: number | null;
+  fsrs_difficulty?: number | null;
+  fsrs_reps?: number;
+  fsrs_lapses?: number;
+  /** What each rating would schedule next, so the buttons can show real intervals. */
+  review_intervals?: ReviewIntervals | null;
 };
 
 export type Encounter = {
@@ -40,9 +50,22 @@ export type Encounter = {
   /** Per-encounter contextual sense, which can differ from the word's current meaning. */
   context_meaning?: string | null;
   capture_method?: string | null;
+  /** The file this encounter came from, when the reader exposed it. */
+  source_path?: string | null;
+  source_page?: number | null;
 };
 export type Review = { id: number; word_id: number; rating: string; reviewed_at: string; due_at: string };
-export type ReviewRating = "unknown" | "familiar" | "known";
+export type ReviewRating = "again" | "hard" | "good" | "easy";
+
+/** Minutes until the next review for each rating, as computed by the backend's FSRS. */
+export type ReviewIntervals = {
+  again_minutes: number;
+  hard_minutes: number;
+  good_minutes: number;
+  easy_minutes: number;
+};
+
+export type ObsidianSyncResult = { file_path: string; word_count: number; paper_count: number };
 
 /** Wire protocol the backend uses to reach the configured service. */
 export type ApiProtocol = "openai" | "anthropic" | "gemini";
@@ -55,6 +78,8 @@ export type Settings = {
   shortcut: string;
   has_api_key: boolean;
   shortcut_error: string | null;
+  /** Vault directory for one-click Obsidian sync; absent until someone sets one. */
+  obsidian_vault_dir?: string | null;
 };
 
 export type PlatformOs = "windows" | "macos";
@@ -83,6 +108,8 @@ export type CaptureEvent = {
   source_title?: string | null;
   /** Sentence around the selection, when the platform could read it. Often absent — treat as a bonus. */
   source_sentence?: string | null;
+  source_path?: string | null;
+  source_page?: number | null;
   /** Earlier encounters of the same word, newest first, for the encounter-history card. */
   recent_encounters?: Encounter[];
   distinct_sources?: number;

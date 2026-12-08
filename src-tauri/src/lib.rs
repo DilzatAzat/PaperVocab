@@ -14,9 +14,11 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 mod backup;
 mod capture;
 mod exports;
+mod fsrs;
 mod lexicon;
 mod platform;
 mod popup;
+mod sources;
 mod translation;
 
 use platform::DEFAULT_SHORTCUT;
@@ -66,10 +68,21 @@ struct Word {
     latest_sentence: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     distinct_sources: Option<i64>,
+    latest_source_path: Option<String>,
+    latest_source_page: Option<i64>,
+    fsrs_stability: Option<f64>,
+    fsrs_difficulty: Option<f64>,
+    #[serde(skip)]
+    fsrs_state: i64,
+    fsrs_reps: i64,
+    fsrs_lapses: i64,
+    review_intervals: Option<fsrs::ReviewIntervals>,
 }
 
 #[derive(Clone, Debug, Serialize)]
 struct Encounter {
+    source_path: Option<String>,
+    source_page: Option<i64>,
     id: i64,
     word_id: i64,
     original: String,
@@ -92,6 +105,7 @@ struct Review {
 
 #[derive(Debug, Serialize)]
 struct Settings {
+    obsidian_vault_dir: Option<String>,
     api_protocol: String,
     api_base_url: String,
     model: String,
@@ -172,6 +186,11 @@ fn init_schema(connection: &Connection) -> Result<(), String> {
                 ("translation_generation", "INTEGER NOT NULL DEFAULT 0"),
                 ("translation_message", "TEXT"),
                 ("translation_source", "TEXT"),
+                ("fsrs_stability", "REAL"),
+                ("fsrs_difficulty", "REAL"),
+                ("fsrs_state", "INTEGER NOT NULL DEFAULT 0"),
+                ("fsrs_reps", "INTEGER NOT NULL DEFAULT 0"),
+                ("fsrs_lapses", "INTEGER NOT NULL DEFAULT 0"),
                 ("dictionary_pos", "TEXT"),
                 ("dictionary_meaning", "TEXT"),
             ][..],
@@ -179,6 +198,8 @@ fn init_schema(connection: &Connection) -> Result<(), String> {
         (
             "encounters",
             &[
+                ("source_path", "TEXT"),
+                ("source_page", "INTEGER"),
                 ("source_app", "TEXT"),
                 ("source_title", "TEXT"),
                 ("context_meaning", "TEXT"),
@@ -206,6 +227,10 @@ fn init_schema(connection: &Connection) -> Result<(), String> {
     }
     tx.execute_batch("CREATE INDEX IF NOT EXISTS encounters_latest ON encounters(word_id,seen_at DESC,id DESC);
                       CREATE INDEX IF NOT EXISTS encounters_sources ON encounters(word_id,source_title);").map_err(|e|e.to_string())?;
+    let legacy_ids = tx.prepare("SELECT w.id FROM words w WHERE fsrs_reps=0 AND EXISTS (SELECT 1 FROM reviews WHERE word_id=w.id)").and_then(|mut q| q.query_map([], |r|r.get(0))?.collect::<rusqlite::Result<Vec<i64>>>()).map_err(|e|e.to_string())?;
+    for id in legacy_ids {
+        fsrs::replay(&tx, id)?;
+    }
     migrate_settings(&tx)?;
     tx.commit().map_err(|e| e.to_string())
 }
@@ -233,6 +258,14 @@ fn row_to_word(row: &rusqlite::Row<'_>) -> rusqlite::Result<Word> {
         latest_source_title: row.get(18)?,
         latest_sentence: row.get(19)?,
         distinct_sources: row.get(20)?,
+        latest_source_path: row.get(21)?,
+        latest_source_page: row.get(22)?,
+        fsrs_stability: row.get(23)?,
+        fsrs_difficulty: row.get(24)?,
+        fsrs_state: row.get(25)?,
+        fsrs_reps: row.get(26)?,
+        fsrs_lapses: row.get(27)?,
+        review_intervals: None,
     })
 }
 
@@ -243,7 +276,10 @@ const WORD_COLUMNS: &str =
     (SELECT source_app FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
     (SELECT source_title FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
     (SELECT source_sentence FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
-    (SELECT COUNT(DISTINCT source_title) FROM encounters WHERE word_id=w.id AND trim(source_title)<>'')";
+    (SELECT COUNT(DISTINCT source_title) FROM encounters WHERE word_id=w.id AND trim(source_title)<>''),
+    (SELECT source_path FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
+    (SELECT source_page FROM encounters WHERE word_id=w.id ORDER BY seen_at DESC,id DESC LIMIT 1),
+    w.fsrs_stability,w.fsrs_difficulty,w.fsrs_state,w.fsrs_reps,w.fsrs_lapses";
 
 fn find_word(connection: &Connection, id: i64) -> Result<Word, String> {
     connection
@@ -355,6 +391,14 @@ impl CredentialStore for SystemCredentials {
     }
 }
 
+fn stored_key_presence(db: &Connection) -> Option<bool> {
+    match get_setting(db, "has_api_key", "").as_str() {
+        "1" => Some(true),
+        "0" => Some(false),
+        _ => None,
+    }
+}
+
 fn store_key_presence(db: &Connection, present: bool) -> Result<(), String> {
     db.execute(
         "INSERT INTO settings(key,value) VALUES ('has_api_key',?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
@@ -452,8 +496,8 @@ fn save_encounter(
         )
         .map_err(|e| e.to_string())?;
     tx.execute(
-        "INSERT INTO encounters (word_id,original,seen_at,source_sentence,source_app,source_title,capture_method,context_generation)
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",params![word_id,original,timestamp,sentence,selection.source_app,selection.source_title,selection.capture_method,generation]
+        "INSERT INTO encounters (word_id,original,seen_at,source_sentence,source_app,source_title,capture_method,context_generation,source_path,source_page)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",params![word_id,original,timestamp,sentence,selection.source_app,selection.source_title,selection.capture_method,generation,selection.source_path,selection.source_page]
     ).map_err(|e|e.to_string())?;
     let encounter_id = tx.last_insert_rowid();
     let word = find_word(&tx, word_id)?;
@@ -474,6 +518,17 @@ struct CloudSettings {
 
 fn cloud_settings(state: &AppState) -> Result<Option<CloudSettings>, String> {
     let _change = state.settings_change.lock().map_err(|_| "设置状态不可用")?;
+    if state
+        .api_key_cache
+        .lock()
+        .map_err(|_| "凭据缓存不可用")?
+        .is_none()
+    {
+        let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
+        if stored_key_presence(&db) == Some(false) {
+            return Ok(None);
+        }
+    }
     let Some(key) = state.api_key()?.filter(|k| !k.trim().is_empty()) else {
         return Ok(None);
     };
@@ -591,6 +646,8 @@ fn process_capture(app: tauri::AppHandle) {
     let result = source.and_then(capture::selection).and_then(|selection| {
         event.source_app.clone_from(&selection.source_app);
         event.source_title.clone_from(&selection.source_title);
+        event.source_path.clone_from(&selection.source_path);
+        event.source_page = selection.source_page;
         event.source_sentence.clone_from(&selection.source_sentence);
         let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
         save_encounter(&db, &selection, &get_target_language(&db))
@@ -655,7 +712,7 @@ fn encounter_rows(
     } else {
         "?1 IS NULL"
     };
-    let mut q=db.prepare(&format!("SELECT e.id,e.word_id,e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method FROM encounters e
+    let mut q=db.prepare(&format!("SELECT e.id,e.word_id,e.original,e.seen_at,e.source_sentence,e.source_app,e.source_title,e.context_meaning,e.capture_method,e.source_path,e.source_page FROM encounters e
         WHERE {filter} AND (?2 IS NULL OR date(e.seen_at,'localtime')=?2) ORDER BY e.seen_at DESC,e.id DESC LIMIT ?3")).map_err(|e|e.to_string())?;
     let rows = q
         .query_map(params![word_id, date, limit], |r| {
@@ -669,6 +726,8 @@ fn encounter_rows(
                 source_title: r.get(6)?,
                 context_meaning: r.get(7)?,
                 capture_method: r.get(8)?,
+                source_path: r.get(9)?,
+                source_page: r.get(10)?,
             })
         })
         .map_err(|e| e.to_string())?;
@@ -698,11 +757,17 @@ const DUE_FROM: &str = "FROM words w LEFT JOIN reviews r ON r.id=(SELECT id FROM
 fn due_words(db: &Connection) -> Result<Vec<Word>, String> {
     let mut statement = db
         .prepare(&format!(
-            "SELECT {WORD_COLUMNS} {DUE_FROM} ORDER BY w.last_seen_at DESC"
+            "SELECT {WORD_COLUMNS},unixepoch(r.reviewed_at) {DUE_FROM} ORDER BY w.last_seen_at DESC"
         ))
         .map_err(|e| e.to_string())?;
+    let time = Utc::now().timestamp();
     let rows = statement
-        .query_map([], row_to_word)
+        .query_map([], |r| {
+            let mut word = row_to_word(r)?;
+            let last = r.get::<_, Option<i64>>(28)?.unwrap_or(time);
+            word.review_intervals = Some(word.memory().intervals((time - last) / 86400));
+            Ok(word)
+        })
         .map_err(|e| e.to_string())?;
     rows.collect::<Result<Vec<_>, _>>()
         .map_err(|e| e.to_string())
@@ -779,23 +844,55 @@ fn undo_delete(state: State<'_, AppState>, id: i64) -> Result<(), String> {
 
 #[tauri::command]
 fn save_review(state: State<'_, AppState>, word_id: i64, rating: String) -> Result<Review, String> {
-    let days = match rating.as_str() {
-        "unknown" => 1,
-        "familiar" => 3,
-        "known" => 7,
-        _ => return Err("无效的复习选项".into()),
-    };
-    let reviewed_at = now();
-    let due_at =
-        (Utc::now() + chrono::Duration::days(days)).to_rfc3339_opts(SecondsFormat::Secs, true);
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
-    db.execute(
-        "INSERT INTO reviews (word_id,rating,reviewed_at,due_at) VALUES (?1,?2,?3,?4)",
+    record_review(&db, word_id, rating, Utc::now())
+}
+
+impl Word {
+    fn memory(&self) -> fsrs::Memory {
+        fsrs::Memory {
+            stability: self.fsrs_stability,
+            difficulty: self.fsrs_difficulty,
+            state: self.fsrs_state,
+            reps: self.fsrs_reps,
+            lapses: self.fsrs_lapses,
+        }
+    }
+}
+
+fn record_review(
+    db: &Connection,
+    word_id: i64,
+    rating: String,
+    time: chrono::DateTime<Utc>,
+) -> Result<Review, String> {
+    let grade = fsrs::Rating::parse(&rating)?;
+    let tx = db.unchecked_transaction().map_err(|e| e.to_string())?;
+    let word = find_word(&tx, word_id)?;
+    let last: Option<i64> = tx
+        .query_row(
+            "SELECT unixepoch(max(reviewed_at)) FROM reviews WHERE word_id=?1",
+            [word_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    let (next, minutes) = word.memory().advance(
+        grade,
+        (time.timestamp() - last.unwrap_or(time.timestamp())) / 86400,
+    );
+    let reviewed_at = time.to_rfc3339_opts(SecondsFormat::Secs, true);
+    let due_at =
+        (time + chrono::Duration::minutes(minutes)).to_rfc3339_opts(SecondsFormat::Secs, true);
+    tx.execute(
+        "INSERT INTO reviews(word_id,rating,reviewed_at,due_at) VALUES(?1,?2,?3,?4)",
         params![word_id, rating, reviewed_at, due_at],
     )
     .map_err(|e| e.to_string())?;
+    let id = tx.last_insert_rowid();
+    next.store(&tx, word_id).map_err(|e| e.to_string())?;
+    tx.commit().map_err(|e| e.to_string())?;
     Ok(Review {
-        id: db.last_insert_rowid(),
+        id,
         word_id,
         rating,
         reviewed_at,
@@ -807,6 +904,8 @@ fn settings_snapshot(state: &AppState) -> Result<Settings, String> {
     let cache = state.api_key_cache.lock().map_err(|_| "凭据缓存不可用")?;
     let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
     Ok(Settings {
+        obsidian_vault_dir: Some(get_setting(&db, "obsidian_vault_dir", ""))
+            .filter(|s| !s.is_empty()),
         api_protocol: get_setting(&db, "api_protocol", "openai"),
         api_base_url: get_setting(&db, "api_base_url", "https://api.openai.com/v1"),
         model: get_setting(&db, "model", "gpt-4o-mini"),
@@ -921,6 +1020,7 @@ async fn save_settings(
             .map(str::trim)
             .filter(|s| !s.is_empty());
         let mut next = Settings {
+            obsidian_vault_dir: old.obsidian_vault_dir.clone(),
             api_protocol,
             api_base_url: base_url.trim().into(),
             model: model.trim().into(),
@@ -1003,6 +1103,8 @@ fn retry_word(app: &tauri::AppHandle, word_id: i64) -> Result<(), String> {
         .lock()
         .map_err(|_| "浮窗状态不可用")?
         .for_retry(word_id);
+    event.source_path.clone_from(&job.word.latest_source_path);
+    event.source_page = job.word.latest_source_page;
     event.source_sentence.clone_from(&job.sentence);
     event.source_title.clone_from(&job.word.latest_source_title);
     event.source_app.clone_from(&job.word.latest_source_app);
@@ -1172,6 +1274,8 @@ pub fn run() {
             list_encounters,
             list_word_encounters,
             exports::export_markdown,
+            sources::open_encounter_source,
+            exports::sync_obsidian_vault,
             exports::export_anki_apkg,
             list_due_reviews,
             add_manual_word,
@@ -1288,6 +1392,7 @@ mod tests {
         let db = database();
         db.execute_batch("CREATE TRIGGER fail_model BEFORE INSERT ON settings WHEN NEW.key='model' BEGIN SELECT RAISE(ABORT,'write failure'); END;").unwrap();
         let next = Settings {
+            obsidian_vault_dir: None,
             api_protocol: "openai".into(),
             api_base_url: "http://localhost".into(),
             model: "m".into(),

@@ -20,6 +20,10 @@ pub(crate) struct CaptureEvent {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_sentence: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_path: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_page: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub recent_encounters: Option<Vec<Encounter>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub distinct_sources: Option<i64>,
@@ -66,6 +70,8 @@ impl PopupState {
             source_title: None,
             source_sentence: None,
             recent_encounters: None,
+            source_path: None,
+            source_page: None,
             distinct_sources: None,
         };
         if popup {

@@ -15,7 +15,8 @@
 - [x] `v0.2.0` 统一双平台发布与官网同步：合并 `master`、更新 GitHub 仓库 About/Website/Topics、发布统一 `v0.2.0` Release（Windows x64 + macOS Apple Silicon/Intel + 共享 `SHA256SUMS.txt`）、真实下载核对三安装包 SHA-256 并钉牢官网/README 链接
 - [x] `v0.2.0` 真机双语电影级演示录制与 README 替换：在 macOS 真实 Preview + PaperVocab 录制中英文释义双版本 1080p60 MP4 与 `< 4MB` 高清 GIF，已替换 `README.md` 与 `README.zh.md` 顶图并无痕还原用户本地数据库
 - [x] `v0.3.0` 旗舰打磨核心落地（`v0.3.0-flagship`）：PDF 跨行断词/连字清洗、macOS `AXDocument + PDFKit` 无痕原句与页码提取、Windows UIA `TextPattern` 原句提取、一键跳回原论文页码、纯 Rust FSRS-5 论文原句挖空四档复习、Obsidian Vault 目录一键同步、离线零钥匙串读取修复、浮窗回顶及 3,272 词双语词库（101 前端/站点 + 45 Rust 全绿）
-- [ ] `v0.3.0` 双平台 CI 预检、正式发布与核弹级真原句+挖空复习实拍视频：跑通远端 Windows/macOS CI、合并 `master` 发布 `v0.3.0` 并重拍实机视频，随后按 `docs/LAUNCH.md` 冲刺大渠道与 SignPath 签名
+- [x] `v0.3.0` 统一双平台正式发布与官网/README 钉牢：Windows x64 + macOS Apple Silicon/Intel 全绿通过并公开上线，三安装包 SHA-256 逐一核验，仓库保持唯一 `master` 主干
+- [ ] `v0.3.0` 真原句+FSRS挖空实拍视频与冲刺大渠道：重新勾选本机辅助功能后重拍展示“双论文自动完整原句 + FSRS-5 原句挖空复习 + 一键跳回原页”的 `v0.3.0` 视频，同步推进 SignPath 签名与社区首发
 - [ ] Phase 3：Windows UIA 原句捕获、离线词库继续扩充至 5,000 词、FSRS 间隔重复算法、Homebrew Cask / winget 与 Zotero / 浏览器扩展
 
 ## README 与宣传主页更新

@@ -181,7 +181,7 @@ test("every landing page copy key has both Chinese and English text", async () =
 });
 
 const knownSha256 = "97556ea2fcba7f92618017ac8795beeaec43a2e72bd495de6c28a1ae163c4efe";
-const publishedWinSha256 = "9c3bdeae20438a2fd38f41d13193bfcd7e9e7cbb8a3184136c88acd04d88c0f8";
+const publishedWinSha256 = "a9ae8de1c61466ed636d2c5a1eacb8c41404dd4fb39a7ffe95d2b4d4fa747828";
 
 function verifiedWindowsRelease() {
   const release = releaseFor("0.1.0");
@@ -196,20 +196,20 @@ test("published Windows verification is accurate in both languages without chang
   const repoUrl = "https://github.com/DilzatAzat/PaperVocab";
   const state = await loadWithRelease(() => { throw new Error("offline"); }, published.window.PAPERVOCAB_RELEASE, published.window.PAPERVOCAB_MAC_RELEASE, repoUrl);
   assert.match(state.helpTitle.innerHTML, /下载说明与文件校验/);
-  assert.match(state.trustStatus.textContent, /v0\.2\.0.*未签名/);
+  assert.match(state.trustStatus.textContent, /v0\.3\.0.*未签名/);
   assert.match(state.trustStatus.textContent, /Edge.*通常不会下载.*SmartScreen/);
   assert.equal(state.checksumRow.hidden, false);
   assert.equal(state.checksumText.textContent, publishedWinSha256);
-  assert.match(state.fileMetadata.textContent, /PaperVocab_0\.2\.0_x64-setup\.exe · 4,214,443 字节/);
+  assert.match(state.fileMetadata.textContent, /PaperVocab_0\.3\.0_x64-setup\.exe · 4,260,768 字节/);
   assert.equal(state.checksumLink.hidden, false);
-  assert.equal(state.checksumLink.href, `${repoUrl}/releases/download/v0.2.0/SHA256SUMS.txt`);
-  assert.equal(state.releaseNotes.href, `${repoUrl}/releases/tag/v0.2.0`);
+  assert.equal(state.checksumLink.href, `${repoUrl}/releases/download/v0.3.0/SHA256SUMS.txt`);
+  assert.equal(state.releaseNotes.href, `${repoUrl}/releases/tag/v0.3.0`);
   const macUrl = state.macApple.href;
   state.toggle.click();
   assert.match(state.helpTitle.innerHTML, /Download notes & file verification/);
-  assert.match(state.trustStatus.textContent, /v0\.2\.0.*unsigned/);
+  assert.match(state.trustStatus.textContent, /v0\.3\.0.*unsigned/);
   assert.match(state.trustAdvice.innerHTML, /not a security review/);
-  assert.match(state.fileMetadata.textContent, /4,214,443 bytes/);
+  assert.match(state.fileMetadata.textContent, /4,260,768 bytes/);
   assert.match(state.checksumLink.innerHTML, /Download SHA256SUMS\.txt/);
   assert.equal(state.checksumText.textContent, publishedWinSha256);
   assert.equal(state.macApple.href, macUrl);
@@ -567,10 +567,10 @@ test("README.md is English-first and keeps every download and trust link", () =>
   assert.match(en, /Not another popup translator\./);
   assert.match(en, /remembers which paper you met every word in/);
   for (const link of [
-    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe",
-    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg",
-    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg",
-    "https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0",
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64-setup.exe",
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_aarch64.dmg",
+    "https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64.dmg",
+    "https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.3.0",
     "site/media/demo-v020-en.gif",
     "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "README.zh.md",
   ]) assert.ok(en.includes(link), `README.md lost ${link}`);
@@ -584,10 +584,10 @@ test("README.zh.md is a complete Chinese counterpart with the same boundaries", 
   const zh = readme("README.zh.md");
   assert.match(zh, /不是又一个翻译浮窗/);
   for (const link of [
-    "releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe",
-    "releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg",
-    "releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg",
-    "releases/tag/v0.2.0",
+    "releases/download/v0.3.0/PaperVocab_0.3.0_x64-setup.exe",
+    "releases/download/v0.3.0/PaperVocab_0.3.0_aarch64.dmg",
+    "releases/download/v0.3.0/PaperVocab_0.3.0_x64.dmg",
+    "releases/tag/v0.3.0",
     "site/media/demo-v020-zh.gif",
     "docs/DOWNLOAD_TRUST.md", "PRIVACY.md", "CODE_SIGNING_POLICY.md", "docs/GETTING_STARTED.md",
   ]) assert.ok(zh.includes(link), `README.zh.md lost ${link}`);
@@ -706,28 +706,28 @@ test("unified Mac assets keep the exact URL, tag and version checks", async () =
   assert.equal(state.macChecksum.href, "#mac-download");
 });
 
-test("when GitHub is unreachable, the pinned v0.2.0 Windows and Mac installers stay downloadable", async () => {
+test("when GitHub is unreachable, the pinned v0.3.0 Windows and Mac installers stay downloadable", async () => {
   const published = { window: {} };
   runInNewContext(readFileSync(new URL("../site/release.js", import.meta.url), "utf8"), published);
   const repoUrl = "https://github.com/DilzatAzat/PaperVocab";
   for (const response of [() => { throw new Error("offline"); }, { status: 403, ok: false }, { status: 500, ok: false }]) {
     const state = await loadWithRelease(response, published.window.PAPERVOCAB_RELEASE, published.window.PAPERVOCAB_MAC_RELEASE, repoUrl);
-    assert.equal(state.installer.href, `${repoUrl}/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe`);
+    assert.equal(state.installer.href, `${repoUrl}/releases/download/v0.3.0/PaperVocab_0.3.0_x64-setup.exe`);
     assert.equal(state.checksumText.textContent, publishedWinSha256);
-    assert.equal(state.macApple.href, `${repoUrl}/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg`);
-    assert.equal(state.macIntel.href, `${repoUrl}/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg`);
-    assert.equal(state.macChecksum.href, `${repoUrl}/releases/download/v0.2.0/SHA256SUMS.txt`);
+    assert.equal(state.macApple.href, `${repoUrl}/releases/download/v0.3.0/PaperVocab_0.3.0_aarch64.dmg`);
+    assert.equal(state.macIntel.href, `${repoUrl}/releases/download/v0.3.0/PaperVocab_0.3.0_x64.dmg`);
+    assert.equal(state.macChecksum.href, `${repoUrl}/releases/download/v0.3.0/SHA256SUMS.txt`);
     assert.equal(state.macChecksum.hidden, false);
     assert.equal(state.macBadge.textContent, "正式版");
   }
 });
 
-test("release.js pins the verified v0.2.0 Windows and macOS metadata", () => {
+test("release.js pins the verified v0.3.0 Windows and macOS metadata", () => {
   const published = { window: {} };
   runInNewContext(readFileSync(new URL("../site/release.js", import.meta.url), "utf8"), published);
-  assert.equal(published.window.PAPERVOCAB_RELEASE.tag_name, "v0.2.0");
+  assert.equal(published.window.PAPERVOCAB_RELEASE.tag_name, "v0.3.0");
   assert.equal(published.window.PAPERVOCAB_RELEASE.verification.sha256, publishedWinSha256);
-  assert.equal(published.window.PAPERVOCAB_RELEASE.verification.size, 4214443);
+  assert.equal(published.window.PAPERVOCAB_RELEASE.verification.size, 4260768);
   assert.equal(published.window.PAPERVOCAB_RELEASE.verification.signatureStatus, "unsigned");
-  assert.equal(published.window.PAPERVOCAB_MAC_RELEASE.tag_name, "v0.2.0");
+  assert.equal(published.window.PAPERVOCAB_MAC_RELEASE.tag_name, "v0.3.0");
 });

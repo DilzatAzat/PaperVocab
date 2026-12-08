@@ -6,15 +6,15 @@
 
 <p align="center"><strong>不是又一个翻译浮窗。<br>PaperVocab 记得你在哪篇论文里遇见过每一个词。</strong></p>
 
-<p align="center"><a href="https://dilzat.com/PaperVocab/">产品主页</a> · <a href="#下载">下载 v0.2.0</a> · <a href="docs/GETTING_STARTED.md">首次使用指南</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">反馈使用体验</a></p>
+<p align="center"><a href="https://dilzat.com/PaperVocab/">产品主页</a> · <a href="#下载">下载 v0.3.0</a> · <a href="docs/GETTING_STARTED.md">首次使用指南</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">反馈使用体验</a></p>
 
 其他查词工具在浮窗关闭的那一刻就忘了这个词。PaperVocab 留下这次遇见：你在哪句话里读到它（当阅读器提供文本时）、来自哪篇论文、此前查过几次。
 
 ### 翻译器做不到的三件事
 
-- **带原句的遇见史。** 第 4 次查 `robust` 时，浮窗会告诉你这是第 4 次、来自 3 篇论文，并列出当时捕获的原句与来源标题。词本支持按论文分组，也可以展开任意单词的完整遇见时间线。
-- **内置 2,800+ 词离线学术词典，再叠加论文语境义。** 内置 MIT 开源学术词典，无需 API 密钥、无需联网即可即时给出基础义项。按需配置自己的 API（原生支持 OpenAI 兼容、Anthropic Claude、Google Gemini）后，同一个词还会得到它*在这篇论文里*的意思：`significant` 是“统计显著的”，不是“重要的”。
-- **一键导出到 Obsidian 与 Anki。** 生成可放进 Obsidian 库的幂等按论文分组 Markdown，或带释义与原句的标准 `.apkg` 牌组。PaperVocab 给你已经在用的工具供料，而不是取代它们。
+- **自动原句遇见史 + 一键跳回原论文页码。** 再次查到同一个词时，浮窗列出它在哪些论文里出现过及捕获的原句（macOS 支持辅助功能与本地 PDF 原生 `AXDocument + PDFKit` 无痕提取，Windows 支持 UI Automation `TextPattern`）。在时间线点 **「打开原论文 · 第 N 页 ↗」** 可直接跳回原 PDF。
+- **3,200+ 离线学术词典，叠加论文语境义。** 内置原创 MIT 双语学术词典（支持拉丁/希腊复数、不规则动词与英美拼写回退），免密钥免联网秒出释义；按需接入自带 API（原生 OpenAI 兼容、Anthropic Claude、Google Gemini）即可补充论文语境义。
+- **FSRS-5 论文原句挖空复习 + Obsidian Vault 一键同步 & Anki 导出。** 直接拿你读过的论文原句挖空复习（`[ ______ ]` + FSRS-5 四档科学记忆曲线），一键幂等同步到本地 Obsidian 仓库目录（保留手写笔记），或导出标准 `.apkg` 牌组。
 
 *顶部为 PaperVocab `v0.2.0` 在 macOS 桌面使用“预览”阅读两篇公开 arXiv 论文（`Deep_Residual_Learning.pdf` 与 `Attention_Is_All_You_Need.pdf`）的真实离线取词与跨论文遇见史录屏（内置离线学术词典，无需配置 API），后期叠加了步骤微标、`⌃⇧L` 按键提示与推近特写。多阅读器兼容、真实 API 与 Windows 完整桌面验收仍在持续补齐。*
 
@@ -22,17 +22,17 @@
 
 ## 下载
 
-普通用户直接下载 `v0.2.0` 安装包，无需安装 Node.js、Rust 或打开开发终端。
+普通用户直接下载 `v0.3.0` 安装包，无需安装 Node.js、Rust 或打开开发终端。
 
 | 平台 | 安装包 | 系统要求与版本 |
 | --- | --- | --- |
-| Windows | [下载 Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe) | Windows 10/11 · v0.2.0 |
-| Mac · M 系列 | [下载 Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg) | macOS 11+ · v0.2.0 |
-| Mac · Intel | [下载 Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg) | macOS 11+ · v0.2.0 |
+| Windows | [下载 Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64-setup.exe) | Windows 10/11 · v0.3.0 |
+| Mac · M 系列 | [下载 Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_aarch64.dmg) | macOS 11+ · v0.3.0 |
+| Mac · Intel | [下载 Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64.dmg) | macOS 11+ · v0.3.0 |
 
 Windows：双击安装，从桌面或开始菜单打开。缺少 WebView2 时，安装器需要联网下载运行时。Mac：选择对应芯片的 DMG，将应用拖入“应用程序”；取词前按设置指引授予辅助功能权限。
 
-**校验与签名说明。** [v0.2.0 发布页](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0)中的同一份 `SHA256SUMS.txt` 覆盖全部三个安装包，请按完整文件名核对你下载的文件。Windows 包**未签名**，可能出现 Edge“通常不会下载”、未知发布者或 SmartScreen 提示；Mac 应用仅使用 **ad-hoc 签名**，尚无 Apple Developer ID 签名和公证。详见[下载说明](docs/DOWNLOAD_TRUST.md)与[代码签名政策](CODE_SIGNING_POLICY.md)。各类 PDF 阅读器兼容性、真实 API 与完整安装/卸载验收仍在持续补齐，不承诺所有阅读器均兼容。
+**校验与签名说明。** [v0.3.0 发布页](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.3.0)中的同一份 `SHA256SUMS.txt` 覆盖全部三个安装包，请按完整文件名核对你下载的文件。Windows 包**未签名**，可能出现 Edge“通常不会下载”、未知发布者或 SmartScreen 提示；Mac 应用仅使用 **ad-hoc 签名**，尚无 Apple Developer ID 签名和公证。详见[下载说明](docs/DOWNLOAD_TRUST.md)与[代码签名政策](CODE_SIGNING_POLICY.md)。各类 PDF 阅读器兼容性、真实 API 与完整安装/卸载验收仍在持续补齐，不承诺所有阅读器均兼容。
 
 ## 从第一个词开始
 
@@ -40,7 +40,7 @@ Windows：双击安装，从桌面或开始菜单打开。缺少 WebView2 时，
 
 1. **零配置离线查第一个词。** 在可复制文本的英文 PDF 或浏览器中选中 `robust`，按 `Ctrl+Shift+L`（Mac 显示为 `⌃⇧L`，可在设置中修改）并松开按键。浮窗会立刻展示离线学术释义，并将原词与这次遇见存入本地词本。
 2. **按需配置自己的 API 解锁语境义。** 打开“设置 → 翻译服务”，直接点选 **DeepSeek、OpenAI、Claude、Gemini、通义千问、Kimi、智谱 GLM** 预设，或在三大原生协议（OpenAI 兼容、Anthropic Messages、Google Gemini）下自定义端点，填写密钥后先点**测试连接**。
-3. **回看、复习与导出。** 在“收词汇总”按论文分组浏览或展开单个词的遇见时间线；在“到期复习”按空格/回车揭示释义并用 `1`/`2`/`3` 评分；随时一键导出 Obsidian Markdown 或 Anki `.apkg`。
+3. **回看、FSRS-5 挖空复习与同步。** 在“收词汇总”按论文分组或展开时间线一键跳回原 PDF 页码；在“到期复习”体验论文原句挖空与 FSRS-5 四档评分（`1`/`2`/`3`/`4`）；随时一键同步到本地 Obsidian Vault 或导出 Anki `.apkg`。
 
 没选到文本？可使用主窗口的手动输入备用入口（支持填入原句）。关闭主窗口会继续在托盘/菜单栏运行，从图标菜单选择退出才完全结束。
 

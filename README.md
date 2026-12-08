@@ -6,31 +6,31 @@
 
 <p align="center"><strong>Not another popup translator.<br>PaperVocab remembers which paper you met every word in.</strong></p>
 
-<p align="center"><a href="https://dilzat.com/PaperVocab/">Product site</a> · <a href="#download">Download v0.2.0</a> · <a href="docs/GETTING_STARTED.en.md">Getting started</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">Share your experience</a></p>
+<p align="center"><a href="https://dilzat.com/PaperVocab/">Product site</a> · <a href="#download">Download v0.3.0</a> · <a href="docs/GETTING_STARTED.en.md">Getting started</a> · <a href="https://github.com/DilzatAzat/PaperVocab/issues/new?template=onboarding_feedback.yml">Share your experience</a></p>
 
 Every other lookup tool forgets the word the moment you close the popup. PaperVocab keeps the encounter: the sentence you met it in (where the reader exposes it), the paper it came from, and how many times you have looked it up before.
 
 ### Three things it does that a translator does not
 
-- **Encounter history with the original sentence.** The fourth time you look up `robust`, the popup tells you it is the fourth time, across three papers, and shows you the captured sentences and source titles. Group your library by paper or expand any word's full timeline.
-- **A 2,800+ term offline academic lexicon, then a paper-context sense on top.** A bundled MIT-licensed academic lexicon answers instantly with no API key and no network. Add your own key (OpenAI-compatible, Anthropic Claude, or Google Gemini) and the same word gets the sense it carries *in your paper* — `significant` as "statistically significant", not "important".
-- **One-click export to Obsidian and Anki.** Idempotent paper-grouped Markdown for your Obsidian vault, or a standard `.apkg` deck with definitions and available sentences. PaperVocab feeds the tools you already use instead of replacing them.
+- **Encounter history with automatic PDF sentences + jump back to page.** The second time you look up a word, the popup tells you which papers used it and shows captured sentences (via macOS Accessibility or native `AXDocument + PDFKit` on local PDFs, and Windows UI Automation `TextPattern` where supported). Click **Open paper · p. N ↗** in the library timeline to jump back to the PDF.
+- **A 3,200+ term offline academic lexicon, then a paper-context sense on top.** A bundled MIT-licensed academic lexicon (with classical plurals, irregular forms, and British/American spelling fallback) answers instantly with no API key and no network. Add your own key (OpenAI-compatible, Anthropic Claude, or Google Gemini) and the same word gets the sense it carries *in your paper*.
+- **FSRS-5 paper-context cloze review + Obsidian Vault sync & Anki export.** Review due words inside the real sentences from your own papers (`[ ______ ]` cloze cards scheduled with FSRS-5 `Again / Hard / Good / Easy`), sync directly into your Obsidian Vault folder (preserving handwritten notes), or export a standard `.apkg` Anki deck.
 
 *Above: real macOS desktop recording of PaperVocab `v0.2.0` reading two public arXiv PDFs (`Deep_Residual_Learning.pdf` and `Attention_Is_All_You_Need.pdf`) in Preview with the bundled offline academic lexicon (zero API setup), with editorial step captions, `⌃⇧L` keycap overlay, and zoom callout added in post-production. Multi-reader, live API, and Windows desktop acceptance are ongoing.*
 
 ## Download
 
-Use a packaged `v0.2.0` installer. You do not need Node.js, Rust, or a development terminal.
+Use a packaged `v0.3.0` installer. You do not need Node.js, Rust, or a development terminal.
 
 | Platform | Installer | Requirements and version |
 | --- | --- | --- |
-| Windows | [Download Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64-setup.exe) | Windows 10/11 · v0.2.0 |
-| Mac · M series | [Download Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_aarch64.dmg) | macOS 11+ · v0.2.0 |
-| Mac · Intel | [Download Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.2.0/PaperVocab_0.2.0_x64.dmg) | macOS 11+ · v0.2.0 |
+| Windows | [Download Windows x64](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64-setup.exe) | Windows 10/11 · v0.3.0 |
+| Mac · M series | [Download Apple Silicon](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_aarch64.dmg) | macOS 11+ · v0.3.0 |
+| Mac · Intel | [Download Intel Mac](https://github.com/DilzatAzat/PaperVocab/releases/download/v0.3.0/PaperVocab_0.3.0_x64.dmg) | macOS 11+ · v0.3.0 |
 
 Windows: run the installer and launch from the desktop or Start menu. If WebView2 is missing, installation needs internet access to download it. Mac: choose the DMG for your chip, move the app into Applications, and grant Accessibility access under Settings before capturing words.
 
-**Verification and signing.** One `SHA256SUMS.txt` in the [v0.2.0 release](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.2.0) covers all three installers. Compare the SHA-256 of your download against the line for its exact filename. The Windows installer is **unsigned** and may trigger Edge's uncommon-download warning, an unknown publisher message, or SmartScreen. The macOS apps are **ad-hoc signed** without Apple Developer ID signing or notarization. See [download notes](docs/DOWNLOAD_TRUST.md) and the [Code signing policy](CODE_SIGNING_POLICY.md). Full real PDF, real API, and install/uninstall desktop acceptance across readers is ongoing; compatibility with every PDF reader is not claimed.
+**Verification and signing.** One `SHA256SUMS.txt` in the [v0.3.0 release](https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.3.0) covers all three installers. Compare the SHA-256 of your download against the line for its exact filename. The Windows installer is **unsigned** and may trigger Edge's uncommon-download warning, an unknown publisher message, or SmartScreen. The macOS apps are **ad-hoc signed** without Apple Developer ID signing or notarization. See [download notes](docs/DOWNLOAD_TRUST.md) and the [Code signing policy](CODE_SIGNING_POLICY.md). Full real PDF, real API, and install/uninstall desktop acceptance across readers is ongoing; compatibility with every PDF reader is not claimed.
 
 ## Start with one word
 
@@ -38,7 +38,7 @@ No API key or account is required to get started.
 
 1. **Look up your first word offline.** Select `robust` in a copyable English PDF or browser and press `Ctrl+Shift+L` (`⌃⇧L` on Mac, customizable in Settings). Release the keys — the popup shows the offline academic definition immediately and saves the encounter locally.
 2. **Optional: add your own API for paper-context senses.** Open Settings → Translation service and pick a preset (**DeepSeek, OpenAI, Claude, Gemini, Qwen, Kimi, Zhipu GLM**) or **Custom** across three native protocols (**OpenAI-compatible, Anthropic Messages, Google Gemini**). Paste your key and click **Test connection**.
-3. **Revisit, review, and export.** Group your word library by paper, expand any word's encounter timeline, review due words with `Space`/`Enter` + `1`/`2`/`3`, or export to Obsidian Markdown and Anki `.apkg`.
+3. **Revisit, review with FSRS-5, and sync.** Group your word library by paper, expand any word's encounter timeline to jump back to the original PDF page, review due words with paper-context cloze cards (`Space`/`Enter` + `1`/`2`/`3`/`4`), or sync directly to Obsidian and export Anki `.apkg`.
 
 If capture fails, the main window offers manual input (with an optional sentence field) as a fallback. Closing the main window keeps the app in the tray/menu bar; choose Quit from its menu to exit completely.
 

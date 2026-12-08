@@ -2,7 +2,17 @@
 
 更新时间：2026-12-07
 
-## 最新检查点：v0.3.0 旗舰升级（真原句捕获、FSRS-5 原句挖空复习、跳回原页与 Obsidian Vault 同步）
+## 最新检查点：v0.3.0 旗舰正式发布、三安装包 SHA-256 核验与官网/README 钉牢
+
+- 公开 Release 发布：已合并 `master` 并打标签 `v0.3.0`，统一发布流水线 [`#48068294483`](https://github.com/DilzatAzat/PaperVocab/actions/runs/48068294483) 全部绿灯通过（`windows` 5m27s、`macOS aarch64` 2m36s、`macOS x64` 9m50s、`publish` 12s），公开页 `https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.3.0`。
+- 公开资产真实下载与 `SHA256SUMS.txt` 复核（3/3 `OK`）：
+  - `PaperVocab_0.3.0_x64-setup.exe`：4,260,768 字节，SHA-256 `a9ae8de1c61466ed636d2c5a1eacb8c41404dd4fb39a7ffe95d2b4d4fa747828`（未签名）
+  - `PaperVocab_0.3.0_aarch64.dmg`：7,055,504 字节，SHA-256 `63934f400bcfe75c8bde1b9356471e01003cd81d255d6fb7c23793505bceafd2`（ad-hoc 签名未公证）
+  - `PaperVocab_0.3.0_x64.dmg`：7,435,868 字节，SHA-256 `6e9a9344ac796b9b61bc4406424c81278189dd7d73fa706b8f9f2cc3edc580db`（ad-hoc 签名未公证）
+- 官网 `site/release.js`、`site/index.html`、`site/app.js`、双语 README 与 `tests/site-release.test.mjs` 已全部钉牢真实核验的 `v0.3.0` 资产与说明；临时开发分支 `v0.3.0-flagship` 已清理，仓库保持唯一 `master` 主干。
+- 本机 `/Applications/PaperVocab.app` 已安装最新 `v0.3.0`（19.25 MiB，`arm64`，`codesign --verify --deep --strict` 通过，已执行 `tccutil reset Accessibility com.papervocab.app`），待勾选一次辅助功能后可重拍展示“自动原句提取 + FSRS-5 论文原句挖空 + 一键跳回原页”的 `v0.3.0` 演示视频。
+
+## 历史检查点：v0.3.0 旗舰升级（真原句捕获、FSRS-5 原句挖空复习、跳回原页与 Obsidian Vault 同步）
 
 - 工作分支：`v0.3.0-flagship`（版本号已在 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock`、`src-tauri/tauri.conf.json` 升级至 `0.3.0`，双语发布说明 `docs/releases/v0.3.0.md` 与 `docs/GETTING_STARTED*.md` 已同步）。
 - Rust 后端核心升级（`src-tauri/`）：

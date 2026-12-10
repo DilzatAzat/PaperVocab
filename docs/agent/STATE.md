@@ -1,8 +1,23 @@
 # 当前状态
 
-更新时间：2026-12-07
+更新时间：2026-12-10
 
-## 最新检查点：v0.3.0 旗舰正式发布、三安装包 SHA-256 核验与官网/README 钉牢
+## 最新检查点：v0.4.0 普通读者友好升级正式发布、三安装包 SHA-256 核验与官网/README 钉牢
+
+- 公开 Release 发布：已推送 `master` 与标签 `v0.4.0`，统一三平台发布流水线 [`#48498831966`](https://github.com/DilzatAzat/PaperVocab/actions/runs/48498831966) 一次全绿通过（`macOS aarch64` 3m9s、`macOS x64` 6m45s、`windows` 5m29s、`publish` 9s），公开页 `https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.4.0`。
+- 公开资产真实下载与 `SHA256SUMS.txt` 复核（3/3 `OK`）：
+  - `PaperVocab_0.4.0_x64-setup.exe`：4,487,510 字节，SHA-256 `1d7943a0cd0e1197722664260d47de2181383530c5eb109039ddac77eb327ded`（未签名）
+  - `PaperVocab_0.4.0_aarch64.dmg`：7,350,336 字节，SHA-256 `7f38a6c65bd2b87b8b78c8261a940895745f92de2195017bb60ab0ddcd72373f`（ad-hoc 签名未公证）
+  - `PaperVocab_0.4.0_x64.dmg`：7,740,700 字节，SHA-256 `b54298bd1792d2b2f61c128926fc517818162bc5951e0c169b793b2cc9c2291f`（ad-hoc 签名未公证）
+- 核心面向非技术读者的产品升级：
+  - **首次打开 30 秒互动论文演练场（`src/components/TrySandbox.tsx`、`src/sandbox-samples.ts`）**：零配置点击示例论文中的高亮学术词即可体验离线双语释义、跨论文遇见（`normalization`）与原句挖空复习。
+  - **6,372 词跨学科离线学术词典（MIT）**：原创双语词典从 3,272 词扩充至 **6,372 词**（738.2 KiB），补齐医学/临床、生物/神经科学、理化/材料、经管/金融、法律/政策、心理/社科与通用学术词，六大跨学科 180 词探针基准命中率 100%。
+  - **原生开机自启 + 后台静默托盘启动（`src-tauri/src/autostart.rs`）**：macOS 写入用户级 `LaunchAgents` plist、Windows 写入 `HKCU\...\Run`，携带 `--background` 静默驻留托盘。
+  - **原生文件夹选择器 + 应用内检查更新（`src-tauri/src/sources.rs`、`src-tauri/src/updater.rs`）**：Obsidian 笔记库支持 macOS/Windows 系统原生文件夹弹窗选择；设置页支持一键检查 GitHub Releases 最新版本并仅允许打开官方域名链接。
+  - **克制去黑话设置与引导**：设置页首屏展示离线词典就绪状态，高级 API 配置默认折叠（已保存密钥自动展开），收词后不再反复催促配置 API，macOS `tccutil` 重置命令收进故障排查折叠区。
+- 官网 `site/release.js`、`site/index.html`、`site/app.js`、双语 README、`docs/GETTING_STARTED*.md` 与 `tests/site-release.test.mjs` 已同步钉牢真实核验的 `v0.4.0` 资产。
+
+## 历史检查点：v0.3.0 旗舰正式发布、三安装包 SHA-256 核验与官网/README 钉牢
 
 - 公开 Release 发布：已合并 `master` 并打标签 `v0.3.0`，统一发布流水线 [`#48068294483`](https://github.com/DilzatAzat/PaperVocab/actions/runs/48068294483) 全部绿灯通过（`windows` 5m27s、`macOS aarch64` 2m36s、`macOS x64` 9m50s、`publish` 12s），公开页 `https://github.com/DilzatAzat/PaperVocab/releases/tag/v0.3.0`。
 - 公开资产真实下载与 `SHA256SUMS.txt` 复核（3/3 `OK`）：

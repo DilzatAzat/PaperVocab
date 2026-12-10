@@ -2,7 +2,7 @@
 
 [中文](GETTING_STARTED.md) · [English](GETTING_STARTED.en.md) · [Back to README](../README.md)
 
-This guide covers **v0.3.0**. `v0.1.0` has no offline dictionary, encounter history or export; if you installed an older build, upgrade first.
+This guide covers **v0.4.0**. `v0.1.0` has no offline dictionary, encounter history or export; if you installed an older build, upgrade first.
 
 PaperVocab is free and needs no account. A bundled academic dictionary answers without any API setup. Add your own API key to also get the sense a word carries in the paper you are reading. Switch the desktop interface between 中文 and English under Settings → Appearance → Interface language.
 
@@ -12,9 +12,9 @@ Download from the [product site](https://dilzat.com/PaperVocab/#download) or the
 
 | Platform | Installer |
 | --- | --- |
-| Windows 10/11 x64 | `PaperVocab_0.3.0_x64-setup.exe` |
-| Mac · M series | `PaperVocab_0.3.0_aarch64.dmg` |
-| Mac · Intel | `PaperVocab_0.3.0_x64.dmg` |
+| Windows 10/11 x64 | `PaperVocab_0.4.0_x64-setup.exe` |
+| Mac · M series | `PaperVocab_0.4.0_aarch64.dmg` |
+| Mac · Intel | `PaperVocab_0.4.0_x64.dmg` |
 
 The SHA-256 of all three installers is listed in one `SHA256SUMS.txt` in the same release. Check your download against the line for its exact filename. The Windows installer is unsigned and may trigger SmartScreen or an uncommon-download warning. The Mac app is ad-hoc signed only and not notarized by Apple. The [download notes](DOWNLOAD_TRUST.md) explain the current status; you do not need to turn off system security for this.
 

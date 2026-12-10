@@ -2,7 +2,7 @@
 
 [中文](GETTING_STARTED.md) · [English](GETTING_STARTED.en.md) · [回到 README](../README.zh.md)
 
-本指南对应 **v0.3.0**。`v0.1.0` 没有离线词典、遇见史和导出；如果你装的是旧版，请先升级。
+本指南对应 **v0.4.0**。`v0.1.0` 没有离线词典、遇见史和导出；如果你装的是旧版，请先升级。
 
 PaperVocab 软件免费、无需账号。内置离线学术词典，不配置任何 API 也能查词；配置自己的 API 后，还能得到这个词在当前论文里的语境义。桌面界面可在“设置 → 外观 → 界面语言”切换中文或 English。
 
@@ -12,9 +12,9 @@ PaperVocab 软件免费、无需账号。内置离线学术词典，不配置任
 
 | 平台 | 安装包 |
 | --- | --- |
-| Windows 10/11 x64 | `PaperVocab_0.3.0_x64-setup.exe` |
-| Mac · M 系列 | `PaperVocab_0.3.0_aarch64.dmg` |
-| Mac · Intel | `PaperVocab_0.3.0_x64.dmg` |
+| Windows 10/11 x64 | `PaperVocab_0.4.0_x64-setup.exe` |
+| Mac · M 系列 | `PaperVocab_0.4.0_aarch64.dmg` |
+| Mac · Intel | `PaperVocab_0.4.0_x64.dmg` |
 
 三个安装包的 SHA-256 列在同一 Release 的 `SHA256SUMS.txt` 中，请按完整文件名核对你下载的文件。Windows 安装包未签名，可能出现 SmartScreen 或“通常不会下载”提示；Mac 应用仅有 ad-hoc 签名，未经 Apple 公证。[下载提示说明](DOWNLOAD_TRUST.md)解释了当前状态，不需要为此关闭系统安全保护。
 

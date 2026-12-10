@@ -3,10 +3,10 @@ import { ChevronDown, ChevronUp, CircleCheck, Circle } from "lucide-react";
 import { useI18n, type MessageKey } from "../i18n";
 import { readOnboardingCollapsed, writeOnboardingCollapsed } from "../preferences";
 
-type Step = { key: string; title: MessageKey; body: MessageKey; done: boolean; values?: Record<string, string> };
+type Step = { key: string; title: MessageKey; body: MessageKey; done: boolean; values?: Record<string, string | number> };
 
 type Props = {
-  hasApiKey: boolean;
+  lexiconCount?: number;
   needsPermission: boolean;
   permissionGranted: boolean;
   hasWords: boolean;
@@ -15,17 +15,21 @@ type Props = {
 };
 
 /** Shown only while setup is incomplete; the parent decides visibility. */
-export function OnboardingBanner({ hasApiKey, needsPermission, permissionGranted, hasWords, shortcutLabel, onOpenSettings }: Props) {
+export function OnboardingBanner({ lexiconCount, needsPermission, permissionGranted, hasWords, shortcutLabel, onOpenSettings }: Props) {
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(readOnboardingCollapsed);
 
   const steps: Step[] = [
     // The bundled lexicon answers without any setup, so this step starts done and reads as a fact.
-    { key: "offline", title: "onboarding.offline", body: "onboarding.offlineBody", done: true },
+    {
+      key: "offline",
+      title: "onboarding.offline",
+      body: lexiconCount ? "onboarding.offlineCountBody" : "onboarding.offlineBody",
+      done: true,
+      values: lexiconCount ? { count: lexiconCount } : undefined,
+    },
     ...(needsPermission ? [{ key: "permission", title: "onboarding.permission" as MessageKey, body: "onboarding.permissionBody" as MessageKey, done: permissionGranted }] : []),
     { key: "first", title: "onboarding.first", body: "onboarding.firstBody", done: hasWords, values: { shortcut: shortcutLabel } },
-    // Optional, and last: a key upgrades the sense, it is no longer a prerequisite.
-    { key: "api", title: "onboarding.api", body: "onboarding.apiOptionalBody", done: hasApiKey },
   ];
   const doneCount = steps.filter((step) => step.done).length;
 

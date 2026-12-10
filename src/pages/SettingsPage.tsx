@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleAlert, CircleCheck, Download, FileText, FolderSync, Layers, Plug, ShieldCheck, Upload } from "lucide-react";
-import { api, tauriAvailable, type ApiProtocol, type ApiTestResult, type PlatformInfo, type Settings } from "../api";
+import { BookOpenCheck, ChevronDown, CircleAlert, CircleCheck, Download, ExternalLink, FileText, FolderOpen, FolderSync, Layers, Plug, RefreshCw, ShieldCheck, Upload } from "lucide-react";
+import { api, tauriAvailable, type ApiProtocol, type ApiTestResult, type PlatformInfo, type Settings, type UpdateCheckResult } from "../api";
 import { ShortcutRecorder } from "../components/ShortcutRecorder";
 import { ankiFileName, glossaryFileName } from "../encounters";
 import { useI18n, type Locale } from "../i18n";
@@ -53,12 +53,19 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
   const [key, setKey] = useState("");
   const [protocol, setProtocol] = useState<ApiProtocol>(normalizeProtocol(settings?.api_protocol));
   const [shortcut, setShortcut] = useState(settings?.shortcut || platform.default_shortcut);
+  const [aiExpanded, setAiExpanded] = useState(Boolean(settings?.has_api_key));
   const [saveNotice, setSaveNotice] = useState<Notice>(null);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<ApiTestResult | null>(null);
   const [testError, setTestError] = useState("");
   const [permissionMessage, setPermissionMessage] = useState("");
   const [permissionBusy, setPermissionBusy] = useState(false);
+  const [autostart, setAutostart] = useState(false);
+  const [autostartBusy, setAutostartBusy] = useState(false);
+  const [autostartNotice, setAutostartNotice] = useState<Notice>(null);
+  const [updateChecking, setUpdateChecking] = useState(false);
+  const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
+  const [updateError, setUpdateError] = useState("");
   const [dataNotice, setDataNotice] = useState<Notice>(null);
   const [vaultDir, setVaultDir] = useState(settings?.obsidian_vault_dir || "");
   const [dataBusy, setDataBusy] = useState(false);
@@ -72,7 +79,13 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     setVaultDir(settings.obsidian_vault_dir || "");
     setTargetLanguage(settings.target_language);
     setShortcut(settings.shortcut);
+    if (settings.has_api_key) setAiExpanded(true);
   }, [settings]);
+
+  useEffect(() => {
+    if (!tauriAvailable) return;
+    void api.getAutostart().then(setAutostart).catch(() => undefined);
+  }, []);
 
   // Refresh the permission state whenever the person returns from System Settings.
   useEffect(() => {
@@ -87,6 +100,8 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
   const hint = keyHint(settings, baseUrl, protocol);
   // Only promise "blank keeps the saved key" while the form still points at that same service.
   const keyPlaceholder = hint.kind === "saved" ? t("settings.apiKeySaved") : hint.example;
+  const lexiconCount = platform.lexicon_count ?? 6372;
+  const appVersion = platform.app_version || "0.4.0";
 
   const choosePreset = (id: string) => {
     const preset = providerPresets.find((item) => item.id === id);
@@ -136,6 +151,51 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
       setPermissionMessage(next.accessibility_granted ? t("settings.permissionOk") : t("settings.permissionPending"));
     } catch (error) { setPermissionMessage(String(error)); }
     finally { setPermissionBusy(false); }
+  };
+
+  const toggleAutostart = async () => {
+    if (!tauriAvailable || autostartBusy) return;
+    setAutostartBusy(true);
+    setAutostartNotice(null);
+    try {
+      const next = await api.setAutostart(!autostart);
+      setAutostart(next);
+      setAutostartNotice({ kind: "ok", text: t(next ? "settings.autostartEnabled" : "settings.autostartDisabled") });
+    } catch (error) {
+      setAutostartNotice({ kind: "error", text: String(error) });
+    } finally {
+      setAutostartBusy(false);
+    }
+  };
+
+  const checkUpdates = async () => {
+    if (!tauriAvailable || updateChecking) return;
+    setUpdateChecking(true);
+    setUpdateError("");
+    try {
+      setUpdateResult(await api.checkForUpdates());
+    } catch (error) {
+      setUpdateError(String(error));
+    } finally {
+      setUpdateChecking(false);
+    }
+  };
+
+  const openRelease = async (url: string) => {
+    if (!tauriAvailable) return;
+    try { await api.openExternalUrl(url); }
+    catch (error) { setUpdateError(String(error)); }
+  };
+
+  const pickVaultFolder = async () => {
+    if (!tauriAvailable || dataBusy) return;
+    setDataNotice(null);
+    try {
+      const picked = await api.pickDirectory();
+      if (picked) setVaultDir(picked);
+    } catch (error) {
+      setDataNotice({ kind: "error", text: String(error) });
+    }
   };
 
   const exportBackup = async () => {
@@ -206,44 +266,66 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
 
   return <section className="settings-panel">
     <div className="settings-section">
-      <div className="settings-intro"><div className="eyebrow">{t("settings.translationEyebrow")}</div><h2>{t("settings.translationTitle")}</h2><p>{t("settings.translationBody", { store: t(platform.os === "macos" ? "store.macos" : "store.windows") })}</p></div>
+      <div className="settings-intro"><div className="eyebrow">{t("settings.translationEyebrow")}</div><h2>{t("settings.dictionaryTitle")}</h2><p>{t("settings.dictionaryBody")}</p></div>
 
-      <div className="field">
-        <span className="field-label">{t("settings.presets")}</span>
-        <div className="preset-row" role="radiogroup" aria-label={t("settings.presets")}>
-          {providerPresets.map((preset) => <button key={preset.id} type="button" role="radio" aria-checked={activePreset?.id === preset.id} className={`preset-chip ${activePreset?.id === preset.id ? "is-active" : ""}`} onClick={() => choosePreset(preset.id)}>
-            {preset.label}
-          </button>)}
-          <span className={`preset-chip is-static ${activePreset ? "" : "is-active"}`} aria-hidden={Boolean(activePreset)}>{t("settings.presetCustom")}</span>
-        </div>
-      </div>
-
-      <div className="field">
-        <span className="field-label">{t("settings.protocol")}</span>
+      <div className="offline-ready-card" role="status">
+        <BookOpenCheck size={18} />
         <div>
-          <div className="segmented" role="radiogroup" aria-label={t("settings.protocol")}>
-            {apiProtocols.map((value) => <button key={value} type="button" role="radio" aria-checked={protocol === value} className={protocol === value ? "is-active" : ""} onClick={() => chooseProtocol(value)}>{t(`protocol.${value}`)}</button>)}
-          </div>
-          <span className="field-hint">{t(`protocol.${protocol}.hint`)}</span>
+          <strong>{t("settings.offlineReadyTitle", { count: lexiconCount.toLocaleString() })}</strong>
+          <span>{t("settings.offlineReadyBody")}</span>
         </div>
       </div>
 
-      <label className="field">{t("settings.baseUrl")}<input value={baseUrl} onChange={(event) => { setBaseUrl(event.target.value); setTestResult(null); }} placeholder={BASE_URL_EXAMPLE[protocol]} spellCheck={false} /></label>
-      <label className="field">{t("settings.model")}<input value={model} onChange={(event) => { setModel(event.target.value); setTestResult(null); }} placeholder="gpt-4o-mini" spellCheck={false} /></label>
-      <label className="field">{t("settings.apiKey")}<div><input type="password" value={key} onChange={(event) => setKey(event.target.value)} placeholder={keyPlaceholder} autoComplete="off" />{hint.kind === "replace" && <span className="field-hint is-warn">{t("settings.apiKeyOtherService")}</span>}</div></label>
       <label className="field">{t("settings.targetLanguage")}<select value={targetLanguage} onChange={(event) => setTargetLanguage(event.target.value)}>{TARGET_LANGUAGES.map((language) => <option key={language} value={language}>{language}</option>)}</select></label>
 
-      <div className="test-row">
-        <button type="button" className="secondary-button" disabled={testing} onClick={() => void testConnection()}><Plug size={14} />{testing ? t("settings.testing") : t("settings.test")}</button>
-        {testResult && <div className={`test-result ${testResult.ok ? "is-ok" : "is-error"}`} role="status">
-          {testResult.ok ? <CircleCheck size={15} /> : <CircleAlert size={15} />}
+      <div className="ai-disclosure">
+        <button type="button" className="ai-disclosure-toggle" aria-expanded={aiExpanded} onClick={() => setAiExpanded((open) => !open)}>
           <div>
-            <strong>{testResult.ok ? t("settings.testOk", { ms: testResult.latency_ms }) : t("settings.testFailed")}</strong>
-            {testResult.ok && testResult.sample_meaning && <span>{t("settings.testSample", { meaning: testResult.sample_meaning })}</span>}
-            {(!testResult.ok || !testResult.sample_meaning) && testResult.message && <span>{testResult.message}</span>}
+            <strong>{t("settings.aiOptionalTitle")}</strong>
+            <span>{settings?.has_api_key ? t("settings.aiStatusReady") : t("settings.aiStatusOptional")}</span>
+          </div>
+          <ChevronDown size={16} className={aiExpanded ? "is-open" : ""} />
+        </button>
+
+        {aiExpanded && <div className="ai-disclosure-body">
+          <p className="field-hint">{t("settings.translationBody", { store: t(platform.os === "macos" ? "store.macos" : "store.windows") })}</p>
+          <div className="field">
+            <span className="field-label">{t("settings.presets")}</span>
+            <div className="preset-row" role="radiogroup" aria-label={t("settings.presets")}>
+              {providerPresets.map((preset) => <button key={preset.id} type="button" role="radio" aria-checked={activePreset?.id === preset.id} className={`preset-chip ${activePreset?.id === preset.id ? "is-active" : ""}`} onClick={() => choosePreset(preset.id)}>
+                {preset.label}
+              </button>)}
+              <span className={`preset-chip is-static ${activePreset ? "" : "is-active"}`} aria-hidden={Boolean(activePreset)}>{t("settings.presetCustom")}</span>
+            </div>
+          </div>
+
+          <div className="field">
+            <span className="field-label">{t("settings.protocol")}</span>
+            <div>
+              <div className="segmented" role="radiogroup" aria-label={t("settings.protocol")}>
+                {apiProtocols.map((value) => <button key={value} type="button" role="radio" aria-checked={protocol === value} className={protocol === value ? "is-active" : ""} onClick={() => chooseProtocol(value)}>{t(`protocol.${value}`)}</button>)}
+              </div>
+              <span className="field-hint">{t(`protocol.${protocol}.hint`)}</span>
+            </div>
+          </div>
+
+          <label className="field">{t("settings.baseUrl")}<input value={baseUrl} onChange={(event) => { setBaseUrl(event.target.value); setTestResult(null); }} placeholder={BASE_URL_EXAMPLE[protocol]} spellCheck={false} /></label>
+          <label className="field">{t("settings.model")}<input value={model} onChange={(event) => { setModel(event.target.value); setTestResult(null); }} placeholder="gpt-4o-mini" spellCheck={false} /></label>
+          <label className="field">{t("settings.apiKey")}<div><input type="password" value={key} onChange={(event) => setKey(event.target.value)} placeholder={keyPlaceholder} autoComplete="off" />{hint.kind === "replace" && <span className="field-hint is-warn">{t("settings.apiKeyOtherService")}</span>}</div></label>
+
+          <div className="test-row">
+            <button type="button" className="secondary-button" disabled={testing} onClick={() => void testConnection()}><Plug size={14} />{testing ? t("settings.testing") : t("settings.test")}</button>
+            {testResult && <div className={`test-result ${testResult.ok ? "is-ok" : "is-error"}`} role="status">
+              {testResult.ok ? <CircleCheck size={15} /> : <CircleAlert size={15} />}
+              <div>
+                <strong>{testResult.ok ? t("settings.testOk", { ms: testResult.latency_ms }) : t("settings.testFailed")}</strong>
+                {testResult.ok && testResult.sample_meaning && <span>{t("settings.testSample", { meaning: testResult.sample_meaning })}</span>}
+                {(!testResult.ok || !testResult.sample_meaning) && testResult.message && <span>{testResult.message}</span>}
+              </div>
+            </div>}
+            {testError && <div className="test-result is-error" role="alert"><CircleAlert size={15} /><div><strong>{t("settings.testFailed")}</strong><span>{testError}</span></div></div>}
           </div>
         </div>}
-        {testError && <div className="test-result is-error" role="alert"><CircleAlert size={15} /><div><strong>{t("settings.testFailed")}</strong><span>{testError}</span></div></div>}
       </div>
     </div>
 
@@ -252,15 +334,21 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
       {platform.accessibility_required && <div className={`permission-panel ${platform.accessibility_granted ? "is-granted" : ""}`}>
         <strong><ShieldCheck size={15} />{t("settings.permissionTitle", { state: platform.accessibility_granted ? t("settings.permissionGranted") : t("settings.permissionDenied") })}</strong>
         <p>{t("settings.permissionBody")}</p>
+        {!platform.accessibility_granted && <ol className="permission-steps">
+          <li>{t("settings.permissionStep1")}</li>
+          <li>{t("settings.permissionStep2")}</li>
+          <li>{t("settings.permissionStep3")}</li>
+        </ol>}
         <div className="permission-actions">
           {!platform.accessibility_granted && <button type="button" className="secondary-button" disabled={permissionBusy} onClick={() => void permissionAction("request")}>{t("settings.permissionRequest")}</button>}
           <button type="button" className="ghost-button" disabled={permissionBusy} onClick={() => void permissionAction("settings")}>{t("settings.permissionOpen")}</button>
           <button type="button" className="ghost-button" disabled={permissionBusy} onClick={() => void permissionAction("refresh")}>{t("settings.permissionRefresh")}</button>
         </div>
         {permissionMessage && <span className="field-hint">{permissionMessage}</span>}
-        {platform.os === "macos" && !platform.accessibility_granted && <p className="permission-reset">
-          {t("settings.permissionResetHint")} <code>{TCC_RESET_COMMAND}</code>
-        </p>}
+        {platform.os === "macos" && !platform.accessibility_granted && <details className="troubleshoot-disclosure">
+          <summary>{t("settings.permissionTroubleshoot")}</summary>
+          <p className="permission-reset">{t("settings.permissionResetHint")} <code>{TCC_RESET_COMMAND}</code></p>
+        </details>}
       </div>}
       {settings?.shortcut_error && <div className="error-banner settings-error"><CircleAlert size={16} />{settings.shortcut_error}</div>}
       <div className="field"><span className="field-label">{t("settings.shortcut")}</span><ShortcutRecorder value={shortcut} defaultValue={platform.default_shortcut} os={platform.os} onChange={setShortcut} /></div>
@@ -271,7 +359,47 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
     </div>
 
     <div className="settings-section">
-      <div className="settings-intro"><div className="eyebrow">{t("settings.appearanceEyebrow")}</div><h2>{t("settings.appearanceTitle")}</h2></div>
+      <div className="settings-intro"><div className="eyebrow">{t("settings.appearanceEyebrow")}</div><h2>{t("settings.generalTitle")}</h2></div>
+      <div className="field">
+        <span className="field-label">{t("settings.autostart")}</span>
+        <div className="toggle-field">
+          <button type="button" role="switch" aria-checked={autostart} disabled={!tauriAvailable || autostartBusy} className={`switch-control ${autostart ? "is-on" : ""}`} onClick={() => void toggleAutostart()}>
+            <span className="switch-thumb" />
+          </button>
+          <div>
+            <span>{t("settings.autostartHint")}</span>
+            {autostartNotice && <span className={`field-hint ${autostartNotice.kind === "error" ? "is-warn" : ""}`}>{autostartNotice.text}</span>}
+          </div>
+        </div>
+      </div>
+
+      <div className="field">
+        <span className="field-label">{t("settings.updates")}</span>
+        <div className="update-box">
+          <div className="update-row">
+            <span className="version-pill">PaperVocab v{appVersion}</span>
+            <button type="button" className="secondary-button" disabled={!tauriAvailable || updateChecking} onClick={() => void checkUpdates()}>
+              <RefreshCw size={14} className={updateChecking ? "is-spinning" : ""} />
+              {updateChecking ? t("settings.checkingUpdates") : t("settings.checkUpdates")}
+            </button>
+          </div>
+          {updateResult && <div className={`update-status ${updateResult.has_update ? "has-update" : "is-latest"}`} role="status">
+            {updateResult.has_update
+              ? <>
+                  <div>
+                    <strong>{t("settings.updateAvailable", { version: updateResult.latest_version })}</strong>
+                    {updateResult.notes_summary && <span>{updateResult.notes_summary}</span>}
+                  </div>
+                  <button type="button" className="primary-button" onClick={() => void openRelease(updateResult.download_url)}>
+                    <ExternalLink size={14} />{t("settings.downloadUpdate")}
+                  </button>
+                </>
+              : <span><CircleCheck size={14} />{t("settings.upToDate", { version: updateResult.current_version })}</span>}
+          </div>}
+          {updateError && <span className="field-hint is-warn" role="alert">{updateError}</span>}
+        </div>
+      </div>
+
       <div className="field"><span className="field-label">{t("settings.theme")}</span>
         <div className="segmented" role="radiogroup" aria-label={t("settings.theme")}>
           {(["system", "light", "dark"] as ThemeMode[]).map((mode) => <button key={mode} type="button" role="radio" aria-checked={theme === mode} className={theme === mode ? "is-active" : ""} onClick={() => onThemeChange(mode)}>{t(`theme.${mode}`)}</button>)}
@@ -302,7 +430,10 @@ export function SettingsPage({ settings, platform, theme, onThemeChange, onPlatf
         <div className="export-card">
           <div className="export-card-head"><FolderSync size={15} />{t("settings.vaultTitle")}</div>
           <p>{t("settings.vaultHint")}</p>
-          <input value={vaultDir} onChange={(event) => setVaultDir(event.target.value)} placeholder={t("settings.vaultPlaceholder")} aria-label={t("settings.vaultTitle")} spellCheck={false} />
+          <div className="vault-picker-row">
+            <input value={vaultDir} onChange={(event) => setVaultDir(event.target.value)} placeholder={t("settings.vaultPlaceholder")} aria-label={t("settings.vaultTitle")} spellCheck={false} />
+            <button type="button" className="ghost-button" disabled={dataBusy || !tauriAvailable} onClick={() => void pickVaultFolder()}><FolderOpen size={14} />{t("settings.chooseFolder")}</button>
+          </div>
           <button type="button" className="secondary-button" disabled={dataBusy || !tauriAvailable || !vaultDir.trim()} onClick={() => void syncVault()}><FolderSync size={14} />{t("settings.vaultSync")}</button>
         </div>
         <div className="export-card">

@@ -622,7 +622,7 @@ mod phase2_tests {
             Some("old")
         );
         let mut sel =
-            crate::capture::Selection::manual("robust".into(), Some("new sentence".into()));
+            crate::capture::Selection::manual("robust".into(), Some("new sentence".into()), None);
         sel.source_app = Some("PDF".into());
         sel.source_title = Some("paper".into());
         let job = crate::save_encounter(&db, &sel, "English").unwrap();

@@ -86,11 +86,22 @@ export type PlatformOs = "windows" | "macos";
 
 export type PlatformInfo = {
   os: PlatformOs;
+  app_version?: string;
+  lexicon_count?: number;
   default_shortcut: string;
   copy_shortcut: string;
   credential_store: string;
   accessibility_required: boolean;
   accessibility_granted: boolean;
+};
+
+export type UpdateCheckResult = {
+  current_version: string;
+  latest_version: string;
+  has_update: boolean;
+  release_url: string;
+  download_url: string;
+  notes_summary: string | null;
 };
 
 export type LibraryStats = { total_words: number; due_reviews: number };

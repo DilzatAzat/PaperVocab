@@ -1,6 +1,6 @@
 [package]
 name = "papervocab"
-version = "0.3.0"
+version = "0.4.0"
 description = "A local-first vocabulary companion for reading papers"
 authors = ["PaperVocab"]
 edition = "2021"
@@ -26,7 +26,7 @@ chrono = { version = "0.4", features = ["clock"] }
 [target.'cfg(target_os = "windows")'.dependencies]
 arboard = "3.4"
 keyring = { version = "3", features = ["windows-native"] }
-windows = { version = "0.60", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Threading", "Win32_System_Com", "Win32_UI_Accessibility", "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.60", features = ["Win32_Foundation", "Win32_Security", "Win32_System_DataExchange", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Com", "Win32_UI_Accessibility", "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 keyring = { version = "3", features = ["apple-native"] }

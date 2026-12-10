@@ -247,6 +247,10 @@ fn british_to_american(lower: &str) -> Vec<String> {
     out
 }
 
+pub fn entry_count() -> usize {
+    index().exact.len()
+}
+
 pub fn lookup(text: &str, language: &str) -> Option<(&'static str, &'static str)> {
     let idx = index();
     let text = text.split_whitespace().collect::<Vec<_>>().join(" ");

@@ -391,9 +391,8 @@ test("the popup renders both meaning layers and the encounter card", () => {
 test("onboarding no longer blocks on an API key", () => {
   const source = read("components/OnboardingBanner.tsx");
   assert.match(source, /onboarding\.offline/);
-  assert.match(source, /onboarding\.apiOptionalBody/);
-  // The old copy made the key step a prerequisite.
   assert.doesNotMatch(source, /"onboarding\.apiBody"/);
+  assert.doesNotMatch(source, /hasApiKey/);
 });
 
 test("the paper look is carried by tokens, not glass", () => {
@@ -438,9 +437,10 @@ test("the macOS close dot is a 12px coral circle inside a 24px hit area", () => 
   assert.match(css, /\.popup-close-icon \{[^}]*margin-left: auto/);
 });
 
-test("the Accessibility reset hint shows only on macOS without permission, with the real bundle id", () => {
+test("the Accessibility reset hint shows only on macOS without permission, tucked in troubleshooting, with the real bundle id", () => {
   const settings = read("pages/SettingsPage.tsx");
-  assert.match(settings, /platform\.os === "macos" && !platform\.accessibility_granted && <p className="permission-reset">/);
+  assert.match(settings, /platform\.os === "macos" && !platform\.accessibility_granted && <details className="troubleshoot-disclosure">/);
+  assert.match(settings, /<p className="permission-reset">/);
   const config = JSON.parse(readFileSync(new URL("../src-tauri/tauri.conf.json", import.meta.url), "utf8"));
   assert.match(settings, new RegExp(`tccutil reset Accessibility ${config.identifier.replace(/\./g, "\\.")}"`));
   assert.ok(messages.translate("zh", "settings.permissionResetHint").includes("重置"));
@@ -645,4 +645,38 @@ test("the v0.3.0 contract fields are declared as optional", () => {
   ]) assert.match(types, new RegExp(field), field);
   assert.match(types, /ReviewRating = "again" \| "hard" \| "good" \| "easy"/);
   assert.match(types, /ObsidianSyncResult = \{ file_path: string; word_count: number; paper_count: number \}/);
+});
+
+test("interactive sandbox excerpts match their words and cover cross-paper encounters", async () => {
+  const sandbox = await load("sandbox-samples.ts");
+  const allWords = [
+    ...sandbox.SANDBOX_EXCERPTS.map((item) => item.word),
+    sandbox.SANDBOX_EXTRA_WORD,
+  ];
+  assert.ok(allWords.length >= 4);
+  const lexicon = readFileSync(new URL("../src-tauri/data/academic_lexicon.tsv", import.meta.url), "utf8");
+  const headwords = new Set(
+    lexicon
+      .split(/\r?\n/)
+      .filter((line) => line && !line.startsWith("#"))
+      .map((line) => line.split("\t")[0].toLowerCase()),
+  );
+  for (const sample of allWords) {
+    assert.ok(sample.sentence.toLowerCase().includes(sample.word.toLowerCase()), `${sample.id} sentence contains word`);
+    assert.ok(headwords.has(sample.word.toLowerCase()), `${sample.word} must exist in offline lexicon`);
+  }
+  const normPapers = new Set(allWords.filter((s) => s.word === "normalization").map((s) => s.paper));
+  assert.ok(normPapers.size >= 2, "normalization must span at least two distinct papers");
+});
+
+test("consumer settings wire autostart, update checker, folder picker, and progressive AI disclosure", () => {
+  const page = read("pages/SettingsPage.tsx");
+  assert.match(page, /api\.getAutostart\(\)/);
+  assert.match(page, /api\.setAutostart\(!autostart\)/);
+  assert.match(page, /api\.checkForUpdates\(\)/);
+  assert.match(page, /api\.pickDirectory\(\)/);
+  assert.match(page, /api\.openExternalUrl\(url\)/);
+  assert.match(page, /ai-disclosure-toggle/);
+  assert.match(page, /troubleshoot-disclosure/);
+  assert.match(read("App.tsx"), /total === 0 \|\| \(needsPermission && !platform\.accessibility_granted\)/);
 });

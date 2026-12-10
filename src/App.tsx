@@ -103,7 +103,7 @@ function MainWindow({ platform, onPlatformChanged, theme, onThemeChange }: MainP
 
   const shortcutLabel = formatShortcut(settings?.shortcut || platform.default_shortcut, platform.os);
   const needsPermission = platform.accessibility_required;
-  const showOnboarding = Boolean(settings) && (!settings?.has_api_key || (needsPermission && !platform.accessibility_granted));
+  const showOnboarding = Boolean(settings) && (total === 0 || (needsPermission && !platform.accessibility_granted));
 
   const onReview = async (id: number, rating: ReviewRating) => { await api.review(id, rating); await reload(); };
 
@@ -130,7 +130,7 @@ function MainWindow({ platform, onPlatformChanged, theme, onThemeChange }: MainP
       </header>
       {error && <div className="error-banner" role="alert"><CircleAlert size={16} /><span>{error}</span><button type="button" className="icon-button" aria-label={t("common.dismiss")} onClick={() => setError("")}><X size={14} /></button></div>}
       {page === "library" && showOnboarding && <OnboardingBanner
-        hasApiKey={Boolean(settings?.has_api_key)}
+        lexiconCount={platform.lexicon_count}
         needsPermission={needsPermission}
         permissionGranted={platform.accessibility_granted}
         hasWords={total > 0}
@@ -140,7 +140,7 @@ function MainWindow({ platform, onPlatformChanged, theme, onThemeChange }: MainP
         ? <SettingsPage settings={settings} platform={platform} theme={theme} onThemeChange={onThemeChange} onPlatformChanged={onPlatformChanged} onSaved={setSettings} onDataChanged={reload} />
         : page === "review"
           ? <ReviewPage words={reviews} onReview={onReview} onError={setError} />
-          : <LibraryPage words={words} total={total} query={query} date={date} shortcutLabel={shortcutLabel} focusWordId={focusWordId} onQueryChange={setQuery} onDateChange={setDate} onChanged={reload} onError={setError} />}
+          : <LibraryPage words={words} total={total} query={query} date={date} shortcutLabel={shortcutLabel} focusWordId={focusWordId} onQueryChange={setQuery} onDateChange={setDate} onChanged={reload} onGoReview={() => setPage("review")} onError={setError} />}
     </main>
   </div>;
 }

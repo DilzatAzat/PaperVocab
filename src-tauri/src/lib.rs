@@ -11,6 +11,7 @@ use std::sync::{
 use std::thread;
 use tauri::{Manager, State};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
+mod autostart;
 mod backup;
 mod capture;
 mod exports;
@@ -20,6 +21,7 @@ mod platform;
 mod popup;
 mod sources;
 mod translation;
+mod updater;
 
 use platform::DEFAULT_SHORTCUT;
 use translation::ApiProtocol;
@@ -439,7 +441,7 @@ fn upsert_word(
 ) -> Result<Word, String> {
     save_encounter(
         db,
-        &capture::Selection::manual(original.to_owned(), sentence.map(str::to_owned)),
+        &capture::Selection::manual(original.to_owned(), sentence.map(str::to_owned), None),
         language,
     )
     .map(|job| job.word)
@@ -790,6 +792,7 @@ async fn add_manual_word(
     app: tauri::AppHandle,
     original: String,
     sentence: Option<String>,
+    source_title: Option<String>,
 ) -> Result<Word, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app.state::<AppState>();
@@ -797,7 +800,7 @@ async fn add_manual_word(
             let db = state.db.lock().map_err(|_| "数据库锁定失败")?;
             save_encounter(
                 &db,
-                &capture::Selection::manual(original, sentence),
+                &capture::Selection::manual(original, sentence, source_title),
                 &get_target_language(&db),
             )?
         };
@@ -1261,6 +1264,11 @@ pub fn run() {
                     _ => {}
                 })
                 .build(app)?;
+            if autostart::launched_in_background() {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.hide();
+                }
+            }
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -1275,6 +1283,11 @@ pub fn run() {
             list_word_encounters,
             exports::export_markdown,
             sources::open_encounter_source,
+            sources::pick_directory,
+            sources::open_external_url,
+            autostart::get_autostart,
+            autostart::set_autostart,
+            updater::check_for_updates,
             exports::sync_obsidian_vault,
             exports::export_anki_apkg,
             list_due_reviews,

@@ -9,14 +9,20 @@ pub struct Selection {
 }
 
 impl Selection {
-    pub fn manual(text: String, source_sentence: Option<String>) -> Self {
+    pub fn manual(
+        text: String,
+        source_sentence: Option<String>,
+        source_title: Option<String>,
+    ) -> Self {
         Self {
             text: clean_pdf_text(&text),
             source_sentence: source_sentence.map(|s| clean_pdf_text(&s)),
             source_path: None,
             source_page: None,
             source_app: None,
-            source_title: None,
+            source_title: source_title
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty()),
             capture_method: "manual",
         }
     }

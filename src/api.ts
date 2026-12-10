@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ApiProtocol, ApiTestResult, CaptureEvent, Encounter, LibraryStats, ObsidianSyncResult, PlatformInfo, PlatformOs, Review, Settings, Word } from "./types";
+import type { ApiProtocol, ApiTestResult, CaptureEvent, Encounter, LibraryStats, ObsidianSyncResult, PlatformInfo, PlatformOs, Review, Settings, UpdateCheckResult, Word } from "./types";
 
 export type {
   ApiProtocol,
@@ -17,6 +17,7 @@ export type {
   ReviewRating,
   Settings,
   TranslationStatus,
+  UpdateCheckResult,
   Word,
 } from "./types";
 
@@ -31,8 +32,8 @@ export function guessOs(): PlatformOs {
 const guessedOs = guessOs();
 
 export const previewPlatform: PlatformInfo = guessedOs === "macos"
-  ? { os: "macos", default_shortcut: "CTRL+SHIFT+L", copy_shortcut: "⌘C", credential_store: "macOS 钥匙串（Keychain）", accessibility_required: true, accessibility_granted: true }
-  : { os: "windows", default_shortcut: "CTRL+SHIFT+L", copy_shortcut: "Ctrl+C", credential_store: "Windows 凭据管理器", accessibility_required: false, accessibility_granted: true };
+  ? { os: "macos", app_version: "0.4.0", lexicon_count: 6372, default_shortcut: "CTRL+SHIFT+L", copy_shortcut: "⌘C", credential_store: "macOS 钥匙串（Keychain）", accessibility_required: true, accessibility_granted: true }
+  : { os: "windows", app_version: "0.4.0", lexicon_count: 6372, default_shortcut: "CTRL+SHIFT+L", copy_shortcut: "Ctrl+C", credential_store: "Windows 凭据管理器", accessibility_required: false, accessibility_granted: true };
 
 export const defaultSettings: Settings = {
   api_protocol: "openai",
@@ -49,7 +50,8 @@ export const api = {
   encounters: (date?: string) => invoke<Encounter[]>("list_encounters", { date: date || null }),
   dueReviews: (date?: string) => invoke<Word[]>("list_due_reviews", { date: date || null }),
   libraryStats: () => invoke<LibraryStats>("get_library_stats"),
-  addManual: (original: string, sentence: string) => invoke<Word>("add_manual_word", { original, sentence: sentence || null }),
+  addManual: (original: string, sentence: string, sourceTitle?: string) =>
+    invoke<Word>("add_manual_word", { original, sentence: sentence || null, sourceTitle: sourceTitle || null }),
   deleteWord: (id: number) => invoke<void>("delete_word", { id }),
   undoDelete: (id: number) => invoke<void>("undo_delete", { id }),
   review: (wordId: number, rating: string) => invoke<Review>("save_review", { wordId, rating }),
@@ -80,4 +82,9 @@ export const api = {
   openEncounterSource: (sourcePath: string, sourcePage?: number | null) =>
     invoke<void>("open_encounter_source", { sourcePath, sourcePage: sourcePage ?? null }),
   syncObsidianVault: (vaultDir: string) => invoke<ObsidianSyncResult>("sync_obsidian_vault", { vaultDir }),
+  pickDirectory: () => invoke<string | null>("pick_directory"),
+  openExternalUrl: (url: string) => invoke<void>("open_external_url", { url }),
+  getAutostart: () => invoke<boolean>("get_autostart"),
+  setAutostart: (enabled: boolean) => invoke<boolean>("set_autostart", { enabled }),
+  checkForUpdates: () => invoke<UpdateCheckResult>("check_for_updates"),
 };

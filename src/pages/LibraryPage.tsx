@@ -3,6 +3,7 @@ import { ChevronRight, ExternalLink, LibraryBig, Paperclip, RotateCcw, Search, S
 import { api, tauriAvailable, type Encounter, type Word } from "../api";
 import { DateFilter } from "../components/DateFilter";
 import { Sentence } from "../components/EncounterHistory";
+import { TrySandbox } from "../components/TrySandbox";
 import { groupBySource } from "../encounters";
 import { formatTime, useI18n } from "../i18n";
 import { speak, speechAvailable } from "../speech";
@@ -23,10 +24,11 @@ type Props = {
   onQueryChange: (value: string) => void;
   onDateChange: (value: string) => void;
   onChanged: () => Promise<void>;
+  onGoReview: () => void;
   onError: (message: string) => void;
 };
 
-export function LibraryPage({ words, total, query, date, shortcutLabel, focusWordId, onQueryChange, onDateChange, onChanged, onError }: Props) {
+export function LibraryPage({ words, total, query, date, shortcutLabel, focusWordId, onQueryChange, onDateChange, onChanged, onGoReview, onError }: Props) {
   const { t } = useI18n();
   const [manual, setManual] = useState("");
   const [sentence, setSentence] = useState("");
@@ -34,6 +36,7 @@ export function LibraryPage({ words, total, query, date, shortcutLabel, focusWor
   const undoTimer = useRef<number | undefined>(undefined);
   const [now, setNow] = useState(() => Date.now());
   const [view, setView] = useState<View>("all");
+  const [keepSandbox, setKeepSandbox] = useState(false);
 
   // Re-evaluate stale "pending" rows periodically so the retry link appears without user action.
   useEffect(() => {
@@ -87,8 +90,18 @@ export function LibraryPage({ words, total, query, date, shortcutLabel, focusWor
 
   const filtered = Boolean(query || date);
   const groups = view === "byPaper" ? groupBySource(words) : null;
+  const showSandbox = !filtered && (total === 0 || keepSandbox);
 
   return <>
+    {showSandbox && <div className="sandbox-wrap">
+      <TrySandbox
+        shortcutLabel={shortcutLabel}
+        onCaptured={async () => { setKeepSandbox(true); await onChanged(); }}
+        onGoReview={() => { setKeepSandbox(false); onGoReview(); }}
+        onError={onError} />
+      {total > 0 && <button type="button" className="ghost-button sandbox-dismiss" onClick={() => setKeepSandbox(false)}>{t("sandbox.done")}</button>}
+    </div>}
+
     <section className="capture-strip">
       <div className="capture-intro">
         <div className="capture-icon"><Sparkles size={17} /></div>

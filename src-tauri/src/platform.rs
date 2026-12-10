@@ -1,3 +1,4 @@
+use crate::lexicon;
 use serde::Serialize;
 
 pub const DEFAULT_SHORTCUT: &str = "CTRL+SHIFT+L";
@@ -5,6 +6,8 @@ pub const DEFAULT_SHORTCUT: &str = "CTRL+SHIFT+L";
 #[derive(Serialize)]
 pub struct PlatformInfo {
     pub os: &'static str,
+    pub app_version: &'static str,
+    pub lexicon_count: usize,
     pub default_shortcut: &'static str,
     pub copy_shortcut: &'static str,
     pub credential_store: &'static str,
@@ -14,9 +17,13 @@ pub struct PlatformInfo {
 
 impl PlatformInfo {
     pub fn for_os(os: &str, accessibility_granted: bool) -> Self {
+        let app_version = env!("CARGO_PKG_VERSION");
+        let lexicon_count = lexicon::entry_count();
         if os == "macos" {
             Self {
                 os: "macos",
+                app_version,
+                lexicon_count,
                 default_shortcut: DEFAULT_SHORTCUT,
                 copy_shortcut: "⌘C",
                 credential_store: "macOS 钥匙串（Keychain）",
@@ -26,6 +33,8 @@ impl PlatformInfo {
         } else {
             Self {
                 os: "windows",
+                app_version,
+                lexicon_count,
                 default_shortcut: DEFAULT_SHORTCUT,
                 copy_shortcut: "Ctrl+C",
                 credential_store: "Windows 凭据管理器",
